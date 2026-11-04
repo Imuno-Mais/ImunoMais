@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imunidade Adaptativa · Imuno+</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Início</a>
+      <a href="../conteudos.html" class="active">Conteúdos</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="../conteudos.html" class="btn btn-ghost">&larr; Todos os módulos</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="../index.html">Início</a>
+  <a href="../conteudos.html">Conteúdos</a>
+</div>
+
+<div class="study-shell">
+  
+  <aside class="study-sidebar">
+    <h5>Módulo 02</h5>
+    <a class="side-link active" href="#introducao">Introdução</a>
+    <a class="side-link" href="#divisoes">Divisões da Imunidade</a>
+    <a class="side-link" href="#caracteristicas">Características gerais</a>
+    <a class="side-link" href="#inflamacao">Resposta inflamatória</a>
+    <a class="side-link" href="#linha-do-tempo">Linha do tempo</a>
+    <a class="side-link" href="#revisao">Revisão ativa</a>
+
+    <h5>Outros módulos</h5>
+    <a class="side-link" href="modulo-01.html">01 · Imunidade Inata</a>
+    <a class="side-link" href="modulo-03.html">03 · Células do Sistema Imune</a>
+  </aside>
+
+  <main class="study-content">
+
+    <div class="study-header reveal is-visible">
+      <span class="pill">Módulo 02 &rarr; 16 min de leitura</span>
+      <h1>Imunidade Adaptativa</h1>
+      <p class="sub">É composta por células conhecidas como linfócitos, que possuem milhares de receptores diferentes capazes de reconhecer antígenos.</p>
+    </div>
+
+    <section id="introducao" class="reveal">
+      <h2>O que é imunidade adaptativa?</h2>
+      <p>A imunidade adaptativa produz uma resposta altamente específica contra diferentes agentes estranhos ao organismo, como vírus, bactérias, fungos e parasitas. É mediada pelos linfócitos B e T, que possuem receptores altamente específicos capazes de reconhecer diferentes estruturas presentes nos antígenos.</p>
+      <p>Ela difere da imunidade inata por possuir alta especificidade, diversidade, memória imunológica e autotolerância.</p>
+    </section>
+
+    <section id="divisoes" class="reveal">
+      <h2>A imunidade adaptativa pode ser dividida em duas:</h2>
+      <p>Dependendo da localização e natureza do antígeno, diferentes braços do sistema adaptativo são ativados para neutralizar a ameaça.</p>
+
+      <div class="tabs" style="margin-top:20px;">
+        <div class="tabs-head">
+          <button class="tab-btn active" data-tab="humoral">Imunidade Humoral</button>
+          <button class="tab-btn" data-tab="celular">Imunidade Celular</button>
+        </div>
+        <div class="tab-panel active" data-panel="humoral">
+          <p>É mediada por <strong>linfócitos B</strong> e os <strong>anticorpos</strong> produzidos por essas células, com o objetivo de atacar microrganismos e toxinas que estão localizados fora das células (como no sangue, na linfa e nas secreções).</p>
+          <p style="margin-top:10px;">O linfócito B possui um receptor de membrana chamado de <strong>BCR</strong> (receptor de células B), que consegue fazer o reconhecimento de padrões estranhos, como patógenos e toxinas, realizando a endocitose do antígeno e iniciando a expansão clonal, a produção de anticorpos que neutralizam o agente infeccioso e a ativação do sistema complemento.</p>
+        </div>
+        <div class="tab-panel" data-panel="celular">
+          <p>É mediada por <strong>linfócitos T</strong>, que possuem o <strong>TCR</strong> (receptor de células T), capaz de reconhecer peptídeos de antígenos apresentados por moléculas do MHC (Complexo Principal de Histocompatibilidade) na superfície das células.</p>
+          <p style="margin-top:10px;">Ou seja, quando uma célula é infectada ou é APC (apresentadora de antígeno), ela apresenta peptídeos do agente infeccioso por meio do MHC aos linfócitos T. Os <strong>linfócitos T CD4</strong> são ativados e produzem citocinas para o recrutamento de mais células de defesa, enquanto os <strong>linfócitos T CD8</strong> causam a apoptose da célula infectada.</p>
+        </div>
+      </div>
+
+      <div class="callout atencao">
+        <div class="callout-title">⚠️ Atenção!</div>
+        <ul style="margin: 10px 0 0 16px; padding: 0;">
+          <li>Os linfócitos T <strong>não produzem anticorpos</strong>, pois apenas os linfócitos B possuem essa função.</li>
+          <li>Linfócitos B e T que nunca foram ativados são chamados de <em>naive</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="caracteristicas" class="reveal">
+      <h2>Características gerais</h2>
+      <p>É composta por linfócitos B, T e anticorpos que possuem alta especificidade para o reconhecimento de padrões estranhos.</p>
+
+      <div class="accordion" style="margin-top:20px;">
+        <div class="accordion-item open">
+          <button class="accordion-head">O que é a especificidade? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Os linfócitos possuem uma alta especificidade capaz de reconhecer determinadas regiões dos antígenos, conhecidas como epítopos. A ativação do linfócito ocorre quando o seu receptor encontra o epítopo específico, o que dá início à sua expansão clonal (produção de inúmeras células com a mesma especificidade).
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Como ocorre a memória imunológica? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              O organismo consegue armazenar parte dos linfócitos ativados como células de memória após a primeira infecção com um determinado antígeno. Dessa forma, em casos de reinfecção, essas células respondem de maneira mais rápida e intensa, o que é conhecido como resposta imune secundária.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">O que é alta tolerância? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              A alta tolerância é a capacidade de diferenciar padrões moleculares do próprio organismo dos elementos estranhos. Esse mecanismo faz com que os linfócitos não ataquem estruturas do próprio corpo; caso ocorram falhas nesse sistema, surgem as doenças autoimunes.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout curiosidade">
+        <div class="callout-title">💡 Você sabia?</div>
+        <p>Antes de o corpo ser infectado por um microrganismo, o nosso organismo já possui receptores de células B e T específicos para aquele microrganismo. Isso ocorre pela recombinação genética dos genes dos receptores antigênicos, que disponibiliza uma ampla variedade de receptores altamente especializados.</p>
+      </div>
+    </section>
+
+    <section id="inflamacao" class="reveal">
+      <h2>Resposta inflamatória</h2>
+      <p>A resposta inflamatória da imunidade adaptativa é mais demorada do que a resposta da imunidade inata, podendo levar semanas para o seu desenvolvimento.</p>
+
+      <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+        <img src="../imagens/Imagem-Imunidade-Adaptativa.jpeg" alt="Gráfico de desenvolvimento das respostas imunes adaptativas" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+      </div>
+
+      <p style="text-align: justify; margin-bottom: 32px; font-size: 16px; line-height: 1.6; color: var(--ink);">
+        As respostas imunes adaptativas consistem em passos distintos, sendo os três primeiros o reconhecimento do antígeno, a ativação dos linfócitos e a eliminação do antígeno (fase efetora). 
+        A resposta se contrai (declina) à medida que os linfócitos estimulados pelos antígenos morrem por apoptose, restaurando a homeostasia, e as células antígeno-específicas que sobrevivem são responsáveis pela memória. 
+        A duração de cada fase pode variar em diferentes respostas imunes. O eixo y representa uma medida arbitrária da magnitude da resposta. 
+        Esses princípios se aplicam à imunidade humoral (mediada por linfócitos B) e à imunidade mediada por células (mediada por linfócitos T).
+      </p>
+    </section>
+
+    <section id="linha-do-tempo" class="reveal">
+      <br>
+      <h2>Linha do tempo de uma infecção</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <span class="t-time">Dias 0 - 2</span>
+          <h4>Reconhecimento dos antígenos</h4>
+          <p>Células da imunidade inata (exclusivamente as APCs) apresentam o antígeno aos linfócitos.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <span class="t-time">Dias 3 - 6</span>
+          <h4>Expansão clonal</h4>
+          <p>Os linfócitos específicos para aquele antígeno se multiplicam.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <span class="t-time">Dias 7 - 11</span>
+          <h4>Diferenciação</h4>
+          <p>Os anticorpos são produzidos e as células T ativadas (efetoras).</p>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <span class="t-time">Dias 12 - 14</span>
+          <h4>Eliminação do agente infeccioso</h4>
+          <p>Os linfócitos e anticorpos neutralizam o agente estranho (apoptose da célula infectada).</p>
+        </div>
+        <div class="t-item">
+          <div class="t-dot"></div>
+          <span class="t-time">Dias 14 - 21</span>
+          <h4>Apoptose e células de memória</h4>
+          <p>Morte das células infectadas, acabando com a infecção, e liberação das células de memória que sobreviveram.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="revisao">
+      <br>
+      <div class="reveal">
+        <h2>Revisão ativa</h2>
+        <p>Vire os cartões para testar o que você reteve.</p>
+      </div>
+
+      <!-- Flashcards-->
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
+        
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que inicia a imunidade adaptativa?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Reconhecimento do antígeno pelos linfócitos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é imunidade adaptativa?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Resposta mediada por linfócitos B e T, caracterizada por especificidade, diversidade, memória imunológica e tolerância.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual célula produz anticorpos?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>O linfócito B.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual é a diferença entre imunidade humoral e celular?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Humoral é mediada por anticorpos (Linfócitos B). Celular é mediada pelos Linfócitos T, que ativam fagócitos ou destroem células infectadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Como os linfócitos T reconhecem os antígenos?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>O TCR reconhece fragmentos peptídicos apresentados por moléculas do MHC na superfície das células.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Como são chamados os linfócitos que nunca foram ativados?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Os linfócitos B e T que nunca foram ativados são chamados de <em>naive</em>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap" style="grid-column: span 2;">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O organismo só produz receptores específicos após a primeira infecção?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Não. Antes da primeira infecção os linfócitos já apresentam receptores devido à recombinação genética dos genes dos receptores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Perguntas Rápidas -->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Perguntas Rápidas</h3>
+        
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual característica diferencia mais diretamente a imunidade adaptativa da imunidade inata?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Presença de células fagocíticas</button>
+          <button class="quiz-opt" data-correct="false">B) Produção de citocinas</button>
+          <button class="quiz-opt" data-correct="true">C) Reconhecimento específico e memória imunológica</button>
+          <button class="quiz-opt" data-correct="false">D) Ativação do sistema complemento</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Sobre os receptores dos linfócitos B e T, é correto afirmar que:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) O TCR reconhece antígenos livres diretamente no sangue.</button>
+          <button class="quiz-opt" data-correct="false">B) O BCR reconhece exclusivamente peptídeos associados ao MHC.</button>
+          <button class="quiz-opt" data-correct="true">C) O TCR reconhece peptídeos apresentados por moléculas do MHC.</button>
+          <button class="quiz-opt" data-correct="false">D) BCR e TCR são secretados por seus respectivos linfócitos.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. O que melhor descreve a expansão clonal?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Produção de diferentes receptores por uma única célula após a ativação</button>
+          <button class="quiz-opt" data-correct="true">B) Multiplicação de linfócitos específicos para determinado antígeno</button>
+          <button class="quiz-opt" data-correct="false">C) Destruição dos linfócitos que reconhecem o antígeno</button>
+          <button class="quiz-opt" data-correct="false">D) Transformação de linfócitos T em células fagocíticas</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. A diversidade dos receptores de antígenos dos linfócitos é gerada principalmente por:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Fagocitose</button>
+          <button class="quiz-opt" data-correct="false">B) Inflamação</button>
+          <button class="quiz-opt" data-correct="true">C) Rearranjo somático dos genes dos receptores antigênicos</button>
+          <button class="quiz-opt" data-correct="false">D) Ativação do complemento</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Qual célula é responsável pela produção e secreção de grandes quantidades de anticorpos?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Linfócito T CD8⁺</button>
+          <button class="quiz-opt" data-correct="false">B) Célula NK</button>
+          <button class="quiz-opt" data-correct="true">C) Plasmócito</button>
+          <button class="quiz-opt" data-correct="false">D) Macrófago</button>
+        </div>
+      </div>
+
+      <!-- Casos Clínicos-->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Estudo de Caso</h3>
+        <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
+        
+        <!-- Caso 1 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 1: Infecção Bacteriana Extracelular</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente apresenta um quadro de infecção causada por uma bactéria que permanece principalmente no espaço extracelular. Após alguns dias, observa-se aumento significativo de anticorpos específicos. Qual tipo de imunidade adaptativa está predominando?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Imunidade humoral, na qual os linfócitos B são ativados e se diferenciam em plasmócitos, que produzem anticorpos contra a bactéria.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 2: Reinfecção e Memória</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente foi vacinado contra o HPV; anos depois, ele é infectado pelo mesmo vírus correspondente à vacina. A resposta imunológica do seu organismo ocorre mais rapidamente do que na primeira exposição. Qual mecanismo explica esse fenômeno?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A memória imunológica, pois a primeira exposição gerou linfócitos B e T de memória, que permitem uma resposta secundária mais rápida e eficiente.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 3: Alteração no MHC I</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente apresenta uma alteração genética rara que reduz drasticamente a expressão de moléculas de MHC I nas células nucleadas. Qual ativação essa alteração genética prejudicaria?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A ativação dos linfócitos T CD8⁺, que depende do MHC I para reconhecer peptídeos derivados principalmente de proteínas intracelulares.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 4 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 4: Imunodeficiência</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Gustavo apresenta uma alteração genética rara que impede o desenvolvimento adequado dos linfócitos B. O que essa alteração comprometeria na imunidade adaptativa?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A imunidade humoral, especialmente a produção de anticorpos, que são fabricados pelos linfócitos B.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 5 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 5: Linfócitos Autorreativos</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Durante o desenvolvimento dos linfócitos, algumas células apresentam receptores capazes de reconhecer fortemente componentes próprios do organismo. Por que essas células são potencialmente perigosas?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Porque podem atacar tecidos próprios e contribuir para o desenvolvimento de doenças autoimunes. Para evitar que isso ocorra, o mecanismo de tolerância central elimina ou modifica muitos linfócitos autorreativos durante seu desenvolvimento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="modulo-01.html" class="btn btn-ghost">&larr; Módulo 01: Inata</a>
+        <a href="modulo-03.html" class="btn btn-primary ripple">Próximo módulo: Células &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

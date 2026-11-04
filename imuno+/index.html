@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imuno+ · Aprenda Imunologia de um jeito que gruda</title>
+  <meta name="description" content="Plataforma educacional de Imunologia com módulos visuais, interativos e feitos para o vestibular, o ENEM e a graduação.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<!-- ============================= NAV ============================= -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Início</a>
+      <a href="conteudos.html">Conteúdos</a>
+      <a href="#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="conteudos.html" class="btn btn-primary ripple">
+        Começar agora 
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="index.html">Início</a>
+  <a href="conteudos.html">Conteúdos</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="conteudos.html" class="btn btn-primary" style="margin-top:20px; justify-content:center;">Começar agora</a>
+</div>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal is-visible">Sistema imunológico · edição interativa</span>
+      <h1 class="reveal is-visible">Seu corpo trava uma guerra invisível.<br><span class="grad">Aprenda a linguagem dela.</span></h1>
+      <p class="lead reveal is-visible">Imuno+ transforma a imunologia em módulos visuais, animados e progressivos, foi pensado para quem estuda para o vestibular, o ENEM ou a graduação e quer entender de verdade, não decorar.</p>
+      <div class="hero-actions reveal is-visible">
+        <a href="conteudos.html" class="btn btn-primary ripple">
+          Começar agora 
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+        <a href="#modulos" class="btn btn-ghost">Explorar conteúdos</a>
+      </div>
+      <div class="hero-stats reveal is-visible">
+        <div class="stat"><b><span class="counter" data-target="7">0</span></b><span>Módulos completos</span></div>
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-hidden="true">
+      <div class="orbit o1"></div>
+      <div class="orbit o2"></div>
+      <div class="orbit o3"></div>
+      <div class="cell-core"></div>
+
+      <svg class="antibody a1" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6 L32 30 M20 14 L32 30 L44 14 M32 30 L32 58 M22 46 L32 30 L42 46" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <svg class="antibody a2" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6 L32 30 M20 14 L32 30 L44 14 M32 30 L32 58 M22 46 L32 30 L42 46" stroke="#14B8A6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <svg class="antibody a3" viewBox="0 0 64 64" fill="none">
+        <path d="M32 6 L32 30 M20 14 L32 30 L44 14 M32 30 L32 58 M22 46 L32 30 L42 46" stroke="#8B7CF6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="pathogen p1"></div>
+      <div class="pathogen p2"></div>
+      <div class="pathogen p3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= STRIP ============================= -->
+<section class="strip">
+  <div class="container">
+    <span>Conteúdo alinhado com as principais referências de imunologia</span>
+    <div class="strip-items">
+      <span>Janeway</span>
+      <span>Abbas</span>
+      <span>USP · Medicina</span>
+      <span>ENEM</span>
+      <span>Vestibulares</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= MÓDULOS ============================= -->
+<section class="section" id="modulos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trilha de aprendizagem</span>
+      <h2>Sete módulos. Uma guerra inteira explicada.</h2>
+      <p>Do reconhecimento instantâneo de um invasor à memória que dura a vida toda. Cada módulo constrói sobre o anterior, com ilustrações, analogias e revisões.</p>
+    </div>
+
+    <div class="module-grid stagger">
+      <!-- Módulo 01 -->
+      <a href="modulos/modulo-01.html" class="mcard reveal-scale" style="--i:0">
+        <div class="mcard-icon"><i data-lucide="germ"></i></div>
+        <span class="mcard-tag">Módulo 01</span>
+        <h3>Imunidade Inata</h3>
+        <p>A primeira linha de defesa: barreiras, receptores de padrão e resposta imediata.</p>
+        <span class="mcard-cta">
+          Estudar agora 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+      
+      <!-- Módulo 02 -->
+      <a href="modulos/modulo-02.html" class="mcard reveal-scale" style="--i:1">
+        <div class="mcard-icon"><i data-lucide="Virus"></i></div>
+        <span class="mcard-tag">Módulo 02</span>
+        <h3>Imunidade Adaptativa</h3>
+        <p>Especificidade e memória: como o corpo aprende a reconhecer um inimigo.</p>
+        <span class="mcard-cta">
+          Estudar agora 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+      
+      <!-- Módulo 03 -->
+      <a href="modulos/modulo-03.html" class="mcard reveal-scale" style="--i:2">
+        <div class="mcard-icon"><i data-lucide="ShieldPlus"></i></div>
+        <span class="mcard-tag">Módulo 03</span>
+        <h3>Células do Sistema Imune</h3>
+        <p>Fagócitos, mastócitos, linfócitos, NK e ILCs — o elenco completo da defesa.</p>
+        <span class="mcard-cta">
+          Estudar agora 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top:52px;">
+      <a href="conteudos.html" class="btn btn-ghost">Ver todos os 7 módulos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= COMO FUNCIONA ============================= -->
+<section class="section" id="como-funciona" style="background:var(--mist);">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow" style="justify-content:center;">Metodologia</span>
+      <h2>Estudar imunologia sem parecer decoreba</h2>
+      <p>Cada módulo segue o mesmo ritmo: contexto visual, mecanismo, exemplo clínico e revisão ativa.</p>
+    </div>
+
+    <div class="timeline reveal" style="max-width:720px; margin-inline:auto;">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <span class="t-time">Etapa 01</span>
+        <h4>Contexto visual</h4>
+        <p>Ilustrações e diagramas mostram onde e quando aquele mecanismo age no corpo.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <span class="t-time">Etapa 02</span>
+        <h4>Mecanismo passo a passo</h4>
+        <p>Acordeões e abas quebram o processo em etapas curtas e sequenciais.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <span class="t-time">Etapa 03</span>
+        <h4>Exemplo clínico</h4>
+        <p>Casos reais — de uma alergia a uma vacina — ancoram a teoria na prática.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <span class="t-time">Etapa 04</span>
+        <h4>Revisão ativa</h4>
+        <p>Flashcards e perguntas de múltipla escolha fecham o ciclo de memorização.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DESTAQUE / ILUSTRAÇÃO ============================= -->
+<section class="section">
+  <div class="container" style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+    <div class="reveal">
+      <div class="figure" style="background: transparent; padding: 0; border: none;">
+        <img src="./Imagens/Imunologia-Index.avif" alt="Ilustração da sinapse imunológica" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sinapse imunológica</span>
+      <h2 style="margin-top:14px; font-size:clamp(28px,3.4vw,38px);">Cada ilustração explica um mecanismo, não só decora a página</h2>
+      <a href="conteudos.html" class="btn btn-primary ripple" style="margin-top:28px;">Ver o sistema visual completo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CTA FINAL ============================= -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="glass reveal-scale" style="border-radius:var(--radius-lg); padding:70px 60px; text-align:center; position:relative; overflow:hidden;">
+      <div style="position:absolute; inset:0; background:var(--grad-cell); opacity:.06;"></div>
+      <span class="eyebrow" style="justify-content:center;">Comece hoje</span>
+      <h2 style="margin-top:16px; font-size:clamp(28px,3.6vw,42px);">Sua próxima prova de imunologia já tem um plano</h2>
+      <p style="margin-top:14px; color:var(--ink-soft);">Sete módulos, zero decoreba. Explore de graça, sem cadastro.</p>
+      <a href="conteudos.html" class="btn btn-primary ripple" style="margin-top:30px;">
+        Explorar conteúdos 
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <span class="brand">Imuno<span style="color:var(--teal)">+</span></span>
+      <p class="desc">Uma plataforma para transformar a imunologia em algo visual, memorável e, sim, até divertido.</p>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="conteudos.html">Todos os módulos</a></li>
+        <li><a href="#como-funciona">Metodologia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Módulos populares</h4>
+      <ul>
+        <li><a href="modulos/modulo-01.html">Imunidade Inata</a></li>
+        <li><a href="conteudos.html">Anticorpos e Antígenos</a></li>
+        <li><a href="conteudos.html">Alergia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">Central de ajuda</a></li>
+        <li><a href="#">Fale conosco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Imuno+. Plataforma educacional.</span>
+    <span>Feito com HTML5 &amp; CSS3 — sem frameworks.</span>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="main.js" defer></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

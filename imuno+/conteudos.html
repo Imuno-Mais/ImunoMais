@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conteúdos · Imuno+</title>
+  <meta name="description" content="Todos os módulos de imunologia: imunidade inata, adaptativa, células de defesa, anticorpos, MHC, tolerância e alergia.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="container">
+    <a href="index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Início</a>
+      <a href="conteudos.html" class="active">Conteúdos</a>
+      <a href="index.html#como-funciona">Como funciona</a>
+    </nav>
+    
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="index.html">Início</a>
+  <a href="conteudos.html">Conteúdos</a>
+  <a href="index.html#como-funciona">Como funciona</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal is-visible">Biblioteca completa</span>
+    <h1 class="reveal is-visible" style="font-size:clamp(32px,4.6vw,52px); margin-top:14px;">Sete módulos para dominar a imunologia</h1>
+    <p class="lead reveal is-visible" style="max-width:600px;">Escolha por onde começar. Cada card te leva direto para a página de estudo daquele tema.</p>
+    <div class="filter-bar reveal is-visible">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="inata">Imunidade Inata</button>
+      <button class="filter-btn" data-filter="adaptativa">Imunidade Adaptativa</button>
+      <button class="filter-btn" data-filter="celulas">Células</button>
+      <button class="filter-btn" data-filter="clinica">Aplicação clínica</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="container">
+    <div class="full-grid stagger" id="grid">
+      
+      <!-- Módulo 01 -->
+      <a href="modulos/modulo-01.html" class="mcard reveal-scale" data-cat="inata" style="--i:0">
+        <div class="mcard-icon"><i data-lucide="germ"></i></div>
+        <span class="mcard-tag">Módulo 01</span>
+        <h3>Imunidade Inata</h3>
+        <p>A primeira linha de defesa: barreiras, receptores de padrão e resposta imediata.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 02 -->
+      <a href="modulos/modulo-02.html" class="mcard reveal-scale" data-cat="adaptativa" style="--i:1">
+        <div class="mcard-icon"><i data-lucide="Virus"></i></div>
+        <span class="mcard-tag">Módulo 02</span>
+        <h3>Imunidade Adaptativa</h3>
+        <p>Especificidade e memória: como o corpo aprende a reconhecer um inimigo.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 03 -->
+      <a href="modulos/modulo-03.html" class="mcard reveal-scale" data-cat="celulas" style="--i:2">
+        <div class="mcard-icon"><i data-lucide="ShieldPlus"></i></div>
+        <span class="mcard-tag">Módulo 03</span>
+        <h3>Células do Sistema Imune</h3>
+        <p>Fagócitos, mastócitos, linfócitos, NK e ILCs — o elenco completo da defesa.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 04 -->
+      <a href="conteudos.html" class="mcard reveal-scale" data-cat="adaptativa" style="--i:0">
+        <div class="mcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8">
+            <path d="M12 4 L12 14 M6 8 L12 14 L18 8 M12 14 L12 20"/>
+          </svg>
+        </div>
+        <span class="mcard-tag">Módulo 04</span>
+        <h3>Anticorpos e Antígenos</h3>
+        <p>Estrutura em Y, isotipos e a lógica do encaixe molecular chave-fechadura.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 05 -->
+      <a href="conteudos.html" class="mcard reveal-scale" data-cat="adaptativa" style="--i:1">
+        <div class="mcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8">
+            <path d="M4 12h4l3-8 4 16 3-8h4"/>
+          </svg>
+        </div>
+        <span class="mcard-tag">Módulo 05</span>
+        <h3>Ativação da Célula B</h3>
+        <p>Do reconhecimento do antígeno à produção massiva de anticorpos.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 06 -->
+      <a href="conteudos.html" class="mcard reveal-scale" data-cat="celulas" style="--i:2">
+        <div class="mcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8B7CF6" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <path d="M9 9h6v6H9z"/>
+          </svg>
+        </div>
+        <span class="mcard-tag">Módulo 06</span>
+        <h3>Apresentação de Antígeno e MHC</h3>
+        <p>Como as células mostram fragmentos de invasores aos linfócitos T.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 07 -->
+      <a href="conteudos.html" class="mcard reveal-scale" data-cat="clinica" style="--i:0">
+        <div class="mcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8">
+            <path d="M12 2a5 5 0 015 5c0 3-2 4-2 7M12 2a5 5 0 00-5 5c0 3 2 4 2 7M9 14h6v6a3 3 0 01-6 0z"/>
+          </svg>
+        </div>
+        <span class="mcard-tag">Módulo 07</span>
+        <h3>Tolerância Imunológica e Autoimunidade</h3>
+        <p>Por que o corpo não ataca a si mesmo — e o que acontece quando falha.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Módulo 08 -->
+      <a href="conteudos.html" class="mcard reveal-scale" data-cat="clinica" style="--i:1">
+        <div class="mcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.8">
+            <path d="M12 21s-8-5-8-11a5 5 0 018-4 5 5 0 018 4c0 6-8 11-8 11z"/>
+          </svg>
+        </div>
+        <span class="mcard-tag">Módulo 08</span>
+        <h3>Alergia</h3>
+        <p>Quando a defesa reage a inimigos que não existem — do pólen ao amendoim.</p>
+        <span class="mcard-cta">
+          Estudar 
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <span class="brand">Imuno<span style="color:var(--teal)">+</span></span>
+      <p class="desc">Uma plataforma para transformar a imunologia em algo visual, memorável e, sim, até divertido.</p>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="conteudos.html">Todos os módulos</a></li>
+        <li><a href="index.html#como-funciona">Metodologia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Módulos populares</h4>
+      <ul>
+        <li><a href="modulos/modulo-01.html">Imunidade Inata</a></li>
+        <li><a href="conteudos.html">Alergia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">Central de ajuda</a></li>
+        <li><a href="#">Fale conosco</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Imuno+. Protótipo educacional.</span>
+    <span>Feito com HTML5 &amp; CSS3 — sem frameworks.</span>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="main.js" defer></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
