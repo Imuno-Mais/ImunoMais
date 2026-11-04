@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alergia · Imuno+</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Início</a>
+      <a href="../conteudos.html" class="active">Conteúdos</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="../conteudos.html" class="btn btn-ghost">&larr; Todos os módulos</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="../index.html">Início</a>
+  <a href="../conteudos.html">Conteúdos</a>
+</div>
+
+<div class="study-shell">
+  
+  <aside class="study-sidebar">
+    <h5>Módulo 06</h5>
+    <a class="side-link active" href="#introducao">Introdução</a>
+    <a class="side-link" href="#tipos-hipersensibilidade">Tipos de Hipersensibilidade</a>
+    <a class="side-link" href="#fatores-manifestacoes">Fatores e Manifestações</a>
+    <a class="side-link" href="#revisao">Revisão ativa</a>
+
+    <h5>Outros módulos</h5>
+    <a class="side-link" href="modulo-02.html">02 · Imunidade Adaptativa</a>
+    <a class="side-link" href="modulo-03.html">03 · Células do Sistema Imune</a>
+    <a class="side-link" href="modulo-04.html">04 · Anticorpos e Antígenos</a>
+    <a class="side-link" href="modulo-05.html">05 · Tolerância Imunológica</a>
+    <a class="side-link" href="modulo-07.html">07 · Imunologia do Transplante</a>
+  </aside>
+
+  <main class="study-content">
+
+    <div class="study-header reveal is-visible">
+      <span class="pill">Módulo 06 &rarr; 20 min de leitura</span>
+      <h1>Alergia</h1>
+      <p class="sub">Quando o organismo apresenta reações exacerbadas do sistema imunológico a antígenos não microbianos, como o pólen e alimentos.</p>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <section id="introducao" class="reveal">
+      <h2>O que é alergia?</h2>
+      <p>As alergias são reações do sistema imunológico que ocorrem em resposta a antígenos não microbianos. Elas são mediadas por células de defesa que produzem citocinas, como a IL-4, IL-5 e IL-13, ou anticorpos específicos, como a IgE.</p>
+      
+      <p>Em suma, a alergia acontece quando o organismo produz receptores imunológicos para antígenos que, normalmente, não seriam considerados patogênicos, como o pólen, proteínas alimentares ou veneno de insetos.</p>
+
+      <div class="callout atencao">
+        <div class="callout-title">⚠️ Atenção!</div>
+        <p>A alergia alimentar envolve diretamente o sistema imunológico. Já a intolerância alimentar envolve problemas no sistema digestivo, geralmente devido à falta de enzimas para digerir determinado nutriente.</p>
+      </div>
+    </section>
+
+    <!-- TIPOS DE HIPERSENSIBILIDADE -->
+    <section id="tipos-hipersensibilidade" class="reveal">
+      <br>
+      <h2>Tipos de Hipersensibilidade</h2>
+      <p>A resposta alérgica é classificada dentro de um grupo mais amplo chamado de Reações de Hipersensibilidade. Existem quatro tipos principais, cada um mediado por mecanismos imunológicos distintos.</p>
+
+      <div class="tabs" style="margin-top:20px;">
+        <div class="tabs-head">
+          <button class="tab-btn active" data-tab="tipo-i">Tipo I</button>
+          <button class="tab-btn" data-tab="tipo-ii">Tipo II</button>
+          <button class="tab-btn" data-tab="tipo-iii">Tipo III</button>
+          <button class="tab-btn" data-tab="tipo-iv">Tipo IV</button>
+        </div>
+        
+        <!-- Tipo I -->
+        <div class="tab-panel active" data-panel="tipo-i">
+          <p><strong>Tipo I: Hipersensibilidade Imediata (mediada por IgE)</strong></p>
+          <p style="margin-top:10px;"><strong>Mecanismo:</strong> Na primeira exposição (sensibilização), o alérgeno é apresentado a células T auxiliares do perfil Th2, que secretam IL-4 e IL-13 e induzem linfócitos B a produzirem IgE específica. Essa IgE se liga aos receptores de alta afinidade (FcεRI) de mastócitos e basófilos. Em nova exposição, o alérgeno faz ligação cruzada entre moléculas de IgE, provocando degranulação e liberação de histamina, triptase, leucotrienos, prostaglandinas e citocinas.</p>
+        
+          <div class="figure" style="margin: 20px 0; background: transparent; padding: 0; border: none;">
+            <img src="../Imagens/Sequencia-Modulo-06.jpeg" alt="Sequência de eventos nas reações de hipersensibilidade imediata." style="width: 100%; max-width: 450px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+            <p style="text-align: center; font-size: 0.9em; color: var(--ink-soft); margin-top: 10px;">Sequência de eventos nas reações de hipersensibilidade imediata.</p>
+          </div>
+
+          <p><strong>Tempo:</strong> Minutos após a exposição (fase imediata), com possível fase tardia em 2 a 4 horas, mediada por eosinófilos e outras células.</p>
+          <p style="margin-top:10px;"><strong>Exemplos:</strong> Rinite alérgica, asma alérgica, urticária, alergia alimentar, alergia a veneno de insetos, alergia a medicamentos (como penicilina) e anafilaxia.</p>
+        </div>
+        
+        <!-- Tipo II -->
+        <div class="tab-panel" data-panel="tipo-ii">
+          <p><strong>Tipo II: Hipersensibilidade Citotóxica (mediada por anticorpos)</strong></p>
+          <p style="margin-top:10px;"><strong>Mecanismo:</strong> Anticorpos IgG ou IgM se ligam a antígenos presentes na superfície de células ou na matriz extracelular. Os principais efeitos são a ativação do complemento (formação do complexo de ataque à membrana), opsonização, fagocitose, citotoxicidade celular dependente de anticorpo (ADCC) e, em alguns casos, disfunção celular sem destruição (quando anticorpos estimulam ou bloqueiam receptores).</p>
+          <p style="margin-top:10px;"><strong>Tempo:</strong> De minutos a horas.</p>
+          <p style="margin-top:10px;"><strong>Exemplos:</strong> Reação transfusional hemolítica, doença hemolítica do recém-nascido, anemia hemolítica autoimune, pênfigo vulgar, miastenia gravis e doença de Graves.</p>
+        </div>
+
+        <!-- Tipo III -->
+        <div class="tab-panel" data-panel="tipo-iii">
+          <p><strong>Tipo III: Hipersensibilidade por Imunocomplexos</strong></p>
+          <p style="margin-top:10px;"><strong>Mecanismo:</strong> Complexos antígeno-anticorpo solúveis, formados em excesso de antígeno, não são adequadamente eliminados e se depositam em tecidos, como vasos sanguíneos, glomérulos renais e articulações. Ali, ativam o complemento (gerando C3a e C5a) e recrutam neutrófilos, que liberam enzimas lisossômicas e radicais livres, causando lesão tecidual e inflamação.</p>
+          <p style="margin-top:10px;"><strong>Tempo:</strong> De 3 a 10 horas na reação de Arthus (local) e de 1 a 3 semanas na doença do soro (sistêmica).</p>
+          <p style="margin-top:10px;"><strong>Exemplos:</strong> Lúpus eritematoso sistêmico, glomerulonefrite pós-estreptocócica, doença do soro, reação de Arthus e vasculites por imunocomplexos.</p>
+        </div>
+
+        <!-- Tipo IV -->
+        <div class="tab-panel" data-panel="tipo-iv">
+          <p><strong>Tipo IV: Hipersensibilidade Tardia (mediada por células T)</strong></p>
+          <p style="margin-top:10px;"><strong>Mecanismo:</strong> Esta reação <strong>não depende de anticorpos</strong>. Linfócitos T sensibilizados reconhecem o antígeno apresentado por células apresentadoras e causam lesão por duas vias principais: células T CD4+ (Th1 e Th17) secretam citocinas como IFN-γ e ativam macrófagos, e células T CD8+ citotóxicas destroem diretamente as células-alvo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATORES E MANIFESTAÇÕES -->
+    <section id="fatores-manifestacoes" class="reveal">
+      <br>
+      <h2>Fatores associados e manifestações</h2>
+      
+      <div class="accordion" style="margin-top:20px;">
+        <div class="accordion-item open">
+          <button class="accordion-head">Quais fatores podem estar associados à alergia? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <ul style="margin: 0; padding-left: 20px;">
+                <li><strong>Genéticos:</strong> Predisposição genética aumenta o risco.</li>
+                <li><strong>Ambientais:</strong> Exposição a alérgenos, poluição e tabagismo.</li>
+                <li><strong>Hipótese da higiene:</strong> A menor exposição a microrganismos na infância poderia favorecer o desvio da resposta imune para o perfil Th2, em vez do perfil Th1.</li>
+                <li><strong>Barreira epitelial:</strong> Falhas na barreira da pele ou das mucosas facilitam a sensibilização.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Quais são as manifestações clínicas mais comuns? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              As manifestações mais comuns incluem rinite alérgica, conjuntivite alérgica, asma alérgica, dermatite atópica, alergia alimentar, anafilaxia, urticária e angioedema.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Como é feito o tratamento das alergias? <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              O tratamento baseia-se no uso de medicamentos prescritos por um médico, como anti-histamínicos, corticóides e broncodilatadores. É fundamental não realizar automedicação, pois isso pode agravar severamente o quadro clínico.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVISÃO ATIVA -->
+    <section id="revisao">
+      <br>
+      <div class="reveal">
+        <h2>Revisão ativa</h2>
+        <p>Vire os cartões para testar o que você reteve.</p>
+      </div>
+
+      <!-- Flashcards-->
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
+        
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é alergia, do ponto de vista imunológico?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Reação de hipersensibilidade do tipo I, contra antígenos não microbianos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual anticorpo é o principal responsável pela alergia?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>O anticorpo IgE, que se liga ao receptor FcεRI de mastócitos e basófilos, sensibilizando-os.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Quais citocinas induzem os linfócitos B a produzir IgE?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>A IL-4 e IL-13, produzidas pelas células Th2, promovem a troca de classe para IgE. (A IL-5 atua ativando eosinófilos).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é alérgeno?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>É qualquer substância não microbiana que possa desencadear uma resposta imune exacerbada em um indivíduo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 200px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual a diferença entre a fase imediata e a fase tardia da reação alérgica?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Fase imediata ocorre em minutos, dominada por histamina. A tardia (2 a 24h) apresenta infiltrado de eosinófilos e neutrófilos, mantendo a inflamação.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 200px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é atopia?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>É a predisposição genética à produção exacerbada de anticorpos IgE contra alérgenos comuns encontrados no ambiente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Perguntas Rápidas -->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Perguntas Rápidas</h3>
+        
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Sob influência da IL-4, os linfócitos T CD4+ virgens se diferenciam em qual subtipo na fase de sensibilização?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Th1</button>
+          <button class="quiz-opt" data-correct="true">B) Th2</button>
+          <button class="quiz-opt" data-correct="false">C) Th17</button>
+          <button class="quiz-opt" data-correct="false">D) Treg</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Qual dos mediadores abaixo é pré-formado e estocado nos grânulos dos mastócitos?</strong></p>
+          <button class="quiz-opt" data-correct="true">A) Histamina</button>
+          <button class="quiz-opt" data-correct="false">B) Leucotrieno C4</button>
+          <button class="quiz-opt" data-correct="false">C) Prostaglandina D2</button>
+          <button class="quiz-opt" data-correct="false">D) PAF (fator ativador de plaquetas)</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Qual citocina produzida pelas células Th2 é a principal responsável pelo recrutamento e ativação de eosinófilos?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) IL-2</button>
+          <button class="quiz-opt" data-correct="false">B) IFN-γ</button>
+          <button class="quiz-opt" data-correct="false">C) IL-12</button>
+          <button class="quiz-opt" data-correct="true">D) IL-5</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Segundo a hipótese da higiene:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) A maior exposição a microrganismos na infância aumenta o risco de alergia</button>
+          <button class="quiz-opt" data-correct="false">B) A alergia depende exclusivamente de fatores genéticos</button>
+          <button class="quiz-opt" data-correct="true">C) A menor exposição a microrganismos na infância favorece o perfil Th2 em vez do Th1</button>
+          <button class="quiz-opt" data-correct="false">D) A higiene não tem relação com o sistema imune</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Qual exame detecta sensibilização a um alérgeno específico por meio da aplicação do extrato na pele e leitura da pápula formada?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Teste de Coombs</button>
+          <button class="quiz-opt" data-correct="false">B) Hemograma com contagem de eosinófilos</button>
+          <button class="quiz-opt" data-correct="false">C) Dosagem de IgG total</button>
+          <button class="quiz-opt" data-correct="true">D) Prick test (teste cutâneo de leitura imediata)</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Qual célula, além do mastócito, expressa FcεRI e libera mediadores na reação alérgica?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Neutrófilo</button>
+          <button class="quiz-opt" data-correct="true">B) Basófilo</button>
+          <button class="quiz-opt" data-correct="false">C) Plasmócito</button>
+          <button class="quiz-opt" data-correct="false">D) Linfócito T citotóxico</button>
+        </div>
+        
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>7. A sensibilização ocorre quando:</strong></p>
+          <button class="quiz-opt" data-correct="true">A) O primeiro contato com o alérgeno leva à produção de IgE específica, sem sintomas</button>
+          <button class="quiz-opt" data-correct="false">B) O primeiro contato já causa anafilaxia grave</button>
+          <button class="quiz-opt" data-correct="false">C) Os mastócitos são destruídos</button>
+          <button class="quiz-opt" data-correct="false">D) O organismo produz apenas IgM</button>
+        </div>
+      </div>
+
+      <!-- Casos Clínicos-->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Estudos de Caso</h3>
+        <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
+        
+        <!-- Caso 1 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 1</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Uma menina de 8 anos come um brigadeiro com pasta de amendoim. Em 10 minutos, apresenta urticária generalizada, edema de lábios, chiado no peito e queda da pressão arterial. Os pais contam que ela já havia tido coceira na boca após comer amendoim uma vez. Qual o tipo de hipersensibilidade envolvido e por que a reação foi tão rápida?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Hipersensibilidade do Tipo I (mediada por IgE). Na primeira exposição (a coceira prévia) ocorreu a sensibilização, produzindo IgE específica que se ligou aos mastócitos. Na nova exposição, o alérgeno fez ligação cruzada rápida e causou degranulação imediata.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 2</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Uma mulher de 30 anos usa um brinco de bijuteria novo. Dois dias depois, surge uma placa vermelha, com coceira e pequenas vesículas no lóbulo da orelha. O teste é positivo para níquel. Por que a reação só apareceu após cerca de 48 horas?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Trata-se de hipersensibilidade do Tipo IV, que é dependente de linfócitos T sensibilizados e não de anticorpos imediatos. É necessário tempo para o recrutamento e ativação celular no local, levando de 24 a 72 horas para surgir o quadro.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 3</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Uma mulher Rh negativa, grávida do segundo filho, teve o primeiro filho Rh positivo e não recebeu imunoglobulina anti-D após o parto. O segundo bebê, também Rh positivo, nasce com icterícia e anemia. Por que o primeiro filho não é afetado, mas o segundo sim?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> No primeiro parto, a mãe é sensibilizada pelas hemácias fetais e produz anticorpos anti-Rh. Na gestação seguinte, os anticorpos IgG maternos atravessam a placenta e atacam as hemácias do feto (Hipersensibilidade do Tipo II).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 4 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 4</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Uma jovem tem coriza, espirros e coceira nos olhos sempre na primavera devido a pólen. O médico recomenda anti-histamínicos, que costumam funcionar bem. Por que esses remédios são eficazes nesse caso?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A rinite alérgica é uma hipersensibilidade do Tipo I, em que a histamina liberada pelos mastócitos é um dos principais mediadores dos sintomas. Os anti-histamínicos bloqueiam os receptores da histamina no corpo, reduzindo os efeitos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 5 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 5</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um homem recebeu soro antiofídico de origem equina após uma picada de cobra. Cerca de 10 dias depois, apresenta febre, manchas, dores nas articulações e aumento dos linfonodos. Por que os sintomas demoraram 10 dias?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> É a doença do soro (Hipersensibilidade do Tipo III). Demorou porque o organismo precisou de tempo para produzir anticorpos contra as proteínas estranhas do soro. Quando foram produzidos, formaram imunocomplexos circulantes que se depositaram nos tecidos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="modulo-05.html" class="btn btn-ghost">&larr; Módulo 05: Tolerância...</a>
+        <a href="modulo-07.html" class="btn btn-primary ripple">Próximo módulo: Imunologia do Transplante &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imunologia do Transplante · Imuno+</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Início</a>
+      <a href="../conteudos.html" class="active">Conteúdos</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="../conteudos.html" class="btn btn-ghost">&larr; Todos os módulos</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="../index.html">Início</a>
+  <a href="../conteudos.html">Conteúdos</a>
+</div>
+
+<div class="study-shell">
+  
+  <aside class="study-sidebar">
+    <h5>Módulo 07</h5>
+    <a class="side-link active" href="#introducao">Introdução</a>
+    <a class="side-link" href="#conceitos">Tipos de Enxertos</a>
+    <a class="side-link" href="#base-molecular">Base Molecular (HLA)</a>
+    <a class="side-link" href="#reconhecimento">Reconhecimento</a>
+    <a class="side-link" href="#mecanismos-tratamento">Mecanismos e Prevenção</a>
+    <a class="side-link" href="#revisao">Revisão ativa</a>
+
+    <h5>Outros módulos</h5>
+    <a class="side-link" href="modulo-01.html">01 · Imunidade Inata</a>
+    <a class="side-link" href="modulo-02.html">02 · Imunidade Adaptativa</a>
+    <a class="side-link" href="modulo-03.html">03 · Células do Sistema Imune</a>
+    <a class="side-link" href="modulo-04.html">04 · Anticorpos e Antígenos</a>
+    <a class="side-link" href="modulo-05.html">05 · Tolerância Imunológica</a>
+    <a class="side-link" href="modulo-06.html">06 · Alergia</a>
+  </aside>
+
+  <main class="study-content">
+
+    <div class="study-header reveal is-visible">
+      <span class="pill">Módulo 07 &rarr; 15 min de leitura</span>
+      <h1>Imunologia do Transplante</h1>
+      <p class="sub">A resposta do sistema imunológico quando células, tecidos ou órgãos são transferidos de um indivíduo para outro.</p>
+    </div>
+
+    <!-- INTRODUÇÃO -->
+    <section id="introducao" class="reveal">
+      <h2>O que é a imunologia do transplante?</h2>
+      <p>A imunologia do transplante estuda as reações do sistema de defesa do corpo diante da introdução de tecidos ou órgãos de outro organismo. O principal desafio nessa área é a rejeição, que é essencialmente uma <strong>resposta imune adaptativa</strong>, dotada de especificidade e memória imunológica.</p>
+      <p>Por conta dessa memória, um segundo enxerto proveniente do mesmo doador seria rejeitado de forma ainda mais rápida, fenômeno conhecido como rejeição de segundo contato.</p>
+    </section>
+
+    <!-- CONCEITOS BÁSICOS -->
+    <section id="conceitos" class="reveal">
+      <h2>Conceitos básicos: Tipos de Enxertos</h2>
+      <p>Dependendo da origem do tecido transferido, os transplantes recebem diferentes classificações, que determinam diretamente o risco de rejeição:</p>
+
+      <div class="tabs" style="margin-top:20px;">
+        <div class="tabs-head">
+          <button class="tab-btn active" data-tab="autologo">Autólogo</button>
+          <button class="tab-btn" data-tab="singenico">Singênico</button>
+          <button class="tab-btn" data-tab="aloenxerto">Aloenxerto</button>
+          <button class="tab-btn" data-tab="xenoenxerto">Xenoenxerto</button>
+        </div>
+        
+        <div class="tab-panel active" data-panel="autologo">
+          <p><strong>Enxerto autólogo:</strong> É o transplante de tecido do <strong>próprio indivíduo</strong> para ele mesmo. Nesse caso, não há rejeição imunológica, pois o corpo reconhece as células como próprias.</p>
+        </div>
+        
+        <div class="tab-panel" data-panel="singenico">
+          <p><strong>Enxerto singênico:</strong> Realizado entre <strong>gêmeos idênticos</strong> (geneticamente iguais). Por possuírem o mesmo código genético, a aceitação costuma ser perfeita.</p>
+        </div>
+        
+        <div class="tab-panel" data-panel="aloenxerto">
+          <p><strong>Aloenxerto:</strong> Realizado entre <strong>indivíduos geneticamente diferentes da mesma espécie</strong>. Este é o tipo mais comum na prática clínica e o que mais exige cuidados contra a rejeição.</p>
+        </div>
+        
+        <div class="tab-panel" data-panel="xenoenxerto">
+          <p><strong>Xenoenxerto:</strong> Realizado entre <strong>espécies diferentes</strong> (por exemplo, válvulas cardíacas de porco em humanos).</p>
+        </div>
+      </div>
+
+      <div class="callout curiosidade" style="margin-top: 24px;">
+        <div class="callout-title">💡 Curiosidade: A exceção perfeita</div>
+        <p>Gêmeos idênticos (monozigóticos) possuem exatamente o mesmo código genético e o mesmo sistema HLA. Por isso, um transplante entre eles não sofre rejeição imunológica e dispensa o uso de remédios imunossupressores.</p>
+      </div>
+    </section>
+
+    <!-- BASE MOLECULAR -->
+    <section id="base-molecular" class="reveal">
+      <br>
+      <h2>Base molecular: O papel do MHC (HLA)</h2>
+      <p>As moléculas do MHC — chamadas de HLA (Human Leukocyte Antigen) nos humanos — são os principais alvos da rejeição, pois são altamente polimórficas (variam muito de pessoa para pessoa).</p>
+
+      <div class="accordion" style="margin-top:20px;">
+        <div class="accordion-item open">
+          <button class="accordion-head">Classe I (HLA-A, B, C) <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Estão presentes em praticamente todas as células nucleadas do corpo e apresentam antígenos aos linfócitos T CD8+.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Classe II (HLA-DR, DP, DQ) <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Estão presentes em células apresentadoras de antígenos (como células dendríticas, macrófagos e linfócitos B) e apresentam antígenos aos linfócitos T CD4+.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-head">Outros Fatores <span class="accordion-icon">+</span></button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              Além do HLA principal, também influenciam na compatibilidade os <strong>antígenos menores de histocompatibilidade</strong> (peptídeos de proteínas polimórficas apresentados pelo MHC) e os antígenos do sistema <strong>ABO</strong> (tipagem sanguínea).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECONHECIMENTO -->
+    <section id="reconhecimento" class="reveal">
+      <br>
+      <h2>Reconhecimento dos aloantígenos</h2>
+      <p>O sistema imunológico do receptor pode detectar as moléculas estranhas do enxerto através de diferentes vias de reconhecimento.</p>
+
+      <div class="figure" style="margin: 20px 0; background: transparent; padding: 0; border: none;">
+        <img src="../Imagens/Reconhecimento-Modulo-07.jpeg" alt="Reconhecimento direto e indireto de aloantígenos" style="width: 100%; max-width: 500px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+        <p style="text-align: center; font-size: 0.9em; color: var(--ink-soft); margin-top: 10px;">Reconhecimento direto e indireto de aloantígenos.</p>
+      </div>
+
+      <ul>
+        <li><strong>Via direta:</strong> Os linfócitos T do receptor reconhecem moléculas do MHC intactas diretamente na superfície das células apresentadoras do doador (que migram do enxerto para os linfonodos). Essa via explica a forte resposta aguda inicial, pois muitos linfócitos T reagem de forma cruzada com o MHC alogênico.</li>
+        <li style="margin-top: 8px;"><strong>Via indireta:</strong> As células apresentadoras do próprio receptor captam proteínas do doador (inclusive moléculas de MHC), as processam e apresentam seus peptídeos nas suas próprias moléculas de MHC. Essa via está mais associada à rejeição crônica e à resposta de anticorpos.</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 0.9em; color: var(--ink-soft);"><em>Obs: Algumas fontes descrevem ainda uma terceira via, a semidireta.</em></p>
+    </section>
+
+    <!-- MECANISMOS EFETORES E PREVENÇÃO -->
+    <section id="mecanismos-tratamento" class="reveal">
+      <br>
+      <h2>Mecanismos efetores e Prevenção</h2>
+      <p>A rejeição é desencadeada principalmente pelos <strong>Linfócitos T</strong>. Os CD8+ (citotóxicos) destroem diretamente as células do enxerto, enquanto os CD4+ secretam citocinas (como IFN-γ), ativam macrófagos e causam inflamação, resultando em lesão vascular e hipersensibilidade tardia.</p>
+
+      <p style="margin-top: 16px;"><strong>Como prevenir e tratar?</strong></p>
+      <p>A prevenção consiste na tipagem HLA e ABO (para buscar a melhor compatibilidade possível entre doador e receptor), uso de medicamentos imunossupressores e no bloqueio da coestimulação como estratégia para tentar induzir a tolerância do organismo.</p>
+
+      <div class="callout atencao" style="margin-top: 20px;">
+        <div class="callout-title">⚠️ Atenção!</div>
+        <p>A imunossupressão prolongada tem efeitos colaterais severos, pois aumenta o risco de infecções oportunistas e de desenvolvimento de neoplasias (cânceres).</p>
+      </div>
+    </section>
+
+    <!-- REVISÃO ATIVA -->
+    <section id="revisao">
+      <br>
+      <div class="reveal">
+        <h2>Revisão ativa</h2>
+        <p>Vire os cartões para testar o que você reteve desta aula.</p>
+      </div>
+
+      <!-- Flashcards-->
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
+        
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Quais moléculas são os principais alvos da rejeição de aloenxertos?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>As moléculas do MHC (HLA), devido ao seu alto grau de polimorfismo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual é a causa da rejeição HIPERAGUDA?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>É causada por anticorpos pré-formados (ABO ou anti-HLA) que ativam rapidamente o sistema complemento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>A rejeição aguda celular é mediada principalmente por quais células?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Linfócitos T CD4+ e linfócitos T CD8+ citotóxicos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que caracteriza a rejeição crônica?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Perda progressiva da função do enxerto (ao longo de meses a anos), acompanhada de vasculopatia e fibrose.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Quais loci HLA são mais importantes para a compatibilidade em transplantes?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>HLA-A, HLA-B (pertencentes à classe I) e HLA-DR (pertencente à classe II).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Para que serve a prova cruzada (crossmatch) antes do transplante?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Para detectar anticorpos do receptor contra células do doador, evitando a rejeição hiperaguda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Perguntas Rápidas-->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Perguntas Rápidas</h3>
+        
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. O que caracteriza um transplante alogênico?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Transplante de tecidos entre indivíduos geneticamente idênticos.</button>
+          <button class="quiz-opt" data-correct="true">B) Transplante de tecidos entre indivíduos diferentes da mesma espécie.</button>
+          <button class="quiz-opt" data-correct="false">C) Transplante de tecidos entre indivíduos de espécies diferentes.</button>
+          <button class="quiz-opt" data-correct="false">D) Transplante de tecidos de uma pessoa para ela mesma.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Qual é a principal função das moléculas HLA no contexto dos transplantes?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Produzir anticorpos contra os tecidos transplantados.</button>
+          <button class="quiz-opt" data-correct="false">B) Impedir completamente a ativação dos linfócitos T.</button>
+          <button class="quiz-opt" data-correct="true">C) Apresentar peptídeos aos linfócitos T e participar do reconhecimento imunológico.</button>
+          <button class="quiz-opt" data-correct="false">D) Destruir diretamente todas as células do órgão transplantado.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Qual alternativa descreve corretamente o MHC de classe I?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) É expresso exclusivamente por linfócitos B.</button>
+          <button class="quiz-opt" data-correct="true">B) É expresso pela maioria das células nucleadas e apresenta peptídeos aos linfócitos T CD8+.</button>
+          <button class="quiz-opt" data-correct="false">C) É expresso somente por células apresentadoras de antígenos e ativa linfócitos T CD4+.</button>
+          <button class="quiz-opt" data-correct="false">D) Apresenta exclusivamente antígenos extracelulares aos linfócitos T CD4+.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Qual alternativa descreve corretamente o MHC de classe II?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Está presente em todas as células nucleadas e ativa linfócitos T CD8+.</button>
+          <button class="quiz-opt" data-correct="false">B) É responsável pela produção de anticorpos pelos plasmócitos.</button>
+          <button class="quiz-opt" data-correct="true">C) Apresenta peptídeos aos linfócitos T CD4+ e é expresso principalmente por APCs profissionais.</button>
+          <button class="quiz-opt" data-correct="false">D) Atua exclusivamente na ativação do sistema complemento.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Qual é a função dos imunossupressores utilizados em pacientes transplantados?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Eliminar todos os leucócitos do organismo de maneira permanente.</button>
+          <button class="quiz-opt" data-correct="false">B) Estimular a rejeição do órgão para aumentar sua adaptação.</button>
+          <button class="quiz-opt" data-correct="false">C) Aumentar a produção de anticorpos contra o enxerto.</button>
+          <button class="quiz-opt" data-correct="true">D) Reduzir a resposta imunológica contra o órgão transplantado, diminuindo o risco de rejeição.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Qual é a importância da compatibilidade HLA entre doador e receptor?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Ela elimina completamente qualquer possibilidade de rejeição.</button>
+          <button class="quiz-opt" data-correct="false">B) Ela impede a necessidade de acompanhamento clínico após o transplante.</button>
+          <button class="quiz-opt" data-correct="true">C) Maior compatibilidade pode reduzir o reconhecimento alogênico e o risco de rejeição, embora não o elimine.</button>
+          <button class="quiz-opt" data-correct="false">D) Ela impede a produção de todos os anticorpos pelo receptor.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>7. O que é a doença do enxerto contra o hospedeiro (DECH)?</strong></p>
+          <button class="quiz-opt" data-correct="true">A) Condição em que células imunocompetentes do doador atacam tecidos do receptor.</button>
+          <button class="quiz-opt" data-correct="false">B) Condição em que o receptor ataca exclusivamente as hemácias do doador.</button>
+          <button class="quiz-opt" data-correct="false">C) Resposta causada exclusivamente por anticorpos preexistentes do receptor.</button>
+          <button class="quiz-opt" data-correct="false">D) Uma reação alérgica sem participação de linfócitos.</button>
+        </div>
+      </div>
+
+      <!-- Casos Clínicos-->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Estudo de Casos</h3>
+        <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
+        
+        <!-- Caso 1 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 1: Complicação Pós-Cirúrgica Imediata</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente de 45 anos recebe um transplante renal. Poucos minutos após a restauração do fluxo sanguíneo, o rim apresenta intensa trombose vascular e perda de função. Exames identificam anticorpos preexistentes contra moléculas HLA do doador. Qual é o tipo de rejeição e o mecanismo envolvido?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> O quadro é característico de <strong>rejeição hiperaguda</strong>. Os anticorpos preexistentes do receptor reconhecem antígenos do doador presentes no endotélio vascular do enxerto. Essa ligação ativa o complemento, provoca lesão endotelial e estimula a coagulação, causando trombose rápida.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 2: Disfunção a Longo Prazo</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um homem de 58 anos recebeu um transplante renal há cinco anos. Nos últimos meses, apresentou perda progressiva da função renal. A biópsia revelou fibrose intersticial, atrofia tubular e alterações vasculares. Qual tipo de rejeição deve ser investigado e por quê?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Deve ser investigada a <strong>rejeição crônica</strong>. Respostas imunológicas persistentes ao longo do tempo podem contribuir para lesões vasculares, inflamação e fibrose. Isso compromete gradualmente a irrigação e a estrutura do órgão.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 3: A Importância da Compatibilidade</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Dois pacientes precisam de transplante. O primeiro tem alta compatibilidade HLA com seu doador, o segundo não. Por que o paciente com maior compatibilidade tende a apresentar menor risco de rejeição imunológica?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A maior compatibilidade HLA reduz as diferenças reconhecidas como estranhas pelo sistema imunológico, diminuindo a ativação dos linfócitos T contra o enxerto. Entretanto, o risco nunca é eliminado completamente devido à presença de outros aloantígenos menores.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 4 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 4: Lesão Microvascular</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente transplantado apresenta redução da função do órgão. Os exames identificam anticorpos específicos contra o HLA do doador, e a biópsia mostra lesão microvascular. Como os anticorpos contribuem para essa rejeição?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Os anticorpos específicos se ligam a antígenos presentes nas células endoteliais do enxerto. Essa ligação pode ativar o complemento e outros mecanismos inflamatórios, causando lesões na microvasculatura e o consequente comprometimento do órgão.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 5 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 5: Linfócitos T Reguladores</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Pesquisadores buscam estimular células T reguladoras (Tregs) para reduzir o uso de imunossupressores. Como as Tregs podem contribuir para a tolerância imunológica ao órgão transplantado?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> As Tregs controlam a intensidade das respostas imunológicas liberando citocinas imunorreguladoras (como IL-10 e TGF-β) e modulando a ativação de outras células. Isso pode reduzir ataques prejudiciais ao enxerto e favorecer a tolerância.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div style="margin-top:56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="modulo-06.html" class="btn btn-ghost">&larr; Módulo 06: Alergia</a>
+        <a href="../conteudos.html" class="btn btn-primary ripple">Voltar aos Conteúdos &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="../main.js" defer></script>
+</body>
+</html>
