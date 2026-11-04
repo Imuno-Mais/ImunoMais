@@ -1,15 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // =========================================================================
-  // COMPORTAMENTOS GLOBAIS
-  // =========================================================================
 
-  // ---- Forçar a página a iniciar no topo ao recarregar ----
+  // UI GERAL
+  
+
+  // Evita que o navegador restaure a posição de rolagem ao dar reload
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
   }
   window.scrollTo(0, 0);
 
-  // ---- Nav: estado ao rolar ----
+  // Transição do header ao fazer scroll
   const nav = document.getElementById('nav');
   const backTopBtn = document.getElementById('backTop');
 
@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     
+    // Mostra botão de voltar ao topo
     if (backTopBtn) {
       backTopBtn.classList.toggle('show', window.scrollY > 500);
     }
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ---- Menu mobile ----
+  // Controle do menu mobile
   const navToggle = document.getElementById('navToggle');
   const mobileNav = document.getElementById('mobileNav');
   const mobileClose = document.getElementById('mobileClose');
@@ -43,20 +44,21 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
   }
   
+  // Fecha o menu ao clicar em um link
   if (mobileNav) {
     mobileNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => mobileNav.classList.remove('open'));
     });
   }
 
-  // ---- Voltar ao topo ----
+  // Scroll suave para o topo
   if (backTopBtn) {
     backTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
-  // ---- Revelar ao rolar ----
+ // Animação de fade in via IntersectionObserver
   const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
   if (revealEls.length > 0) {
     const revealObserver = new IntersectionObserver((entries) => {
@@ -66,12 +68,15 @@ document.addEventListener('DOMContentLoaded', () => {
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { 
+      rootMargin: '50px 0px 0px 0px', 
+      threshold: 0.04
+    });
     
     revealEls.forEach(el => revealObserver.observe(el));
   }
 
-  // ---- Barras de progresso animadas ----
+  // Progresso das barras
   const progressBars = document.querySelectorAll('.progress-bar');
   if (progressBars.length > 0) {
     const progressObserver = new IntersectionObserver((entries) => {
@@ -87,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     progressBars.forEach(bar => progressObserver.observe(bar));
   }
 
-  // ---- Contadores numéricos ----
+  // Contadores animados
   const counters = document.querySelectorAll('.counter');
   if (counters.length > 0) {
     function animateCounter(el) {
@@ -121,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     counters.forEach(c => counterObserver.observe(c));
   }
 
-  // ---- Efeito ripple nos botões ----
+  // Efeito ripple custom
   document.querySelectorAll('.ripple').forEach(btn => {
     btn.addEventListener('click', function(e) {
       const rect = this.getBoundingClientRect();
@@ -134,11 +139,11 @@ document.addEventListener('DOMContentLoaded', () => {
       span.style.top = (e.clientY - rect.top - size / 2) + 'px';
       
       this.appendChild(span);
-      setTimeout(() => span.remove(), 650);
+      setTimeout(() => span.remove(), 650); 
     });
   });
 
-  // ---- Partículas flutuantes no hero (decorativas) ----
+  // Background estético no Hero
   const stage = document.querySelector('.hero-stage');
   if (stage) {
     for (let i = 0; i < 14; i++) {
@@ -152,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // ---- Tilt 3D leve nos cards de módulo ----
+  // Tilt nos cards
   document.querySelectorAll('.mcard').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
@@ -166,11 +171,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // =========================================================================
-  // COMPORTAMENTOS ESPECÍFICOS DE PÁGINAS
-  // =========================================================================
+  
 
-  // ---- Filtro de categorias (conteudos.html) ----
+  // INTERAÇÕES DOS COMPONENTES
+  
+  // Filtro
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('#grid .mcard');
   
@@ -189,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Acordeões ----
+  // Accordion
   const accordions = document.querySelectorAll('.accordion-item');
   if (accordions.length > 0) {
     accordions.forEach(item => {
@@ -216,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Tabs ----
+  // Abas
   const tabs = document.querySelectorAll('.tabs');
   if (tabs.length > 0) {
     tabs.forEach(tabGroup => {
@@ -234,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Flashcards ----
+  // Flashcards (Flip)
   const flashcards = document.querySelectorAll('.flashcard');
   if (flashcards.length > 0) {
     flashcards.forEach(card => {
@@ -242,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Quiz ----
+  // Quiz Simples
   const quizCards = document.querySelectorAll('.quiz-card');
   if (quizCards.length > 0) {
     quizCards.forEach(card => {
@@ -262,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---- Sidebar scroll-spy ----
+  // Sidebar: Highlighting via scroll
   const sections = document.querySelectorAll('.study-content section[id]');
   const sideLinks = document.querySelectorAll('.side-link');
   

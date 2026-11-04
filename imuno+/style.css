@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
 
 :root {
-  /* ---- Cores: Paleta "Sinapse Imune" ---- */
+  /* Variáveis globais: sistema de cores, fontes e espaçamentos padrão*/
   --blue:        #2563EB;
   --blue-light:  #60A5FA;
   --teal:        #14B8A6;
@@ -35,7 +35,7 @@
   --ease-soft: cubic-bezier(.4,0,.2,1);
 }
 
-/* Evita animações para usuários que preferem movimento reduzido nas configurações do SO */
+/* Acessibilidade*/
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -45,7 +45,7 @@
   }
 }
 
-/* ---------------------------------- Reset e Base ---------------------------------- */
+/* ---------------------------------- Reset Base ---------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -100,7 +100,7 @@ h1, h2, h3, h4 {
   border-radius: 4px;
 }
 
-/* ---------------------------------- Classes Utilitárias (Containers e Seções) ---------------------------------- */
+/* ---------------------------------- Utilitários Globais ---------------------------------- */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -108,6 +108,7 @@ h1, h2, h3, h4 {
   padding: 0 32px;
 }
 
+/* Título de apoio*/
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -156,11 +157,11 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
-/* Animações de revelação ao rolar a página */
+/* Classes de estado manipuladas pelo script do IntersectionObserver*/
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .reveal.is-visible {
@@ -170,8 +171,8 @@ h1, h2, h3, h4 {
 
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.94);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transform: scale(0.97);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .reveal-scale.is-visible {
@@ -234,6 +235,7 @@ h1, h2, h3, h4 {
   transform: translateX(4px);
 }
 
+/* Efeito visual de bolha/clique*/
 .ripple {
   position: relative;
   overflow: hidden;
@@ -255,7 +257,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* ---------------------------------- Barra de Navegação (Nav) ---------------------------------- */
+/* ---------------------------------- Navegação Superior (Header) ---------------------------------- */
 .nav {
   position: fixed;
   top: 0;
@@ -342,7 +344,7 @@ h1, h2, h3, h4 {
   display: none;
 }
 
-/* ---------------------------------- Seção Principal (Hero) ---------------------------------- */
+/* ---------------------------------- Seção Hero (Capa) ---------------------------------- */
 .hero {
   position: relative;
   padding: 190px 0 140px;
@@ -410,7 +412,7 @@ h1, h2, h3, h4 {
   content: attr(data-suffix);
 }
 
-/* Animação do palco científico no Hero (Células e Anticorpos) */
+/* Arte do Hero: Órbitas, patógenos e células animadas */
 .hero-stage {
   position: relative;
   height: 520px;
@@ -560,7 +562,9 @@ h1, h2, h3, h4 {
   opacity: 0.5;
 }
 
-/* ---------------------------------- Efeito de Vidro (Glassmorphism) ---------------------------------- */
+/* ---------------------------------- Componentes Isolados ---------------------------------- */
+
+/* Efeito Glassmorphism usado em fundos sobrepostos */
 .glass {
   background: rgba(255,255,255,0.6);
   backdrop-filter: blur(18px) saturate(160%);
@@ -569,7 +573,7 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-md);
 }
 
-/* ---------------------------------- Faixa de Logos / Referências ---------------------------------- */
+/* Faixa de logotipos e parceiros */
 .strip {
   padding: 36px 0;
   border-top: 1px solid var(--line);
@@ -599,13 +603,14 @@ h1, h2, h3, h4 {
   font-size: 15px;
 }
 
-/* ---------------------------------- Cards de Módulos e Grid ---------------------------------- */
+/* Grade dos cards. */
 .module-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 26px;
 }
 
+/* Estilo do Card individual de Módulo */
 .mcard {
   position: relative;
   border-radius: var(--radius-md);
@@ -728,7 +733,7 @@ h1, h2, h3, h4 {
   transform: translateX(5px);
 }
 
-/* ---------------------------------- Rodapé (Footer) ---------------------------------- */
+/* ---------------------------------- Rodapé ---------------------------------- */
 .footer {
   background: var(--ink);
   color: #C6D0E4;
@@ -800,7 +805,7 @@ h1, h2, h3, h4 {
   gap: 12px;
 }
 
-/* ---------------------------------- Componentes Genéricos (Reutilizáveis) ---------------------------------- */
+/* ---------------------------------- Componentes de Conteúdo (UI Interna) ---------------------------------- */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -813,7 +818,7 @@ h1, h2, h3, h4 {
   color: var(--ink-soft);
 }
 
-/* Caixas de destaque (Dicas, Atenção, Curiosidades) */
+/* Caixas de destaque*/
 .callout {
   border-radius: var(--radius-md);
   padding: 24px 26px;
@@ -863,7 +868,7 @@ h1, h2, h3, h4 {
   color: var(--teal);
 }
 
-/* Sanfona (Acordeão) */
+/* Acordeão para organizar conteúdos longos*/
 .accordion-item {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -908,7 +913,7 @@ h1, h2, h3, h4 {
   font-size: 14.5px;
 }
 
-/* Abas (Tabs) */
+/* Sistema de abas para visualização de conteúdo horizontalmente */
 .tabs-head {
   display: flex;
   gap: 6px;
@@ -952,7 +957,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Cartões de Estudo (Flashcards) */
+/* Flashcards */
 .flash-wrap {
   perspective: 1200px;
 }
@@ -1009,7 +1014,7 @@ h1, h2, h3, h4 {
   opacity: 0.6;
 }
 
-/* Linha do Tempo (Timeline) */
+/* linha do tempo */
 .timeline {
   position: relative;
   margin-top: 40px;
@@ -1074,7 +1079,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* Tabela de Comparação */
+/* tabelas comparativas */
 .compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1114,7 +1119,7 @@ h1, h2, h3, h4 {
   margin-top: 2px;
 }
 
-/* Layout da Página de Estudo (Sidebar e Conteúdo) */
+/* ---------------------------------- Layout da Página de Estudo (Módulos) ---------------------------------- */
 .study-shell {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -1359,7 +1364,7 @@ h1, h2, h3, h4 {
   font-size: 28px;
 }
 
-/* ---------------------------------- Responsividade (Media Queries) ---------------------------------- */
+/* ---------------------------------- Responsividade Geral ---------------------------------- */
 @media (max-width: 1080px) {  
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1425,9 +1430,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* =========================================================================
-   PÁGINA DE CONTEÚDOS
-   ========================================================================= */
+/* ---------------------------------- Página de Conteúdos (Catálogo de Módulos) ---------------------------------- */
 .page-hero {
   padding: 180px 0 60px;
   background: linear-gradient(180deg, var(--mist), #fff);

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anticorpos e Antígenos · Imuno+</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="container">
+    <a href="../index.html" class="brand">
+      Imuno<span style="color:var(--teal)">+</span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Início</a>
+      <a href="../conteudos.html" class="active">Conteúdos</a>
+      <a href="../index.html#como-funciona">Como funciona</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="../conteudos.html" class="btn btn-ghost">&larr; Todos os módulos</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="../index.html">Início</a>
+  <a href="../conteudos.html">Conteúdos</a>
+</div>
+
+<div class="study-shell">
+  
+  <aside class="study-sidebar">
+    <h5>Módulo 04</h5>
+    <a class="side-link active" href="#introducao">O que são?</a>
+    <a class="side-link" href="#estrutura">Estrutura Geral</a>
+    <a class="side-link" href="#detalhes">Detalhes Moleculares</a>
+    <a class="side-link" href="#revisao">Revisão Prática</a>
+
+    <h5>Outros módulos</h5>
+    <a class="side-link" href="modulo-01.html">01 · Imunidade Inata</a>
+    <a class="side-link" href="modulo-02.html">02 · Imunidade Adaptativa</a>
+    <a class="side-link" href="modulo-03.html">03 · Células do Sistema Imune</a>
+    <a class="side-link" href="modulo-05.html">05 · Tolerância Imunológica e Autoimunidade</a>
+    <a class="side-link" href="modulo-06.html">06 · Alergia</a>
+  </aside>
+
+  <main class="study-content">
+
+    <div class="study-header reveal is-visible">
+      <span class="pill">Módulo 04 &rarr; 15 min de leitura</span>
+      <h1>Anticorpos e Antígenos</h1>
+      <p class="sub">Compreenda como o sistema imunológico reconhece moléculas estranhas e utiliza proteínas especializadas para neutralizar essas ameaças de forma específica e eficiente.</p>
+    </div>
+
+    <!-- O QUE SÃO -->
+    <section id="introducao" class="reveal">
+      <h2>O que são?</h2>
+      <p>Os antígenos são quaisquer moléculas estranhas que o sistema imunológico não reconhece, enquanto os anticorpos são proteínas que circulam pelo corpo em busca de antígenos, como resposta do sistema imunológico.</p>
+      
+      <p>Os anticorpos são produzidos apenas por linfócitos B e podem ser encontrados de duas formas:</p>
+      <ul>
+        <li>Na superfície da membrana das células B, agindo como receptores para antígenos e dando início à resposta humoral;</li>
+        <li>No plasma sanguíneo, nas secreções mucosas e no fluido intersticial dos tecidos.</li>
+      </ul>
+
+      <p>Quando os linfócitos B são ativados, eles se diferenciam em plasmócitos, que secretam anticorpos específicos correspondentes ao antígeno que causou a ativação.</p>
+      <p>Durante a resposta imunológica, esses anticorpos liberados são essenciais na defesa, pois neutralizam toxinas microbianas (que fazem mal ao organismo), diminuem a disseminação dos patógenos e estão relacionados a diversos outros mecanismos de defesa, como, por exemplo, a ativação do sistema complemento.</p>
+
+      <div class="callout atencao" style="margin-top:16px;">
+        <div class="callout-title">⚠️ Atenção!</div>
+        <p>Os plasmócitos não liberam todos os anticorpos presentes; alguns permanecem na superfície da membrana.</p>
+      </div>
+    </section>
+
+    <!-- ESTRUTURA GERAL -->
+    <section id="estrutura" class="reveal">
+      <br>
+      <h2>Características estruturais gerais dos anticorpos</h2>
+      <p>Os anticorpos compartilham entre si características estruturais básicas, presentes em todas essas proteínas; porém, nas regiões ligantes, possuem diversidade e especificidade para cada antígeno.</p>
+
+      
+      <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+        <img src="../Imagens/MoleculaEstrutural-Modulo-04.jpeg" alt="Molécula estrutural de um anticorpo" style="width: 100%; max-width: 500px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+        <p style="text-align: center; font-size: 0.9em; color: var(--ink-soft); margin-top: 10px;">Molécula estrutural de um anticorpo.</p>
+      </div>
+
+      <p>O anticorpo possui formato de “Y” e sua composição contém quatro cadeias polipeptídicas: duas cadeias pesadas idênticas (H, de heavy) e duas cadeias leves idênticas (L, de light), unidas por pontes dissulfeto (cada leve à sua pesada e as duas pesadas entre si).</p>
+
+      <div class="callout curiosidade" style="margin-top:16px;">
+        <div class="callout-title">💡 Você sabia?</div>
+        <p>Os antígenos possuem sítios de ligação específicos, chamados de epítopos, que são os locais em que os anticorpos fazem o reconhecimento.</p>
+      </div>
+    </section>
+
+    <!-- DETALHES MOLECULARES -->
+    <section id="detalhes" class="reveal">
+      <br>
+      <h2>Detalhes Moleculares</h2>
+      <p>A estrutura em "Y" do anticorpo é dividida em diferentes domínios e regiões funcionais responsáveis tanto pelo reconhecimento do antígeno quanto pela resposta efetora do sistema imune.</p>
+
+      <div class="tabs" style="margin-top:20px;">
+        <div class="tabs-head">
+          <button class="tab-btn active" data-tab="dominios">Domínios Ig</button>
+          <button class="tab-btn" data-tab="regioes">Regiões (V e C)</button>
+          <button class="tab-btn" data-tab="fragmentos">Fragmentos Fab e Fc</button>
+        </div>
+        
+        <!-- Domínios Ig -->
+        <div class="tab-panel active" data-panel="dominios">
+          <p><strong>Domínios de imunoglobulina:</strong></p>
+          <p>Cada cadeia é formada por domínios Ig, unidades de aproximadamente 110 aminoácidos dobradas em duas folhas β pregueadas, estabilizadas por uma ponte dissulfeto interna.</p>
+          <ul style="margin-top: 10px; margin-left: 20px;">
+            <li><strong>Cadeia leve:</strong> 1 domínio variável (VL) e 1 constante (CL).</li>
+            <li><strong>Cadeia pesada:</strong> 1 domínio variável (VH) e 3 constantes (CH1, CH2, CH3). IgM e IgE têm um quarto domínio (CH4).</li>
+          </ul>
+        </div>
+        
+        <!-- Regiões Variável e Constante -->
+        <div class="tab-panel" data-panel="regioes">
+          <p><strong>Regiões variável e constante:</strong></p>
+          <p style="margin-top:10px;"><strong>Região variável (V):</strong> fica na extremidade dos “braços” do Y.</p>
+          <p style="margin-top:10px;"><strong>Região constante (C):</strong> é a mesma entre anticorpos do mesmo isotipo e define a função efetora, como ativar o complemento, ligar-se a receptores de Fc em fagócitos e atravessar a placenta.</p>
+        </div>
+
+        <!-- Fragmentos Fab e Fc -->
+        <div class="tab-panel" data-panel="fragmentos">
+          <p><strong>Fragmentos Fab e Fc:</strong></p>
+          <ul style="margin-top: 10px; margin-left: 20px;">
+            <li><strong>Fab (fragment antigen binding):</strong> inclui a cadeia leve inteira e VH + CH1. É a parte que reconhece o antígeno.</li>
+            <li style="margin-top:10px;"><strong>Fc (fragment crystallizable):</strong> formado por CH2 e CH3 (e CH4) das duas cadeias pesadas. Interage com receptores de Fc e com o complemento.</li>
+          </ul>
+          <p style="margin-top:10px; font-size: 0.9em; color: var(--ink-soft);"><em>Observação: O CDR3 é o mais variável das três regiões determinantes de complementaridade e contribui muito para a diversidade de reconhecimento.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVISÃO ATIVA E PRÁTICA -->
+    <section id="revisao">
+      <br>
+      <div class="reveal">
+        <h2>Revisão ativa</h2>
+        <p>Vire os cartões para testar o que você reteve desta aula.</p>
+      </div>
+
+      <!-- Flashcards-->
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
+        
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA 1</span>
+                <h4>Quantas cadeias polipeptídicas formam uma molécula de anticorpo e quais são elas?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Quatro: duas cadeias pesadas (H) idênticas e duas cadeias leves (L) idênticas, unidas por pontes dissulfeto.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 180px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA 2</span>
+                <h4>Qual é a função da região variável (V) do anticorpo?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Reconhecer e ligar o antígeno. Ela fica na extremidade N-terminal e é responsável pela especificidade do anticorpo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 200px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA 3</span>
+                <h4>O que são as CDRs e quantas existem em cada cadeia?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>São as regiões determinantes de complementaridade, segmentos de hipervariabilidade. Há três por cadeia (CDR1, 2 e 3). Formam o sítio de ligação ao antígeno (parátopo).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 200px;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA 4</span>
+                <h4>Qual é a diferença entre as CDRs e as regiões de arcabouço (framework)?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>As CDRs são as alças hipervariáveis que contatam o antígeno. As regiões de arcabouço são trechos mais conservados entre elas que dão sustentação.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard" style="height: 220px; grid-column: 1 / -1;">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA 5</span>
+                <h4>Qual é a diferença entre a forma de membrana e a forma secretada do anticorpo?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>A forma de membrana atua como receptor (BCR) e tem um segmento transmembrana hidrofóbico. A forma secretada não tem essa porção e circula no sangue e em outros líquidos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Perguntas Rápidas -->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Perguntas Rápidas</h3>
+        
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual é a composição básica de uma molécula de anticorpo?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Uma cadeia pesada e uma cadeia leve</button>
+          <button class="quiz-opt" data-correct="true">B) Duas cadeias pesadas e duas cadeias leves</button>
+          <button class="quiz-opt" data-correct="false">C) Duas cadeias pesadas e quatro cadeias leves</button>
+          <button class="quiz-opt" data-correct="false">D) Quatro cadeias pesadas idênticas</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Qual região do anticorpo é responsável pela especificidade de ligação ao antígeno?</strong></p>
+          <button class="quiz-opt" data-correct="true">A) Região variável (VH e VL)</button>
+          <button class="quiz-opt" data-correct="false">B) Região de dobradiça</button>
+          <button class="quiz-opt" data-correct="false">C) Fragmento Fc</button>
+          <button class="quiz-opt" data-correct="false">D) Região constante da cadeia pesada</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Quais domínios formam o fragmento Fab?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) VH, CH2, VL e CH3</button>
+          <button class="quiz-opt" data-correct="false">B) CL e CH3</button>
+          <button class="quiz-opt" data-correct="false">C) CH2 e CH3</button>
+          <button class="quiz-opt" data-correct="true">D) VH, CH1, VL e CL</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Qual é a principal função da região de dobradiça?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Determinar a classe do anticorpo</button>
+          <button class="quiz-opt" data-correct="false">B) Ligar o anticorpo à membrana do linfócito B</button>
+          <button class="quiz-opt" data-correct="false">C) Unir as cadeias leves entre si</button>
+          <button class="quiz-opt" data-correct="true">D) Dar flexibilidade aos braços Fab para ligar epítopos distantes entre si</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Sobre as cadeias leves, é correto afirmar que:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Um anticorpo pode ter uma cadeia κ e uma λ ao mesmo tempo</button>
+          <button class="quiz-opt" data-correct="false">B) As cadeias leves definem a classe do anticorpo</button>
+          <button class="quiz-opt" data-correct="false">C) As cadeias κ e λ têm funções efetoras diferentes</button>
+          <button class="quiz-opt" data-correct="true">D) Em humanos, a maioria dos anticorpos tem cadeias κ</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Qual característica estrutural define a dobra de imunoglobulina?</strong></p>
+          <button class="quiz-opt" data-correct="true">A) Duas folhas β antiparalelas unidas por uma ponte dissulfeto intracadeia</button>
+          <button class="quiz-opt" data-correct="false">B) Um barril de α-hélices</button>
+          <button class="quiz-opt" data-correct="false">C) Uma α-hélice única estabilizada por pontes de hidrogênio</button>
+          <button class="quiz-opt" data-correct="false">D) Uma fita β única sem pontes dissulfeto</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>7. Que tipo de ligação une covalentemente as cadeias pesadas e leves entre si?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Ligações peptídicas</button>
+          <button class="quiz-opt" data-correct="true">B) Pontes dissulfeto</button>
+          <button class="quiz-opt" data-correct="false">C) Pontes de hidrogênio apenas</button>
+          <button class="quiz-opt" data-correct="false">D) Ligações glicosídicas</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>8. Quais isotipos têm um quarto domínio constante (CH4) na cadeia pesada?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) IgA e IgD</button>
+          <button class="quiz-opt" data-correct="false">B) IgD e IgG</button>
+          <button class="quiz-opt" data-correct="false">C) IgG e IgA</button>
+          <button class="quiz-opt" data-correct="true">D) IgM e IgE</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>9. Qual é o termo usado para o sítio do anticorpo que se liga ao antígeno?</strong></p>
+          <button class="quiz-opt" data-correct="true">A) Parátopo</button>
+          <button class="quiz-opt" data-correct="false">B) Epítopo</button>
+          <button class="quiz-opt" data-correct="false">C) Hapteno</button>
+          <button class="quiz-opt" data-correct="false">D) Idiotipo constante</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>10. Qual aminoácido é abundante na região dobradiça e contribui para sua flexibilidade?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Fenilalanina</button>
+          <button class="quiz-opt" data-correct="true">B) Prolina</button>
+          <button class="quiz-opt" data-correct="false">C) Triptofano</button>
+          <button class="quiz-opt" data-correct="false">D) Valina</button>
+        </div>
+      </div>
+
+      <!-- Casos Clínicos -->
+      <div class="reveal" style="margin-top:40px;">
+        <h3>Estudo de Caso</h3>
+        <p style="margin-bottom: 20px;">Leia a situação e tente resolver antes de conferir a resposta.</p>
+        
+        <!-- Caso 1 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 1</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um paciente tem uma mutação que altera os aminoácidos dos CDRs de todos os seus anticorpos, mas mantém intactas as regiões constantes. O que se espera?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Alteração da especificidade de ligação ao antígeno, com funções efetoras do Fc preservadas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 2</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Uma pesquisadora analisa um linfócito B e observa que seu receptor de antígeno (BCR) é uma imunoglobulina ancorada na membrana, enquanto o mesmo clone, após se diferenciar em plasmócito, passa a secretar anticorpos solúveis com o mesmo sítio de ligação. Qual é a diferença estrutural entre as duas formas?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A forma de membrana tem um segmento transmembrana hidrofóbico e uma curta cauda citoplasmática na cadeia pesada.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 3</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um micróbio tem na superfície vários epítopos idênticos repetidos, mas separados por distâncias variadas. Qual característica estrutural do anticorpo permite que ele ligue dois desses epítopos ao mesmo tempo, mesmo com espaçamentos diferentes?
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A dobradiça, rica em prolina, permite que os braços Fab se movam e se afastem, ajustando-se à distância entre os epítopos e favorecendo a ligação bivalente.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 4 -->
+        <div class="quiz-card" style="margin-bottom: 20px;">
+          <h4 style="margin-bottom:12px;">Caso 4</h4>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Situação:</strong> Um estudante analisa o esquema de um anticorpo e identifica um domínio de cerca de 110 aminoácidos formado por duas folhas β antiparalelas unidas por uma ponte dissulfeto. Ele conclui corretamente que:
+          </p>
+          <div class="accordion" style="margin:0;">
+            <div class="accordion-item" style="margin:0;">
+              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
+              <div class="accordion-body">
+                <div class="accordion-body-inner" style="padding-top:10px;">
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> Esse domínio exibe a dobra de imunoglobulina, também presente em outras proteínas do sistema imune.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div style="margin-top:56px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <a href="modulo-03.html" class="btn btn-ghost">&larr; Módulo 03: Células do Sistema...</a>
+        <a href="modulo-05.html" class="btn btn-primary ripple">Próximo módulo: Tolerância Imunológica &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="back-to-top" id="backTop" aria-label="Voltar ao topo">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="../main.js" defer></script>
+</body>
+</html>
