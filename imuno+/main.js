@@ -247,24 +247,185 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Quiz Simples
-  const quizCards = document.querySelectorAll('.quiz-card');
-  if (quizCards.length > 0) {
-    quizCards.forEach(card => {
+  // Quiz em formato de Cards Interativos (passa para a próxima pergunta ao responder)
+  const allQuizCards = Array.from(document.querySelectorAll('.quiz-card')).filter(
+    card => card.querySelectorAll('.quiz-opt').length > 0
+  );
+
+  if (allQuizCards.length > 0) {
+    const parentContainer = allQuizCards[0].parentElement;
+    const deck = document.createElement('div');
+    deck.className = 'quiz-deck';
+
+    const header = document.createElement('div');
+    header.className = 'quiz-deck-header';
+    header.innerHTML = `
+      <div class="quiz-deck-meta">
+        <span class="quiz-step-badge" id="quizStepBadge">Pergunta 1 de ${allQuizCards.length}</span>
+        <div class="quiz-dots" id="quizDots"></div>
+      </div>
+      <div class="quiz-deck-progress">
+        <div class="quiz-deck-progress-bar" id="quizDeckBar"></div>
+      </div>
+    `;
+
+    const stageEl = document.createElement('div');
+    stageEl.className = 'quiz-deck-stage';
+
+    const footer = document.createElement('div');
+    footer.className = 'quiz-deck-footer';
+    footer.innerHTML = `
+      <button type="button" class="btn btn-ghost quiz-nav-btn" id="quizPrevBtn">&larr; Anterior</button>
+      <span class="quiz-feedback-msg" id="quizFeedbackMsg">Selecione uma alternativa para avançar</span>
+      <button type="button" class="btn btn-primary quiz-nav-btn" id="quizNextBtn">Próxima pergunta &rarr;</button>
+    `;
+
+    const summaryCard = document.createElement('div');
+    summaryCard.className = 'quiz-summary-card';
+    summaryCard.style.display = 'none';
+    summaryCard.innerHTML = `
+      <span class="quiz-step-badge">Revisão concluída</span>
+      <h4 style="margin-top:12px; font-size:22px;">Você completou todas as perguntas!</h4>
+      <p id="quizScoreText" style="margin-top:8px;"></p>
+      <button type="button" class="btn btn-primary" id="quizRestartBtn" style="margin-top:18px;">Refazer perguntas</button>
+    `;
+
+    parentContainer.insertBefore(deck, allQuizCards[0]);
+    deck.appendChild(header);
+    deck.appendChild(stageEl);
+    allQuizCards.forEach(card => stageEl.appendChild(card));
+    stageEl.appendChild(summaryCard);
+    deck.appendChild(footer);
+
+    const dotsContainer = header.querySelector('#quizDots');
+    const stepBadge = header.querySelector('#quizStepBadge');
+    const progressBar = header.querySelector('#quizDeckBar');
+    const prevBtn = footer.querySelector('#quizPrevBtn');
+    const nextBtn = footer.querySelector('#quizNextBtn');
+    const feedbackMsg = footer.querySelector('#quizFeedbackMsg');
+    const scoreText = summaryCard.querySelector('#quizScoreText');
+    const restartBtn = summaryCard.querySelector('#quizRestartBtn');
+
+    let currentIdx = 0;
+    let autoAdvanceTimer = null;
+    const answeredState = new Array(allQuizCards.length).fill(null);
+
+    allQuizCards.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'quiz-dot';
+      dot.textContent = idx + 1;
+      dot.addEventListener('click', () => {
+        if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+        showQuestion(idx);
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.querySelectorAll('.quiz-dot'));
+
+    function showQuestion(index) {
+      summaryCard.style.display = 'none';
+      footer.style.display = 'flex';
+      currentIdx = index;
+
+      allQuizCards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === currentIdx);
+      });
+
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === currentIdx);
+        d.classList.toggle('done-correct', answeredState[i] === true);
+        d.classList.toggle('done-wrong', answeredState[i] === false);
+      });
+
+      stepBadge.textContent = `Pergunta ${currentIdx + 1} de ${allQuizCards.length}`;
+      progressBar.style.width = `${((currentIdx + 1) / allQuizCards.length) * 100}%`;
+
+      prevBtn.disabled = currentIdx === 0;
+      nextBtn.textContent = currentIdx === allQuizCards.length - 1 ? 'Finalizar →' : 'Próxima pergunta →';
+
+      if (answeredState[currentIdx] === true) {
+        feedbackMsg.textContent = 'Resposta correta!';
+        feedbackMsg.className = 'quiz-feedback-msg is-correct';
+      } else if (answeredState[currentIdx] === false) {
+        feedbackMsg.textContent = 'Alternativa incorreta. Tente outra ou avance.';
+        feedbackMsg.className = 'quiz-feedback-msg is-wrong';
+      } else {
+        feedbackMsg.textContent = 'Selecione uma alternativa para avançar';
+        feedbackMsg.className = 'quiz-feedback-msg';
+      }
+    }
+
+    function showSummary() {
+      allQuizCards.forEach(card => card.classList.remove('is-active'));
+      footer.style.display = 'none';
+      summaryCard.style.display = 'block';
+      const correctCount = answeredState.filter(v => v === true).length;
+      scoreText.textContent = `Você acertou ${correctCount} de ${allQuizCards.length} perguntas.`;
+      progressBar.style.width = '100%';
+      stepBadge.textContent = `Concluído (${allQuizCards.length}/${allQuizCards.length})`;
+    }
+
+    allQuizCards.forEach((card, idx) => {
       const opts = card.querySelectorAll('.quiz-opt');
-      
+
       opts.forEach(opt => {
         opt.addEventListener('click', () => {
+          if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
           opts.forEach(o => o.classList.remove('correct', 'wrong'));
-          
-          if (opt.dataset.correct === 'true') {
+
+          const isCorrect = opt.dataset.correct === 'true';
+          if (isCorrect) {
             opt.classList.add('correct');
+            answeredState[idx] = true;
+            feedbackMsg.textContent = 'Resposta correta! Avançando...';
+            feedbackMsg.className = 'quiz-feedback-msg is-correct';
           } else {
             opt.classList.add('wrong');
+            answeredState[idx] = false;
+            feedbackMsg.textContent = 'Quase! Avançando para a próxima...';
+            feedbackMsg.className = 'quiz-feedback-msg is-wrong';
           }
+
+          dots[idx].classList.toggle('done-correct', isCorrect);
+          dots[idx].classList.toggle('done-wrong', !isCorrect);
+
+          autoAdvanceTimer = setTimeout(() => {
+            if (currentIdx < allQuizCards.length - 1) {
+              showQuestion(currentIdx + 1);
+            } else {
+              showSummary();
+            }
+          }, 950);
         });
       });
     });
+
+    prevBtn.addEventListener('click', () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      if (currentIdx > 0) showQuestion(currentIdx - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+      if (currentIdx < allQuizCards.length - 1) {
+        showQuestion(currentIdx + 1);
+      } else {
+        showSummary();
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      answeredState.fill(null);
+      allQuizCards.forEach(card => {
+        card.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      });
+      dots.forEach(d => d.classList.remove('done-correct', 'done-wrong'));
+      showQuestion(0);
+    });
+
+    showQuestion(0);
   }
 
   // Sidebar: Highlighting via scroll
