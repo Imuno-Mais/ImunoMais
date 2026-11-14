@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Imunidade Inata · Imuno+</title>
   <link rel="stylesheet" href="../style.css">
-  <style>
-    body {
-      text-align: justify;
-    }
-  </style>
 </head>
 <body>
 
@@ -66,22 +61,22 @@
   <main class="study-content">
 
     <div class="study-header reveal is-visible">
-      <span class="pill">Módulo 01 &rarr; 14 min de leitura</span>
+      <span class="pill">Módulo 01</span>
       <h1>Imunidade Inata</h1>
     </div>
 
-    <section id="introducao" class="reveal">
+    <section id="introducao" class="reveal" data-chapter="01 — Introdução">
       <h2>O que é imunidade inata?</h2>
       <p>O sistema imune é a primeira linha de defesa contra agentes estranhos, sejam eles microrganismos infecciosos ou apenas padrões moleculares não reconhecidos pelo organismo. Dessa forma, esse mecanismo possui a habilidade de proteger o indivíduo contra uma infecção ao eliminar o patógeno e ativar a imunidade adaptativa, porém, podem causar danos teciduais e doenças quando não reconhecem aquele determinado padrão.</p>
       <p>Sua principal característica é a velocidade: age em minutos a horas, muito antes de a imunidade adaptativa entrar em cena.</p>
 
       <div class="callout curiosidade">
-        <div class="callout-title">💡 Você sabia?</div>
+        <div class="callout-title"><span class="callout-icon-circle">💡</span> Você sabia?</div>
         <p>Plantas e insetos não têm linfócitos, mas possuem um sistema de imunidade inata sofisticado, sinal de que essa defesa é evolutivamente muito anterior à imunidade adaptativa.</p>
       </div>
     </section>
 
-    <section id="barreiras" class="reveal">
+    <section id="barreiras" class="reveal" data-chapter="02 — Barreiras físicas e químicas">
       <h2>Barreiras físicas e químicas</h2>
       <p>Antes de qualquer célula de defesa entrar em ação, o corpo conta com barreiras que simplesmente impedem a entrada do invasor.</p>
 
@@ -92,6 +87,7 @@
           <button class="tab-btn" data-tab="microbiologicas">Microbiológicas</button>
         </div>
         <div class="tab-panel active" data-panel="fisicas">
+          <h4 class="barrier-card-title">Físicas</h4>
           <ul>
             <li>Pele: camada de queratina impermeável a maioria dos micro-organismos.</li>
             <li>Muco das vias respiratórias: retém partículas antes que alcancem o pulmão.</li>
@@ -99,6 +95,7 @@
           </ul>
         </div>
         <div class="tab-panel" data-panel="quimicas">
+          <h4 class="barrier-card-title">Químicas</h4>
           <ul>
             <li>pH ácido do estômago: inativa a maioria das bactérias ingeridas.</li>
             <li>Lisozima na saliva e nas lágrimas: rompe a parede de bactérias.</li>
@@ -106,6 +103,7 @@
           </ul>
         </div>
         <div class="tab-panel" data-panel="microbiologicas">
+          <h4 class="barrier-card-title">Microbiológicas</h4>
           <ul>
             <li>Microbiota residente compete por espaço e nutrientes com invasores.</li>
             <li>Produção de substâncias que inibem o crescimento de patógenos oportunistas.</li>
@@ -114,7 +112,7 @@
       </div>
     </section>
 
-    <section id="celulas" class="reveal">
+    <section id="celulas" class="reveal" data-chapter="03 — Células da imunidade inata">
       <h2>Células da imunidade inata</h2>
       <p>Quando as barreiras não são suficientes, entram em ação diferentes células de defesa. Entre elas estão:</p>
       <ul>
@@ -124,7 +122,7 @@
       </ul>
     </section>
 
-    <section id="receptores" class="reveal">
+    <section id="receptores" class="reveal" data-chapter="04 — Receptores de padrão (PRRs)">
       <h2>Receptores de reconhecimento de padrão (PRRs)</h2>
       <p>Quando a barreira é rompida, as células inatas usam receptores como os <strong>Toll-like receptors (TLRs)</strong> para reconhecer padrões moleculares associados a patógenos (PAMPs) — estruturas presentes em grupos inteiros de micro-organismos, não em um invasor específico.</p>
 
@@ -161,7 +159,7 @@
       </div>
     </section>
 
-    <section id="inflamacao" class="reveal">
+    <section id="inflamacao" class="reveal" data-chapter="05 — Resposta inflamatória">
       <h2>Resposta inflamatória</h2>
       <p>A inflamação é a manifestação visível da imunidade inata em ação, os clássicos sinais de calor, rubor, dor e edema surgem de um processo coordenado.</p>
 
@@ -171,7 +169,7 @@
       </div>
     </section>
 
-    <section id="comparacao" class="reveal">
+    <section id="comparacao" class="reveal" data-chapter="06 — Inata vs. Adaptativa">
       <h2>Inata vs. Adaptativa</h2>
       <p>Entender a diferença entre as duas respostas é essencial e cai bastante em prova.</p>
       <div class="compare">
@@ -194,7 +192,7 @@
       </div>
     </section>
 
-    <section id="linha-do-tempo" class="reveal">
+    <section id="linha-do-tempo" class="reveal" data-chapter="07 — Linha do tempo da resposta">
       <br>
       <h2>Linha do tempo de uma infecção</h2>
       <div class="timeline">
@@ -225,7 +223,7 @@
       </div>
     </section>
 
-    <section id="revisao">
+    <section id="revisao" data-chapter="08 — Revisão ativa">
       <br>
       <div class="reveal">
         <h2>Revisão ativa</h2>
@@ -466,19 +464,41 @@
       </div>
     </section>
 
-    <section id="bonus" class="reveal">
-      <div class="callout curiosidade" style="background:var(--mist); border-color:var(--line);">
-        <div class="accordion" style="margin:0; border:none;">
-          <div class="accordion-item" style="border:none; margin:0; background:transparent;">
-            <button class="accordion-head" style="background:transparent; padding:0; font-size:18px; color:var(--blue);">🎁 BÔNUS: RESUMO DE ATIVAÇÃO <span class="accordion-icon" style="color:var(--ink);">+</span></button>
+    <section id="bonus" class="reveal" data-chapter="09 — Bônus">
+      <div class="bonus-card">
+        <div class="accordion">
+          <div class="accordion-item open">
+            <button class="accordion-head bonus-head">
+              <span class="bonus-title-wrap">
+                <span class="bonus-badge">🎁 Bônus</span>
+                <span>Resumo de Ativação</span>
+              </span>
+              <span class="accordion-icon">+</span>
+            </button>
             <div class="accordion-body">
-              <div class="accordion-body-inner" style="padding:16px 0 0 0;">
-                <p style="text-align:center; font-weight:700; color:var(--teal); margin-bottom:16px;">
-                  [ Invasão / Lesão ] &rarr; [ Reconhecimento (PAMPs/DAMPs + PRRs) ] &rarr; [ Resposta Efetuadora (Citocinas + Inflamação) ]
-                </p>
-                <p style="text-align: justify;">As células da imunidade inata patrulham o corpo em busca de indivíduos estranhos, através dos PRRs identificam os PAMPs dando início a resposta imunológica ao fagocitar o patógeno e liberar mensageiros químicos, como por exemplo: histamina, que atua favorecendo o recrutamento de células de defesa por meio da vasodilatação e permeabilidade, ocasionando na migração de neutrófilos da corrente sanguínea para os tecidos (local da infecção).</p>
-                <p style="text-align: justify;">Em casos de microrganismos intracelulares (como por exemplo: os vírus), pode haver a liberação de interferons, que são mensageiros químicos emitidos pela célula infectada para alertar as outras células que há uma célula infectada, aumentando a resistência de células vizinhas.</p>
-                <p style="text-align: justify;">Além disso, existem as citocinas pró-inflamatórias que são liberadas pelas células de defesa para atrair mais células e manter a resposta inflamatória, provocando sintomas visíveis no corpo como vermelhidão, inchaço e febre.</p>
+              <div class="accordion-body-inner bonus-body">
+                <div class="bonus-flow">
+                  <div class="bonus-step">
+                    <span class="bonus-step-num">01</span>
+                    <strong>Invasão / Lesão</strong>
+                  </div>
+                  <span class="bonus-arrow">&rarr;</span>
+                  <div class="bonus-step">
+                    <span class="bonus-step-num">02</span>
+                    <strong>Reconhecimento (PAMPs/DAMPs + PRRs)</strong>
+                  </div>
+                  <span class="bonus-arrow">&rarr;</span>
+                  <div class="bonus-step">
+                    <span class="bonus-step-num">03</span>
+                    <strong>Resposta Efetuadora (Citocinas + Inflamação)</strong>
+                  </div>
+                </div>
+
+                <div class="bonus-blocks">
+                  <p>As células da imunidade inata patrulham o corpo em busca de indivíduos estranhos, através dos PRRs identificam os PAMPs dando início a resposta imunológica ao fagocitar o patógeno e liberar mensageiros químicos, como por exemplo: histamina, que atua favorecendo o recrutamento de células de defesa por meio da vasodilatação e permeabilidade, ocasionando na migração de neutrófilos da corrente sanguínea para os tecidos (local da infecção).</p>
+                  <p>Em casos de microrganismos intracelulares (como por exemplo: os vírus), pode haver a liberação de interferons, que são mensageiros químicos emitidos pela célula infectada para alertar as outras células que há uma célula infectada, aumentando a resistência de células vizinhas.</p>
+                  <p>Além disso, existem as citocinas pró-inflamatórias que são liberadas pelas células de defesa para atrair mais células e manter a resposta inflamatória, provocando sintomas visíveis no corpo como vermelhidão, inchaço e febre.</p>
+                </div>
               </div>
             </div>
           </div>
