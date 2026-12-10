@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
-  /* Paleta de cores principal (preservada) */
+  /* Paleta de cores principal*/
   --blue:         #246BEA;
   --blue-light:   #60A5FA;
   --blue-pastel:  #DCEAFF;
@@ -15,7 +15,7 @@
   --cyan-pastel:  #D6F2F6;
   --purple:       #8B7CF6;
 
-  /* Tons vívidos harmônicos para destaques e microinterações */
+  /* Tons para destaques e microinterações */
   --blue-vivid:   #1B56E8;
   --blue-deep:    #1644B8;
   --teal-vivid:   #0FA89A;
@@ -484,7 +484,7 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-/* Arte do Hero: Órbitas, patógenos e células animadas (original) */
+/* Arte do Hero: Órbitas, patógenos e células animadas*/
 .hero-stage {
   position: relative;
   height: 520px;
@@ -1176,7 +1176,7 @@ h1, h2, h3, h4 {
   box-shadow: 0 6px 18px rgba(36, 107, 234, 0.24);
 }
 
-/* Caixas de destaque com tons mais vívidos e harmônicos */
+/* Caixas de destaque*/
 .callout {
   border-radius: 20px;
   padding: 24px 26px;
@@ -1266,7 +1266,7 @@ h1, h2, h3, h4 {
   box-shadow: 0 4px 12px rgba(22, 199, 181, 0.28);
 }
 
-/* Callout Atenção com destaque vívido harmônico */
+/* Callout Atenção */
 .callout.atencao {
   background: linear-gradient(135deg, #FFF3E0 0%, #FFFBF5 100%);
   border-color: #FAD39B;
@@ -1945,7 +1945,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Flashcards em tons claros com microinteração e indicador visual */
+/* Flashcards*/
 .flash-wrap {
   perspective: 1200px;
 }
@@ -2282,7 +2282,7 @@ h1, h2, h3, h4 {
   background: var(--white);
 }
 
-/* Menu lateral claro, suave e integrado à estética original do site */
+/* Menu lateral */
 .study-sidebar {
   position: sticky;
   top: 76px;
@@ -2357,7 +2357,7 @@ h1, h2, h3, h4 {
   opacity: 1;
 }
 
-/* Área principal de leitura com fundo branco limpo */
+/* Área principal de leitura*/
 .study-content {
   padding: 60px 64px 120px;
   max-width: 880px;
@@ -2398,7 +2398,7 @@ h1, h2, h3, h4 {
   -webkit-hyphens: none !important;
 }
 
-/* Separação editorial limpa entre capítulos */
+/* Separação editorial entre capítulos */
 .study-content > section {
   padding-top: 54px;
   margin-top: 54px;
@@ -2415,7 +2415,7 @@ h1, h2, h3, h4 {
   display: none;
 }
 
-/* Identificador de seção (numeração e rótulo de capítulo com destaque tipográfico) */
+/* Identificador de seção*/
 .study-content > section[data-chapter]::before {
   content: attr(data-chapter);
   display: inline-flex;
@@ -2519,7 +2519,7 @@ h1, h2, h3, h4 {
   margin-bottom: 0;
 }
 
-/* Destaque vívido em negritos importantes */
+/* Destaque */
 .study-content p strong,
 .study-content li strong,
 .study-content .accordion-body-inner strong {
@@ -3446,7 +3446,7 @@ h1, h2, h3, h4 {
   color: #C04838;
 }
 
-/* Cards de Estudo de Caso (fora do deck de múltipla escolha) */
+/* Cards de Estudo de Caso*/
 .quiz-card {
   border: 1.5px solid #DCE7F5;
   border-radius: 20px;
