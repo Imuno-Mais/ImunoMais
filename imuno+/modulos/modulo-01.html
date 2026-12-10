@@ -5,6 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Imunidade Inata · Imuno+</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    
+    .timeline .t-item ul{margin:8px 0 0;padding-left:20px}
+    .timeline .t-item ul li{margin:6px 0}
+    .flash-back p.flash-long{font-size:14px;line-height:1.5}
+
+    /* Quadro comparativo */
+    .cmp-wrap{margin-top:24px;border-radius:20px;overflow:hidden;background:#fff;
+      border:1px solid rgba(15,23,42,.08);box-shadow:0 18px 40px -26px rgba(15,23,42,.35)}
+    .cmp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.55}
+    .cmp-table th,.cmp-table td{padding:18px 22px;text-align:left;vertical-align:top;
+      border-bottom:1px solid rgba(15,23,42,.07)}
+    .cmp-table tbody tr:last-child td{border-bottom:0}
+    .cmp-table thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+      border-bottom:0;border-top:4px solid transparent}
+    .cmp-table thead th.cmp-param{background:#F1F5F9;color:var(--ink,#0F172A);border-top-color:#CBD5E1}
+    .cmp-table thead th.cmp-a{background:rgba(37,99,235,.09);color:#2563EB;border-top-color:#2563EB}
+    .cmp-table thead th.cmp-b{background:rgba(20,184,166,.10);color:#0F766E;border-top-color:#14B8A6}
+    .cmp-table tbody th{font-weight:700;color:var(--ink,#0F172A);background:#F8FAFC;width:24%}
+    .cmp-table tbody td{color:var(--ink-soft,#475569);width:38%}
+    .cmp-table tbody tr{transition:background .25s ease,box-shadow .25s ease}
+    .cmp-table tbody tr:hover th{background:#EEF2F7}
+    .cmp-table tbody tr:hover td.cmp-a{background:rgba(37,99,235,.06);color:var(--ink,#0F172A)}
+    .cmp-table tbody tr:hover td.cmp-b{background:rgba(20,184,166,.07);color:var(--ink,#0F172A)}
+    .cmp-table tbody tr:hover th{box-shadow:inset 3px 0 0 #14B8A6}
+    .cmp-table td,.cmp-table th{transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+    .cmp-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    
+    @keyframes cmpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    section:not(.is-visible) .cmp-table tbody tr{opacity:0}
+    section.is-visible .cmp-table tbody tr{animation:cmpIn .6s cubic-bezier(.2,.7,.2,1) backwards;
+      animation-delay:calc(var(--i) * 110ms + 150ms)}
+
+    @media (max-width:720px){
+      .cmp-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+      .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table th,.cmp-table td{display:block;width:auto}
+      .cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      .cmp-table tbody tr{margin-bottom:16px;background:#fff;border:1px solid rgba(15,23,42,.08);
+        border-radius:16px;overflow:hidden;box-shadow:0 12px 28px -22px rgba(15,23,42,.35)}
+      .cmp-table tbody th{width:auto;padding:14px 18px;background:#F1F5F9;border-bottom:1px solid rgba(15,23,42,.07)}
+      .cmp-table tbody td{width:auto;padding:14px 18px}
+      .cmp-table tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11.5px;
+        font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+      .cmp-table tbody td.cmp-a::before{color:#2563EB}
+      .cmp-table tbody td.cmp-b::before{color:#0F766E}
+      .cmp-table tbody tr:last-child td:last-child{border-bottom:0}
+      .cmp-table tbody tr:hover th{box-shadow:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      section.is-visible .cmp-table tbody tr{animation:none}
+      .cmp-table tbody tr,.cmp-table td,.cmp-table th{transition:none}
+    }
+  </style>
 </head>
 <body>
 
@@ -40,11 +94,11 @@
   <aside class="study-sidebar">
     <h5>Módulo 01</h5>
     <a class="side-link active" href="#introducao">Introdução</a>
-    <a class="side-link" href="#barreiras">Barreiras físicas e químicas</a>
+    <a class="side-link" href="#barreiras">Barreiras físicas, químicas e microbiológicas</a>
     <a class="side-link" href="#celulas">Células da imunidade inata</a>
     <a class="side-link" href="#receptores">Receptores de padrão (PRRs)</a>
     <a class="side-link" href="#inflamacao">Resposta inflamatória</a>
-    <a class="side-link" href="#comparacao">Inata vs. Adaptativa</a>
+    <a class="side-link" href="#comparacao">Quadro comparativo</a>
     <a class="side-link" href="#linha-do-tempo">Linha do tempo da resposta</a>
     <a class="side-link" href="#revisao">Revisão ativa</a>
     <a class="side-link" href="#bonus">Bônus</a>
@@ -62,17 +116,17 @@
 
     <div class="study-header reveal is-visible">
       <span class="pill">Módulo 01</span>
-      <h1>Imunidade Inata</h1>
+      <h1>Imunidade Inata — A Primeira Linha de Defesa</h1>
     </div>
 
     <section id="introducao" class="reveal" data-chapter="01 — Introdução">
-      <h2>O que é imunidade inata?</h2>
-      <p>O sistema imune é a primeira linha de defesa contra agentes estranhos, sejam eles microrganismos infecciosos ou apenas padrões moleculares não reconhecidos pelo organismo. Dessa forma, esse mecanismo possui a habilidade de proteger o indivíduo contra uma infecção ao eliminar o patógeno e ativar a imunidade adaptativa, porém, podem causar danos teciduais e doenças quando não reconhecem aquele determinado padrão.</p>
-      <p>Sua principal característica é a velocidade: age em minutos a horas, muito antes de a imunidade adaptativa entrar em cena.</p>
+      <h2>O que é Imunidade Inata?</h2>
+      <p>O sistema imunológico inato constitui a primeira linha de defesa do organismo contra agentes patogênicos ou ameaças à normalidade (homeostasia). Caracteriza-se por uma resposta rápida — desencadeada em questão de minutos a horas após o estímulo — e pela dependência de receptores codificados no material genético das células que dão origem aos gametas (linha germinativa), capazes de reconhecer padrões moleculares conservados.</p>
+      <p>Além de atuar na contenção inicial e na eliminação direta de microrganismos infecciosos ou padrões moleculares não reconhecidos pelo organismo, a imunidade inata desempenha papel fundamental na sinalização e ativação da imunidade adaptativa. Contudo, quando desregulada ou hiperativada, a resposta inata pode induzir danos teciduais significativos e processos patológicos.</p>
 
       <div class="callout curiosidade">
         <div class="callout-title"><span class="callout-icon-circle">💡</span> Você sabia?</div>
-        <p>Plantas e insetos não têm linfócitos, mas possuem um sistema de imunidade inata sofisticado, sinal de que essa defesa é evolutivamente muito anterior à imunidade adaptativa.</p>
+        <p>Plantas e invertebrados não possuem linfócitos B ou T nem a capacidade de gerar resposta imunológica adaptativa mediante fenômenos genéticos (recombinação somática). Apesar disso, apresentam um sistema imunológico inato altamente sofisticado, o que evidencia que esse mecanismo de defesa é evolutivamente preservado e ancestral.</p>
       </div>
 
       <div class="lesson-audio">
@@ -95,9 +149,9 @@
       </div>
     </section>
 
-    <section id="barreiras" class="reveal" data-chapter="02 — Barreiras físicas e químicas">
-      <h2>Barreiras físicas e químicas</h2>
-      <p>Antes de qualquer célula de defesa entrar em ação, o corpo conta com barreiras que simplesmente impedem a entrada do invasor.</p>
+    <section id="barreiras" class="reveal" data-chapter="02 — Barreiras físicas, químicas e microbiológicas">
+      <h2>Barreiras Físicas, Químicas e Microbiológicas</h2>
+      <p>Antes do recrutamento de células de defesa ativadas (efetoras), o organismo dispõe de barreiras anatômicas e fisiológicas integradas que impedem a penetração e o estabelecimento de microrganismos nos tecidos.</p>
 
       <div class="tabs" style="margin-top:20px;">
         <div class="tabs-head">
@@ -106,26 +160,25 @@
           <button class="tab-btn" data-tab="microbiologicas">Microbiológicas</button>
         </div>
         <div class="tab-panel active" data-panel="fisicas">
-          <h4 class="barrier-card-title">Físicas</h4>
+          <h4 class="barrier-card-title">Barreiras Físicas</h4>
           <ul>
-            <li>Pele: camada de queratina impermeável a maioria dos micro-organismos.</li>
-            <li>Muco das vias respiratórias: retém partículas antes que alcancem o pulmão.</li>
-            <li>Cílios: varrem o muco (e o que está preso nele) para fora do corpo.</li>
+            <li><strong>Pele (Epiderme):</strong> Revestimento epitelial queratinizado que atua como barreira mecânica física impermeável à maioria dos microrganismos;</li>
+            <li><strong>Muco das Vias Respiratórias e Digestivas:</strong> Secreção viscosa que aprisiona partículas e patógenos inalados ou ingeridos;</li>
+            <li><strong>Aparelho Ciliar (Escala Mucociliar):</strong> Batimento ciliar coordenado das células do epitélio respiratório que projeta o muco com partículas aprisionadas em direção à faringe para remoção mecânica.</li>
           </ul>
         </div>
         <div class="tab-panel" data-panel="quimicas">
-          <h4 class="barrier-card-title">Químicas</h4>
+          <h4 class="barrier-card-title">Barreiras Químicas</h4>
           <ul>
-            <li>pH ácido do estômago: inativa a maioria das bactérias ingeridas.</li>
-            <li>Lisozima na saliva e nas lágrimas: rompe a parede de bactérias.</li>
-            <li>Peptídeos antimicrobianos na pele e mucosas.</li>
+            <li><strong>pH Ácido Gástrico:</strong> O ambiente altamente ácido do estômago desnatura proteínas e inativa a grande maioria dos microrganismos ingeridos;</li>
+            <li><strong>Lisozima:</strong> Enzima presente em secreções como lágrima e saliva, capaz de clivar as ligações β(1→4) glicosídicas do peptidoglicano da parede celular bacteriana;</li>
+            <li><strong>Peptídeos Antimicrobianos (ex.: Defensinas e Catelicidinas):</strong> Moléculas secretadas por células epiteliais e leucócitos que causam a ruptura (disrupção) direta da membrana plasmática de bactérias e fungos.</li>
           </ul>
         </div>
         <div class="tab-panel" data-panel="microbiologicas">
-          <h4 class="barrier-card-title">Microbiológicas</h4>
+          <h4 class="barrier-card-title">Barreiras Microbiológicas</h4>
           <ul>
-            <li>Microbiota residente compete por espaço e nutrientes com invasores.</li>
-            <li>Produção de substâncias que inibem o crescimento de patógenos oportunistas.</li>
+            <li><strong>Microbiota Comensal:</strong> População de microrganismos residentes que compete com patógenos por nichos ecológicos e nutrientes essenciais, além de secretar bacteriocinas e ácidos graxos de cadeia curta que inibem o crescimento de microrganismos patogênicos.</li>
           </ul>
         </div>
       </div>
@@ -148,9 +201,9 @@
       <h2>Células da imunidade inata</h2>
       <p>Quando as barreiras não são suficientes, entram em ação diferentes células de defesa. Entre elas estão:</p>
       <ul>
-        <li><strong>Fagócitos:</strong> células dendríticas, eosinófilos, macrófagos, mastócitos, monócitos e neutrófilos.</li>
-        <li><strong>Basófilos:</strong> são um tipo de glóbulo branco (leucócito) produzido na medula óssea, sendo as células de defesa menos abundantes no sangue circulante (menos de 1% do total de leucócitos).</li>
-        <li><strong>Células NK (Natural Killer):</strong> Natural killers ou assassinas naturais são glóbulos brancos do sistema imunológico inato, originadas na medula óssea, com a capacidade de destruir células infectadas por vírus ou células tumorais sem necessidade de reconhecimento prévio.</li>
+        <li><strong>Fagócitos:</strong> células dendríticas, eosinófilos, macrófagos, mastócitos, monócitos e neutrófilos;</li>
+        <li>Basófilos.</li>
+        <li>Células NK (Natural Killer).</li>
       </ul>
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
@@ -168,26 +221,23 @@
     </section>
 
     <section id="receptores" class="reveal" data-chapter="04 — Receptores de padrão (PRRs)">
-      <h2>Receptores de reconhecimento de padrão (PRRs)</h2>
-      <p>Quando a barreira é rompida, as células inatas usam receptores como os <strong>Toll-like receptors (TLRs)</strong> para reconhecer padrões moleculares associados a patógenos (PAMPs) — estruturas presentes em grupos inteiros de micro-organismos, não em um invasor específico.</p>
+      <h2>Receptores de Reconhecimento de Padrão (PRRs) e Sinalização Molecular</h2>
+      <p>Quando as barreiras superficiais são transpostas, as células da imunidade inata utilizam Receptores de Reconhecimento de Padrão (<em>Pattern Recognition Receptors</em> — PRRs) para detectar a presença de invasores ou de lesão tecidual.</p>
+
+      <h3 style="margin-top:28px;">PAMPs e DAMPs: O Sinal de Alerta</h3>
+      <ul>
+        <li><strong>PAMPs (Pathogen-Associated Molecular Patterns):</strong> Padrões moleculares conservados expressos por grandes grupos de microrganismos, essenciais para a sobrevivência destes e ausentes no hospedeiro. Exemplos: Lipopolissacarídeo (LPS) de bactérias Gram-negativas, peptidoglicano de bactérias Gram-positivas, RNA de fita dupla (dsRNA) viral e zimosan de leveduras.</li>
+        <li><strong>DAMPs (Damage-Associated Molecular Patterns):</strong> Moléculas próprias (endógenas) liberadas por células do hospedeiro estressadas, danificadas ou em necrose. Exemplos: Proteínas de choque térmico (HSPs), ATP extracelular, HMGB1 e cristais de ácido úrico.</li>
+      </ul>
+
+      <h3 style="margin-top:28px;">Receptores do Tipo Toll (<em>Toll-like Receptors</em> — TLRs)</h3>
+      <p>Os TLRs constituem a família de PRRs mais bem caracterizada. Estão localizados em compartimentos celulares estratégicos:</p>
+      <ul>
+        <li><strong>TLRs de Membrana Plasmática (ex.: TLR4, TLR2, TLR5):</strong> Reconhecem componentes da superfície microbiana, como LPS (via TLR4) e flagelina (via TLR5).</li>
+        <li><strong>TLRs Endossomais (ex.: TLR3, TLR7, TLR8, TLR9):</strong> Localizados nas membranas de endossomos e lisossomos, detectam ácidos nucleicos virais e bacterianos (ex.: dsRNA pelo TLR3, CpG DNA não metilado pelo TLR9).</li>
+      </ul>
 
       <div class="accordion" style="margin-top:20px;">
-        <div class="accordion-item open">
-          <button class="accordion-head">O que são PAMPs? <span class="accordion-icon">+</span></button>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              Padrões Moleculares Associados a Patógenos: moléculas como o LPS de bactérias Gram-negativas ou RNA de fita dupla viral — estruturas essenciais que o patógeno não pode simplesmente "esconder".
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-head">Onde ficam os TLRs? <span class="accordion-icon">+</span></button>
-          <div class="accordion-body">
-            <div class="accordion-body-inner">
-              Podem estar na membrana celular (detectando componentes de superfície, como o LPS) ou em endossomos internos (detectando ácidos nucleicos virais e bacterianos).
-            </div>
-          </div>
-        </div>
         <div class="accordion-item">
           <button class="accordion-head">O que acontece após o reconhecimento? <span class="accordion-icon">+</span></button>
           <div class="accordion-body">
@@ -199,8 +249,12 @@
       </div>
 
       <div class="callout atencao">
-        <div class="callout-title">⚠️ Atenção!</div>
-        <p>Não confunda PRR com receptor de célula B ou T! Os PRRs são fixos e reconhecem padrões amplos; os receptores da imunidade adaptativa são gerados aleatoriamente e reconhecem antígenos específicos.</p>
+        <div class="callout-title">⚠️ Atenção</div>
+        <p>Não confunda os PRRs com os receptores antigênicos dos linfócitos (BCR e TCR):</p>
+        <ul>
+          <li><strong>PRRs:</strong> São codificados na linha germinativa, possuem diversidade limitada e reconhecem padrões moleculares estruturais amplos comuns a classes inteiras de microrganismos.</li>
+          <li><strong>BCR e TCR:</strong> São gerados aleatoriamente por recombinação somática de genes durante a maturação de linfócitos B e T, conferindo altíssima especificidade para um único epítopo.</li>
+        </ul>
       </div>
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
@@ -219,7 +273,7 @@
 
     <section id="inflamacao" class="reveal" data-chapter="05 — Resposta inflamatória">
       <h2>Resposta inflamatória</h2>
-      <p>A inflamação é a manifestação visível da imunidade inata em ação, os clássicos sinais de calor, rubor, dor e edema surgem de um processo coordenado.</p>
+      <p>A inflamação é a resposta vascular e celular orquestrada da imunidade inata tecidual à infecção ou lesão. Caracteriza-se classicamente por cinco sinais cardinais: rubor (vermelhidão), calor, edema (inchaço), dor e perda da função.</p>
 
       <div class="callout exemplo">
         <div class="callout-title">Exemplo prático</div>
@@ -240,26 +294,46 @@
       </div>
     </section>
 
-    <section id="comparacao" class="reveal" data-chapter="06 — Inata vs. Adaptativa">
-      <h2>Inata vs. Adaptativa</h2>
-      <p>Entender a diferença entre as duas respostas é essencial e cai bastante em prova.</p>
-      <div class="compare">
-        <div class="compare-col a">
-          <h4>Imunidade Inata</h4>
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Resposta em minutos a horas</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Reconhecimento de padrões amplos</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Sem memória duradoura</li>
-          </ul>
-        </div>
-        <div class="compare-col b">
-          <h4>Imunidade Adaptativa</h4>
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Resposta em dias</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Reconhecimento altamente específico</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Gera memória de longo prazo</li>
-          </ul>
-        </div>
+    <section id="comparacao" class="reveal" data-chapter="06 — Quadro comparativo">
+      <h2>Quadro Comparativo: Imunidade Inata vs Adaptativa</h2>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
+          <caption class="cmp-caption">Quadro comparativo: Imunidade Inata vs Adaptativa</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="cmp-param">Parâmetro</th>
+              <th scope="col" class="cmp-a">Imunidade Inata</th>
+              <th scope="col" class="cmp-b">Imunidade Adaptativa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="--i:0">
+              <th scope="row">Tempo de Resposta</th>
+              <td class="cmp-a" data-label="Imunidade Inata">Imediato (minutos a horas).</td>
+              <td class="cmp-b" data-label="Imunidade Adaptativa">Tardio (dias a semanas na primeira exposição).</td>
+            </tr>
+            <tr style="--i:1">
+              <th scope="row">Especificidade</th>
+              <td class="cmp-a" data-label="Imunidade Inata">Ampla; reconhece padrões moleculares (PAMPs/DAMPs).</td>
+              <td class="cmp-b" data-label="Imunidade Adaptativa">Altamente específica; reconhece epítopos moleculares únicos.</td>
+            </tr>
+            <tr style="--i:2">
+              <th scope="row">Diversidade de Receptores</th>
+              <td class="cmp-a" data-label="Imunidade Inata">Limitada; receptores codificados na linha germinativa (PRRs).</td>
+              <td class="cmp-b" data-label="Imunidade Adaptativa">Vasta; gerada por recombinação somática (V(D)J).</td>
+            </tr>
+            <tr style="--i:3">
+              <th scope="row">Memória Imunológica</th>
+              <td class="cmp-a" data-label="Imunidade Inata">Ausente (ou restrita a reprogramações epigenéticas/treinadas).</td>
+              <td class="cmp-b" data-label="Imunidade Adaptativa">Presente; gera células de memória de longa duração.</td>
+            </tr>
+            <tr style="--i:4">
+              <th scope="row">Principais Componentes</th>
+              <td class="cmp-a" data-label="Imunidade Inata">Barreiras epiteliais, fagócitos, células NK, complemento.</td>
+              <td class="cmp-b" data-label="Imunidade Adaptativa">Linfócitos B (anticorpos) e Linfócitos T (CD4+ e CD8+).</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
@@ -283,26 +357,30 @@
         <div class="t-item">
           <div class="t-dot"></div>
           <span class="t-time">0h</span>
-          <h4>Rompimento da barreira</h4>
-          <p>Um patógeno atravessa a pele ou mucosa.</p>
+          <h4>Rompimento da Barreira e Invasão</h4>
+          <p>O patógeno atravessa a barreira epitelial e penetra no tecido conjuntivo logo abaixo (subjacente).</p>
         </div>
         <div class="t-item">
           <div class="t-dot"></div>
           <span class="t-time">~30 min</span>
-          <h4>Reconhecimento por PRRs</h4>
-          <p>Células residentes detectam PAMPs e liberam citocinas.</p>
+          <h4>Reconhecimento e Desgranulação</h4>
+          <p>Células residentes (macrófagos teciduais, mastócitos e células dendríticas) reconhecem PAMPs/DAMPs via PRRs. Ocorre a liberação imediata de histamina por mastócitos (um tipo de célula de defesa) e a secreção de citocinas pró-inflamatórias (TNF-α, IL-1β, IL-6) e quimiocinas (ex.: CXCL8/IL-8).</p>
         </div>
         <div class="t-item">
           <div class="t-dot"></div>
           <span class="t-time">1–4h</span>
-          <h4>Recrutamento de neutrófilos</h4>
-          <p>Vasodilatação e quimiotaxia trazem fagócitos ao local.</p>
+          <h4>Alterações Vasculares e Extravasamento Leucocitário</h4>
+          <ul>
+            <li>A histamina e o óxido nítrico promovem vasodilatação (aumentando o fluxo sanguíneo local → rubor e calor).</li>
+            <li>Ocorre aumento da permeabilidade vascular com extravasamento (exsudação) de fluido plasmático para o espaço entre tecidos [interstício] (→ edema e dor pela compressão de terminações nervosas).</li>
+            <li>Neutrófilos circulantes se aproximam das paredes dos vasos sanguíneos (marginação), rolamento, adesão firme e diapedese (extravasamento para o tecido), migrando em direção ao gradiente de quimiocinas (quimiotaxia).</li>
+          </ul>
         </div>
         <div class="t-item">
           <div class="t-dot"></div>
           <span class="t-time">Dias 3–5</span>
           <h4>Entrada da imunidade adaptativa</h4>
-          <p>Linfócitos específicos começam a ser ativados nos linfonodos.</p>
+          <p>Células dendríticas teciduais que fagocitaram o patógeno amadurecem, migram via vasos linfáticos aos linfonodos drenantes e apresentam os antígenos peptídicos aos linfócitos T virgens (não previamente ativados - <em>naïve</em>).</p>
         </div>
       </div>
       <div class="lesson-audio">
@@ -329,30 +407,16 @@
 
       <!-- Flashcards-->
       <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
-        
+
         <div class="flash-wrap">
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Qual é a principal característica da imunidade inata?</h4>
+                <h4>Qual é a principal vantagem evolutiva e funcional da imunidade inata em relação à adaptativa?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>A rapidez e o reconhecimento inespecífico.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="flash-wrap">
-          <div class="flashcard">
-            <div class="flashcard-inner">
-              <div class="flash-face flash-front">
-                <span class="flash-tag">PERGUNTA</span>
-                <h4>O que significa dizer que a imunidade inata é inespecífica?</h4>
-              </div>
-              <div class="flash-face flash-back">
-                <p>Que ela reconhece padrões moleculares comuns presentes em diferentes microrganismos.</p>
+                <p class="flash-long">A rapidez de ação (minutos a horas), atuando prontamente sem a necessidade de proliferação e diferenciação clonal prévia.</p>
               </div>
             </div>
           </div>
@@ -363,10 +427,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>O que significa PRR?</h4>
+                <h4>O que são PAMPs e qual a sua importância biológica?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Receptor de Reconhecimento de Padrão.</p>
+                <p class="flash-long">Padrões Moleculares Associados a Patógenos. São estruturas moleculares conservadas essenciais à sobrevivência microbiana (ex.: LPS, peptidoglicano), reconhecidas pelo sistema imunológico inato.</p>
               </div>
             </div>
           </div>
@@ -377,10 +441,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Onde os PRRs podem estar localizados?</h4>
+                <h4>Onde se localizam os TLRs que reconhecem ácidos nucleicos virais e por que essa localização é crucial?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Na superfície ou dentro das células de defesa.</p>
+                <p class="flash-long">Localizam-se nos endossomos (ex.: TLR3, TLR7, TLR8, TLR9). Essa localização impede o reconhecimento indevido do próprio DNA/RNA genômico celular localizado no citosol ou núcleo.</p>
               </div>
             </div>
           </div>
@@ -391,10 +455,24 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Quais são as células da imunidade inata?</h4>
+                <h4>Quais mediadores químicos promovem as alterações vasculares iniciais na inflamação aguda?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Neutrófilos, macrófagos, células NK, células dendríticas, eosinófilos, mastócitos, monócitos e basófilos.</p>
+                <p class="flash-long">Histamina (liberada por mastócitos), leucotrienos, prostaglandinas e óxido nítrico, que induzem vasodilatação e aumento da permeabilidade vascular.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual a diferença essencial entre PAMPs e DAMPs?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p class="flash-long">PAMPs são de origem exógena (provenientes de patógenos). DAMPs são de origem endógena (liberados por células do próprio hospedeiro lesionadas ou necrosadas).</p>
               </div>
             </div>
           </div>
@@ -414,72 +492,108 @@
           </div>
         </div>
 
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é PAMP?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Padrão molecular comum a grupos de patógenos, reconhecido por receptores como os TLRs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-wrap">
+          <div class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Qual a principal vantagem, da imunidade inata?</h4>
+              </div>
+              <div class="flash-face flash-back">
+                <p>Velocidade: age em minutos a horas sem precisar expansão clonal.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Perguntas Rápidas-->
       <div class="reveal" style="margin-top:40px;">
         <h3>Perguntas Rápidas</h3>
-        
+
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual substância favorece a vasodilatação e o aumento da permeabilidade dos vasos?</strong></p>
-          <button class="quiz-opt" data-correct="false">Interferons.</button>
-          <button class="quiz-opt" data-correct="true">Histamina.</button>
-          <button class="quiz-opt" data-correct="false">PRRs.</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual estrutura NÃO faz parte da imunidade inata?</strong></p>
+          <button class="quiz-opt" data-correct="false">Receptor Toll-like (TLR).</button>
+          <button class="quiz-opt" data-correct="false">Pele e mucosas.</button>
+          <button class="quiz-opt" data-correct="true">Receptor de célula T (TCR) gerado por recombinação.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Quais são os sinais clássicos da inflamação?</strong></p>
-          <button class="quiz-opt" data-correct="true">Rubor, calor, inchaço, dor e perda da função.</button>
-          <button class="quiz-opt" data-correct="false">Vermelhidão, inchaço, falta de oxigenação e má circulação sanguínea.</button>
-          <button class="quiz-opt" data-correct="false">Rubor, dor, cansaço e insônia.</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. O Lipopolissacarídeo (LPS), presente na parede celular de bactérias Gram-negativas, é classificado como:</strong></p>
+          <button class="quiz-opt" data-correct="false">Um DAMP endógeno.</button>
+          <button class="quiz-opt" data-correct="true">Um PAMP reconhecido primordialmente pelo TLR4.</button>
+          <button class="quiz-opt" data-correct="false">Um anticorpo natural secretado por plasmócitos.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Qual alternativa apresenta apenas barreiras da imunidade inata?</strong></p>
-          <button class="quiz-opt" data-correct="true">Pele, muco e microbiota.</button>
-          <button class="quiz-opt" data-correct="false">Anticorpos, linfócitos B e pele.</button>
-          <button class="quiz-opt" data-correct="false">Linfócitos T, saliva e muco.</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Os sinais cardinais da inflamação (rubor, calor, edema, dor e perda de função) são desencadeados principalmente por:</strong></p>
+          <button class="quiz-opt" data-correct="true">Vasodilatação, aumento da permeabilidade vascular e extravasamento leucocitário.</button>
+          <button class="quiz-opt" data-correct="false">Apoptose em massa de linfócitos T helper CD4+.</button>
+          <button class="quiz-opt" data-correct="false">Produção direcionada de anticorpos IgG de alta afinidade.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. O LPS encontrado em bactérias Gram-negativas é um exemplo de:</strong></p>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. A enzima lisozima, presente nas secreções mucosas e lágrimas, atua biologicamente:</strong></p>
+          <button class="quiz-opt" data-correct="true">Clivando a camada de peptidoglicano da parede celular bacteriana.</button>
+          <button class="quiz-opt" data-correct="false">Neutralizando toxinas virais no interior do núcleo celular.</button>
+          <button class="quiz-opt" data-correct="false">Induzindo a recombinação somática de genes de imunoglobulinas.</button>
+        </div>
+
+        <div class="quiz-card">
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. O LPS encontrado em bactérias Gram-negativas é um exemplo de:</strong></p>
           <button class="quiz-opt" data-correct="false">DAMP.</button>
           <button class="quiz-opt" data-correct="false">Citocina.</button>
           <button class="quiz-opt" data-correct="true">PAMP.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Uma pessoa sofre um corte contaminado por bactérias. Qual sequência representa melhor a resposta da imunidade inata?</strong></p>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Uma pessoa sofre um corte contaminado por bactérias. Qual sequência representa melhor a resposta da imunidade inata?</strong></p>
           <button class="quiz-opt" data-correct="true">Reconhecimento &rarr; inflamação &rarr; recrutamento de células.</button>
           <button class="quiz-opt" data-correct="false">Anticorpos &rarr; memória &rarr; reconhecimento.</button>
           <button class="quiz-opt" data-correct="false">Memória &rarr; anticorpos &rarr; inflamação.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Durante uma infecção, os neutrófilos são recrutados para:</strong></p>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>7. Durante uma infecção, os neutrófilos são recrutados para:</strong></p>
           <button class="quiz-opt" data-correct="true">O local da infecção ou lesão.</button>
           <button class="quiz-opt" data-correct="false">O interior dos ossos.</button>
           <button class="quiz-opt" data-correct="false">O sistema nervoso exclusivamente.</button>
         </div>
+
       </div>
 
       <!-- Casos Clínicos-->
       <div class="reveal" style="margin-top:40px;">
         <h3>Estudo de Casos</h3>
         <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
-        
+
         <!-- Caso 1 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 1: Infecção por Escherichia coli</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Lamíria chegou ao hospital com uma infecção por <em>Escherichia coli</em> (bactéria gram-negativa), esse tipo de bactéria apresenta em sua membrana uma molécula específica que é reconhecida pelas células da imunidade inata. Como se chama essa estrutura e qual tipo de receptor participa desse reconhecimento?
+            <strong>Situação:</strong> Lamíria chegou ao hospital com uma infecção por <em>Escherichia coli</em> (bactéria gram-negativa), esse tipo de bactéria apresenta em sua membrana uma molécula específica que é reconhecida pelas células da imunidade inata. Qual estrutura molecular da membrana bacteriana atua como gatilho para o sistema inato e qual classe de receptores celulares é responsável pela detecção inicial?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> A estrutura é o LPS (lipopolissacarídeo), que é um exemplo de PAMP. Ele pode ser reconhecido por PRRs, como os Toll-like receptors (TLRs).</p>
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A estrutura molecular é o Lipopolissacarídeo (LPS), que atua como um PAMP (Pathogen-Associated Molecular Pattern). Ele é detectado por Receptores de Reconhecimento de Padrão (PRRs), especificamente o receptor do tipo Toll TLR4, presente na membrana plasmática de macrófagos e células dendríticas residentes.</p>
                 </div>
               </div>
             </div>
@@ -488,16 +602,16 @@
 
         <!-- Caso 2 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 2: Lesão Muscular do Atleta</h4>
+          <h4 style="margin-bottom:12px;">Caso 2: Trauma Muscular do Atleta</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um atleta profissional sofreu um acidente ocasionando uma lesão muscular intensa, que mesmo sem a presença de bactérias, houve uma resposta inflamatória no tecido lesionado. Como a imunidade inata foi acionada sem a presença de patógenos?
+            <strong>Situação:</strong> Um atleta sofreu trauma muscular contuso extenso durante um treino. Exames microbiológicos descartaram a presença de qualquer infecção bacteriana ou viral. Contudo, o local apresentou edema intenso, calor e dor. Como o sistema imunológico inato foi ativado na ausência de microrganismos invasores?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> As células lesionadas podem liberar DAMPs (Padrões Moleculares Associados ao Dano). Esses sinais são reconhecidos pelas células da imunidade inata e podem desencadear uma resposta inflamatória.</p>
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> A ativação ocorreu pela liberação de DAMPs (<em>Damage-Associated Molecular Patterns</em>), como ATP extracelular, proteínas de choque térmico (HSPs) e HMGB1, extravasados das células musculares danificadas ou necrosadas. Esses DAMPs ligam-se aos PRRs teciduais, desencadeando a cascata inflamatória asséptica.</p>
                 </div>
               </div>
             </div>
@@ -506,16 +620,16 @@
 
         <!-- Caso 3 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 3: Afirmação do Estudante</h4>
+          <h4 style="margin-bottom:12px;">Caso 3: Ensaio Farmacológico</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Durante uma aula do doutorado, um estudante afirma: "Os PRRs funcionam como os receptores das células B e T porque todos reconhecem especificamente um único antígeno." Essa afirmação está correta?
+            <strong>Situação:</strong> Em um ensaio farmacológico pré-clínico, pesquisadores utilizaram um composto capaz de bloquear especificamente a transcrição do fator nuclear NF-κB em macrófagos expostos a endotoxinas bacterianas. Qual a consequência esperada desse bloqueio sobre a resposta inflamatória inata local?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> Não. Os PRRs reconhecem padrões moleculares amplos, como os PAMPs. Já os receptores das células B e T são gerados aleatoriamente (recombinação genética) e apresentam reconhecimento mais específico de antígenos.</p>
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> O bloqueio do NF-κB impede a transcrição e produção de citocinas pró-inflamatórias vitais, como TNF-α, IL-1β e IL-6, além de quimiocinas como a IL-8. Como consequência, a resposta inflamatória inata será drasticamente reduzida, comprometendo o recrutamento de neutrófilos e a contenção primária da infecção.</p>
                 </div>
               </div>
             </div>
@@ -551,7 +665,7 @@
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> O reconhecimento dos PAMPs seria prejudicado, comprometendo a ativação inicial da resposta imunológica inata. Como consequência, mecanismos como a liberação de mediadores inflamatórios e o recrutamento de células de defesa poderiam ser reduzidos.</p>
+                  <p style="color:var(--blue);"><strong>Resposta:</strong> O reconhecimento dos PAMPs seria prejudicado, comprometendo a <strong>ativação inicial da resposta imunológica inata</strong>. Como consequência, mecanismos como a liberação de mediadores inflamatórios e o recrutamento de células de defesa poderiam ser reduzidos.</p>
                 </div>
               </div>
             </div>
@@ -564,7 +678,7 @@
     <section id="bonus" class="reveal" data-chapter="09 — Bônus">
       <div class="bonus-card">
         <div class="accordion">
-          <div class="accordion-item open">
+          <div class="accordion-item">
             <button class="accordion-head bonus-head">
               <span class="bonus-title-wrap">
                 <span class="bonus-badge">🎁 Bônus</span>
@@ -592,9 +706,9 @@
                 </div>
 
                 <div class="bonus-blocks">
-                  <p>As células da imunidade inata patrulham o corpo em busca de indivíduos estranhos, através dos PRRs identificam os PAMPs dando início a resposta imunológica ao fagocitar o patógeno e liberar mensageiros químicos, como por exemplo: histamina, que atua favorecendo o recrutamento de células de defesa por meio da vasodilatação e permeabilidade, ocasionando na migração de neutrófilos da corrente sanguínea para os tecidos (local da infecção).</p>
-                  <p>Em casos de microrganismos intracelulares (como por exemplo: os vírus), pode haver a liberação de interferons, que são mensageiros químicos emitidos pela célula infectada para alertar as outras células que há uma célula infectada, aumentando a resistência de células vizinhas.</p>
-                  <p>Além disso, existem as citocinas pró-inflamatórias que são liberadas pelas células de defesa para atrair mais células e manter a resposta inflamatória, provocando sintomas visíveis no corpo como vermelhidão, inchaço e febre.</p>
+                  <p>As células da imunidade inata patrulham o corpo em busca de indivíduos estranhos, através dos <strong>PRRs</strong> identificam os <strong>PAMPs</strong> dando início a resposta imunológica ao fagocitar o patógeno e liberar mensageiros químicos, como por exemplo: histamina, que atua favorecendo o recrutamento de células de defesa por meio da vasodilatação e permeabilidade, ocasionando na migração de neutrófilos da corrente sanguínea para os tecidos (local da infecção).</p>
+                  <p>Em casos de microrganismos intracelulares (como por exemplo: os vírus), pode haver a liberação de <strong>interferons</strong>, que são mensageiros químicos emitidos pela célula infectada para alertar as outras células que há uma célula infectada, aumentando a resistência de células vizinhas.</p>
+                  <p>Além disso, existem as <strong>citocinas pró-inflamatórias</strong> que são liberadas pelas células de defesa para atrair mais células e manter a resposta inflamatória, provocando sintomas visíveis no corpo como vermelhidão, inchaço e febre.</p>
                 </div>
               </div>
             </div>

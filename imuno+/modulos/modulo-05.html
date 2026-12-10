@@ -5,6 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tolerância Imunológica e Autoimunidade · Imuno+</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+
+    .cmp{margin:28px 0}.cmp h3{margin-bottom:14px}
+    .cmp-wrap{border:1px solid rgba(127,127,127,.25);border-radius:14px;overflow:hidden;background:rgba(127,127,127,.04)}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
+    .cmp-table th,.cmp-table td{padding:16px 20px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(127,127,127,.18)}
+    .cmp-table thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-bottom:3px solid transparent}
+    .cmp-table thead th.c{color:var(--teal);border-bottom-color:var(--teal)}
+    .cmp-table thead th.p{color:var(--blue);border-bottom-color:var(--blue)}
+    .cmp-table tbody th{width:20%;font-weight:700}
+    .cmp-table tbody tr:last-child>*{border-bottom:0}
+    .cmp-table tbody tr{transition:background .25s ease}
+    .cmp-table tbody tr:hover{background:rgba(127,127,127,.1)}
+    .cmp-table tbody td:nth-child(2){box-shadow:inset 3px 0 0 var(--teal)}
+    .cmp-table tbody td:nth-child(3){box-shadow:inset 3px 0 0 var(--blue)}
+    .cmp.reveal tbody tr{opacity:0;transform:translateY(14px)}
+    .cmp.reveal.is-visible tbody tr{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease,background .25s ease}
+    .cmp.reveal.is-visible tbody tr:nth-child(2){transition-delay:.12s,.12s,0s}
+    .cmp.reveal.is-visible tbody tr:nth-child(3){transition-delay:.24s,.24s,0s}
+    @media(max-width:640px){
+      .cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table th,.cmp-table td{display:block;width:auto}
+      .cmp-table tbody tr{border-bottom:1px solid rgba(127,127,127,.18)}.cmp-table tbody tr:last-child{border-bottom:0}
+      .cmp-table tbody th{width:auto;padding-bottom:6px;border-bottom:0;font-size:16px}
+      .cmp-table td{padding:8px 20px;border-bottom:0}
+      .cmp-table td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+      .cmp-table td:nth-child(2)::before{color:var(--teal)}.cmp-table td:nth-child(3)::before{color:var(--blue)}
+    }
+    .flow{margin:24px 0;overflow-x:auto}
+    .flow svg{display:block;margin:0 auto;width:100%;min-width:540px;max-width:640px;height:auto}
+    .flow text{fill:currentColor;font-size:13px;font-family:inherit}.flow .tg{font-weight:700;fill:var(--teal)}
+    .flow .bx{fill:none;stroke:var(--teal);stroke-width:1.6;rx:10}
+    .flow .ln{fill:none;stroke:var(--ink-soft,#888);stroke-width:1.4}.flow .ahp{fill:var(--ink-soft,#888)}
+    .flow.reveal .n,.flow.reveal .ln{opacity:0}
+    .flow.reveal.is-visible .n,.flow.reveal.is-visible .ln{opacity:1;transition:opacity .6s ease var(--d,.2s)}
+    @media(prefers-reduced-motion:reduce){.cmp.reveal tbody tr,.flow.reveal .n,.flow.reveal .ln{opacity:1;transform:none;transition:none}}
+  </style>
 </head>
 <body>
 
@@ -39,11 +76,10 @@
   
   <aside class="study-sidebar">
     <h5>Módulo 05</h5>
-    <a class="side-link active" href="#introducao">Introdução</a>
-    <a class="side-link" href="#conceitos">Conceitos-chave</a>
-    <a class="side-link" href="#tipos">Tipos de Tolerância</a>
+    <a class="side-link active" href="#conceito">Conceito de Tolerância</a>
+    <a class="side-link" href="#mecanismos">Mecanismos de Autotolerância</a>
+    <a class="side-link" href="#falha">Falha na Autotolerância</a>
     <a class="side-link" href="#revisao">Revisão ativa</a>
-
     <h5>Outros módulos</h5>
     <a class="side-link" href="modulo-01.html">01 · Imunidade Inata</a>
     <a class="side-link" href="modulo-02.html">02 · Imunidade Adaptativa</a>
@@ -61,164 +97,87 @@
       <p class="sub">Entenda como o sistema imunológico aprende a não atacar o próprio corpo e o que acontece quando esse mecanismo de segurança falha.</p>
     </div>
 
-    <!-- INTRODUÇÃO -->
-    <section id="introducao" class="reveal" data-chapter="01 — Introdução">
-      <h2>O que é tolerância e autoimunidade?</h2>
-      <p>A <strong>tolerância imunológica</strong> ocorre quando o organismo não apresenta resposta a um determinado antígeno, ou seja, não possui o receptor para esse padrão molecular. Isso ocorre principalmente para aqueles que fazem parte do próprio organismo, chamados de autoantígenos.</p>
-      
-      <p>Já a <strong>autoimunidade</strong> é uma resposta do sistema imune dirigida contra componentes do próprio organismo (autoantígenos). Essa resposta pode causar lesão tecidual e doença clínica, ocasionando em uma doença autoimune.</p>
+    <!-- 1. CONCEITO -->
+    <section id="conceito" class="reveal" data-chapter="01 — Conceito de Tolerância">
+      <h2>1. O Conceito de Tolerância Imunológica e Autotolerância</h2>
+      <p>Como os receptores dos linfócitos B e T são gerados por rearranjo somático aleatório (V(D)J), é inevitável que sejam produzidos linfócitos capazes de reconhecer moléculas do próprio organismo (autoantígenos). Para evitar a destruição dos tecidos saudáveis, o sistema imune dispõe de mecanismos rigorosos de controle.</p>
+      <ul style="margin-top:16px;"><li><strong>Tolerância Imunológica:</strong> É o estado de não responsividade funcional específica de linfócitos a um determinado antígeno, induzida pela exposição prévia desses linfócitos ao antígeno em condições particulares.</li><li><strong>Autotolerância:</strong> É a tolerância aos autoantígenos (moléculas próprias ou autólogas), propriedade fundamental que garante a discriminação entre o próprio (self) e o não próprio (non-self).</li><li><strong>Tolerógeno vs. Imunógeno:</strong> Um mesmo antígeno pode atuar como imunógeno (desencadeando resposta imune quando acompanhado de sinais de perigo/coestimulação) ou como tolerógeno (induzindo tolerância quando apresentado na ausência de inflamação ou durante o desenvolvimento linfocitário).</li></ul>
 
       <div class="callout atencao" style="margin-top:20px;">
-        <div class="callout-title">⚠️ Importante</div>
-        <p>Durante a formação dos linfócitos, podem ser produzidos receptores contra o próprio organismo. Por isso, os receptores dos linfócitos são testados (linfócitos B na medula óssea, linfócitos T no timo) e, caso ocorra o reconhecimento, a célula de defesa é eliminada. Nem sempre esses linfócitos são eliminados; existe outro mecanismo de checagem e, caso também falhe, ocasiona em doenças autoimunes.</p>
-      </div>
-
-      <h3 style="margin-top: 32px;">Diferenças importantes:</h3>
-      <ul>
-        <li><strong>Antígenos estranhos:</strong> São componentes de vírus, bactérias e outros parasitas.</li>
-        <li><strong>Autoantígenos:</strong> São moléculas que compõem o próprio organismo, como por exemplo: proteínas que estão presentes nos tecidos.</li>
-      </ul>
-
-      <div class="lesson-audio">
-        <div class="lesson-audio-heading">
-          <span class="lesson-audio-icon" aria-hidden="true">🎧</span>
-          <div>
-            <div class="lesson-audio-title">Ouça este trecho</div>
-            <div class="lesson-audio-caption">Introdução à tolerância e autoimunidade</div>
-          </div>
-        </div>
-        <audio controls preload="metadata" aria-label="Áudio: Introdução à tolerância e autoimunidade">
-          <source src="../Audios/modulo5/introducao.mp3" type="audio/mpeg">
-          Seu navegador não oferece suporte à reprodução de áudio.
-        </audio>
+        <div class="callout-title">⚠️ Atenção — Distinção conceitual</div>
+        <ul><li><strong>Autoimunidade:</strong> Decorre da falha na autotolerância, levando o sistema imune a atacar células, proteínas ou tecidos do próprio organismo.</li><li><strong>Alergia (Hipersensibilidade):</strong> É uma resposta imunológica exacerbada contra antígenos ambientais não infecciosos e estranhos ao organismo (alérgenos, como pólen, ácaros ou alimentos), mediada frequentemente por anticorpos IgE.</li></ul>
       </div>
     </section>
 
-    <!-- CONCEITOS-CHAVE -->
-    <section id="conceitos" class="reveal" data-chapter="02 — Conceitos-chave">
+    <!-- 2. MECANISMOS -->
+    <section id="mecanismos" class="reveal" data-chapter="02 — Mecanismos de Autotolerância">
       <br>
-      <h2>Conceitos-chave</h2>
-      <p>Para compreender os mecanismos de controle, é fundamental dominar três definições importantes:</p>
+      <h2>2. Mecanismos de Autotolerância: Central e Periférica</h2>
+      <p>A autotolerância é estabelecida e mantida em dois níveis anatômicos e temporais distintos:</p>
+
+      <div class="flow reveal"><svg viewBox="0 0 560 450" role="img" aria-label="Fluxograma: do linfócito imaturo autorreativo à tolerância central (seleção negativa, edição de receptor, diferenciação em Treg) e, em caso de escape, à tolerância periférica (anergia, apoptose, supressão)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs><g class="n" style="--d:0s"><rect class="bx" x="130" y="10" width="300" height="52"/></g><g class="n" style="--d:0s"><text class="" text-anchor="middle"><tspan x="280" y="32">LINFÓCITO IMATURO AUTORREATIVO</tspan><tspan x="280" y="50">(Órgãos Geradores: Timo / Medula Óssea)</tspan></text></g><path class="ln" d="M280 62V90"/><g class="n" style="--d:0.15s"><text class="tg" text-anchor="middle"><tspan x="280" y="104">[ TOLERÂNCIA CENTRAL ]</tspan></text></g><path class="ln" d="M280 112V128M90 128H470M90 128V150M280 128V150M470 128V150" marker-end="url(#ah)"/><g class="n" style="--d:0.3s"><text class="" text-anchor="middle"><tspan x="90" y="168">Seleção Negativa</tspan><tspan x="90" y="186">(Apoptose / Deleção)</tspan></text></g><g class="n" style="--d:0.3s"><text class="" text-anchor="middle"><tspan x="280" y="168">Edição de Receptor</tspan><tspan x="280" y="186">(Apenas Células B)</tspan></text></g><g class="n" style="--d:0.3s"><text class="" text-anchor="middle"><tspan x="470" y="168">Diferenciação em</tspan><tspan x="470" y="186">Treg (Células T CD4+)</tspan></text></g><path class="ln" d="M90 200V445"/><path class="ln" d="M280 200V208"/><g class="n" style="--d:0.45s"><text class="tg" text-anchor="middle"><tspan x="280" y="226">[Escape para Periferia]</tspan></text></g><path class="ln" d="M280 234V264" marker-end="url(#ah)"/><path class="ln" d="M470 200V264" marker-end="url(#ah)"/><g class="n" style="--d:.55s"><rect class="bx" x="170" y="268" width="220" height="52"/></g><g class="n" style="--d:0s"><text class="" text-anchor="middle"><tspan x="280" y="290">LINFÓCITO MADURO NA</tspan><tspan x="280" y="308">PERIFERIA AUTORREATIVO</tspan></text></g><g class="n" style="--d:.55s"><rect class="bx" x="420" y="268" width="100" height="52"/></g><g class="n" style="--d:0.55s"><text class="" text-anchor="middle"><tspan x="470" y="290">CÉLULAS</tspan><tspan x="470" y="308">Treg</tspan></text></g><path class="ln" d="M420 294H392" marker-end="url(#ah)"/><path class="ln" d="M280 320V336"/><g class="n" style="--d:0.7s"><text class="tg" text-anchor="middle"><tspan x="280" y="352">[ TOLERÂNCIA PERIFÉRICA ]</tspan></text></g><path class="ln" d="M280 360V374M165 374H395M165 374V398M280 374V398M395 374V398" marker-end="url(#ah)"/><g class="n" style="--d:0.85s"><text class="" text-anchor="middle"><tspan x="165" y="414">Anergia</tspan><tspan x="165" y="432">(Inatividade)</tspan></text></g><g class="n" style="--d:0.85s"><text class="" text-anchor="middle"><tspan x="280" y="414">Apoptose</tspan><tspan x="280" y="432">(Deleção)</tspan></text></g><g class="n" style="--d:0.85s"><text class="" text-anchor="middle"><tspan x="395" y="414">Supressão</tspan><tspan x="395" y="432">(IL-10, TGF-β)</tspan></text></g><path class="ln" d="M470 320V422H445" marker-end="url(#ah)"/></svg></div>
 
       <div class="tabs" style="margin-top:20px;">
         <div class="tabs-head">
-          <button class="tab-btn active" data-tab="autotolerancia">Autotolerância</button>
-          <button class="tab-btn" data-tab="imunogeno">Imunógeno</button>
-          <button class="tab-btn" data-tab="tolerogeno">Tolerógeno</button>
-        </div>
-        
-        <!-- Autotolerância -->
-        <div class="tab-panel active" data-panel="autotolerancia">
-          <p><strong>Autotolerância:</strong> Impede que linfócitos que reconhecem autoantígenos provoquem ataques ao próprio organismo.</p>
-        </div>
-        
-        <!-- Imunógeno -->
-        <div class="tab-panel" data-panel="imunogeno">
-          <p><strong>Imunógeno:</strong> É uma substância com capacidade de desencadear uma resposta imunológica específica. Exemplo: proteínas de microrganismos.</p>
+          <button class="tab-btn active" data-tab="central">A. Tolerância Central</button>
+          <button class="tab-btn" data-tab="periferica">B. Tolerância Periférica</button>
         </div>
 
-        <!-- Tolerógeno -->
-        <div class="tab-panel" data-panel="tolerogeno">
-          <p><strong>Tolerógeno:</strong> É qualquer substância (geralmente um antígeno) capaz de induzir tolerância imunológica, evitando doenças autoimunes.</p>
-        </div>
-      </div>
-
-      <div class="lesson-audio">
-        <div class="lesson-audio-heading">
-          <span class="lesson-audio-icon" aria-hidden="true">🎧</span>
-          <div>
-            <div class="lesson-audio-title">Ouça este trecho</div>
-            <div class="lesson-audio-caption">Conceitos-chave</div>
-          </div>
-        </div>
-        <audio controls preload="metadata" aria-label="Áudio: Conceitos-chave">
-          <source src="../Audios/modulo5/conceitos-chave.mp3" type="audio/mpeg">
-          Seu navegador não oferece suporte à reprodução de áudio.
-        </audio>
-      </div>
-    </section>
-
-
-    <!-- TIPOS DE TOLERÂNCIA -->
-    <section id="tipos" class="reveal" data-chapter="03 — Tipos de Tolerância">
-      <br>
-      <h2>Tipos de Tolerância</h2>
-      <p>Existem dois tipos principais de tolerância que atuam como barreiras de segurança sucessivas:</p>
-
-      <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-        <img src="../Imagens/Tolerancia-Modulo-05.jpeg" alt="Figura ilustrando a Tolerância central e periférica a autoantígenos" style="width: 100%; max-width: 450px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
-        <p style="text-align: center; font-size: 0.9em; color: var(--ink-soft); margin-top: 10px;">Figura: Tolerância central e periférica a autoantígenos.</p>
-      </div>
-
-      <div class="tabs" style="margin-top:20px;">
-        <div class="tabs-head">
-          <button class="tab-btn active" data-tab="central">Tolerância Central</button>
-          <button class="tab-btn" data-tab="periferica">Tolerância Periférica</button>
-        </div>
-        
-        <!-- Tolerância Central -->
         <div class="tab-panel active" data-panel="central">
-          <p><strong>Tolerância central:</strong> Ocorre durante o desenvolvimento dos linfócitos, antes de eles completarem sua maturação.</p>
-          <ul style="margin-top:10px; margin-left: 20px;">
-            <li><strong>Linfócitos T:</strong> ocorre principalmente no timo.</li>
-            <li><strong>Linfócitos B:</strong> ocorre principalmente na medula óssea.</li>
-          </ul>
-          <p style="margin-top:10px;">Quando esses linfócitos reconhecem determinados autoantígenos, eles podem ser eliminados ou sofrer outros processos de tolerância. Nos linfócitos B, por exemplo, pode ocorrer edição do receptor.</p>
+          <p>Ocorre nos órgãos linfoides geradores (primários) durante a maturação dos linfócitos imaturos, antes que ganhem a circulação:</p>
+          <ul style="margin-top:10px; margin-left: 20px;"><li><strong>Nos Linfócitos T (Timo):</strong> Timócitos imaturos que reconhecem com alta afinidade autoantígenos apresentados por moléculas de MHC nas células epiteliais tímicas sofrem seleção negativa, sendo eliminados por apoptose (deleção clonal). Parte dos timócitos CD4+ autorreativos diferencia-se em linfócitos T reguladores (Treg) naturais, que expressam o fator de transcrição FOXP3.</li><li><strong>Nos Linfócitos B (Medula Óssea):</strong> Linfócitos B imaturos que reconhecem autoantígenos multivalentes na medula óssea podem reativar a maquinaria de recombinação gênica (RAG1/RAG2) para substituir sua cadeia leve e expressar um novo BCR não autorreativo — processo denominado edição de receptor. Caso a edição falhe, a célula sofre apoptose.</li></ul>
         </div>
-        
-        <!-- Tolerância Periférica -->
+
         <div class="tab-panel" data-panel="periferica">
-          <p><strong>Tolerância periférica:</strong> Atua sobre linfócitos maduros que já saíram dos órgãos linfóides geradores. Como a tolerância central não elimina todas as células autorreativas, algumas chegam à circulação e aos órgãos periféricos.</p>
-          <p style="margin-top:10px;">Para evitar que provoquem danos, essas células podem:</p>
-          <ul style="margin-top:10px; margin-left: 20px;">
-            <li>Tornar-se funcionalmente inativas, em um processo chamado <strong>anergia</strong>.</li>
-            <li>Ser eliminadas por <strong>apoptose</strong> (deleção).</li>
-            <li>Ser controladas por <strong>linfócitos T reguladores</strong> (Treg).</li>
-          </ul>
+          <p>Como a tolerância central não é absoluta, alguns linfócitos autorreativos maduros escapam para os órgãos linfoides secundários e tecidos periféricos. Nesses locais, são controlados por três mecanismos principais:</p>
+          <ul style="margin-top:10px; margin-left: 20px;"><li><strong>1. Anergia Funcional:</strong> Quando um linfócito maduro reconhece um autoantígeno na ausência de sinais coestimuladores (como B7-1/B7-2 interagindo com CD28), a célula permanece viva, mas entra em estado de inatividade metabólica e incapacidade de responder ao estímulo.</li><li><strong>2. Supressão por Linfócitos T Reguladores (Treg):</strong> As células Treg (CD4+CD25+FOXP3+) inibem a ativação e proliferação de linfócitos efetores autorreativos por meio da secreção de citocinas imunossupressoras (IL-10 e TGF-beta) e do consumo competitivo de IL-2.</li><li><strong>3. Deleção por Apoptose:</strong> O reconhecimento persistente e repetido de autoantígenos na periferia ativa vias pró-apoptóticas intrínsecas ou extrínsecas mediadas pela interação Fas (CD95) / Fas-Ligante (FasL), eliminando o clone autorreativo.</li></ul>
         </div>
       </div>
 
-      <div class="lesson-audio">
-        <div class="lesson-audio-heading">
-          <span class="lesson-audio-icon" aria-hidden="true">🎧</span>
-          <div>
-            <div class="lesson-audio-title">Ouça este trecho</div>
-            <div class="lesson-audio-caption">Tipos de tolerância</div>
-          </div>
-        </div>
-        <audio controls preload="metadata" aria-label="Áudio: Tipos de tolerância">
-          <source src="../Audios/modulo5/tipos-de-tolerancia.mp3" type="audio/mpeg">
-          Seu navegador não oferece suporte à reprodução de áudio.
-        </audio>
+      <div class="cmp reveal">
+        <h3>Quadro comparativo: Tolerância Central × Tolerância Periférica</h3>
+        <div class="cmp-wrap"><table class="cmp-table">
+          <thead><tr><th scope="col">Critério</th><th scope="col" class="c">Tolerância Central</th><th scope="col" class="p">Tolerância Periférica</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Local de Ocorrência</th><td data-label="Tolerância Central">Órgãos linfoides primários (Timo e Medula Óssea).</td><td data-label="Tolerância Periférica">Tecidos periféricos e órgãos linfoides secundários.</td></tr>
+            <tr><th scope="row">Estágio Celular</th><td data-label="Tolerância Central">Linfócitos imaturos em desenvolvimento.</td><td data-label="Tolerância Periférica">Linfócitos maduros circulantes ou residentes.</td></tr>
+            <tr><th scope="row">Mecanismos Principais</th><td data-label="Tolerância Central">Seleção negativa (apoptose), edição de receptor (células B) e geração de T<sub>reg</sub> (células T).</td><td data-label="Tolerância Periférica">Anergia funcional, supressão mediada por T<sub>reg</sub> e apoptose via Fas/FasL.</td></tr>
+          </tbody></table></div>
       </div>
 
       <div class="callout curiosidade" style="margin-top:24px;">
-        <div class="callout-title"><span class="callout-icon-circle">💡</span> Você sabia?</div>
-        <p>Durante uma gestação, o corpo da mãe cria uma zona de tolerância na placenta para evitar que o próprio organismo reconheça o feto como um corpo estranho, já que ele possui parte do material genético paterno. Caso esse sistema falhe, podem ocorrer complicações na gestação ou aborto espontâneo.</p>
+        <div class="callout-title"><span class="callout-icon-circle">💡</span> Você sabia? — Tolerância fetomaterna na gestação</div>
+        <p>Durante a gravidez, o feto expressa antígenos derivados do material genético paterno, constituindo um semi-aloenxerto para o sistema imunológico materno. Para evitar a rejeição fetal, a interface materno-fetal (placenta/decídua) estabelece uma zona especializada de tolerância periférica, caracterizada pela baixa expressão de moléculas clássicas de MHC no trofoblasto, expressão de moléculas imunomoduladoras (HLA-G) e intenso recrutamento de linfócitos Treg, mantendo a gestação saudável.</p>
       </div>
     </section>
 
+    <!-- 3. FALHA -->
+    <section id="falha" class="reveal" data-chapter="03 — Falha na Autotolerância">
+      <br>
+      <h2>3. Falha na Autotolerância e Autoimunidade</h2>
+      <p>Quando os mecanismos de tolerância central e/ou periférica falham devido a uma combinação de predisposição genética (ex.: polimorfismos em genes do MHC/HLA, PTPN22, CTLA-4) e gatilhos ambientais (como infecções que causam mimetismo molecular ou inflamação tecidual local), linfócitos autorreativos são ativados e provocam doenças autoimunes. Exemplos de mecanismos patogênicos:</p>
+      <ul style="margin-top:10px;"><li><strong>Autoanticorpos:</strong> Plasmócitos derivados de células B autorreativas secretam anticorpos contra componentes próprios, causando doenças como Lúpus Eritematoso Sistêmico (LES), Miastenia Grave e Anemia Hemolítica Autoimune.</li><li><strong>Linfócitos T Autorreativos:</strong> Células T CD4+ (Th1/Th17) e CD8+ atacam tecidos específicos, como ocorre na Esclerose Múltipla, Artrite Reumatoide e Diabetes Mellitus Tipo 1.</li></ul>
+    </section>
 
-    <!-- REVISÃO ATIVA E PRÁTICA -->
+    <!-- 4. REVISÃO ATIVA -->
     <section id="revisao" data-chapter="04 — Revisão ativa">
       <br>
       <div class="reveal">
         <h2>Revisão ativa</h2>
-        <p>Vire os cartões para testar se as afirmações abaixo são verdadeiras ou falsas.</p>
+        <p>Vire os cartões para conferir as respostas.</p>
       </div>
 
-      <!-- Flashcards-->
       <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
-        
+
         <div class="flash-wrap">
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
-                <span class="flash-tag">VERDADEIRO OU FALSO?</span>
-                <h4>Todos os linfócitos autorreativos são eliminados durante a tolerância central.</h4>
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>O que é autotolerância imunológica?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Falso. Algumas células escapam e precisam ser controladas pela tolerância periférica.</p>
+                <p>É a capacidade do sistema imunológico de manter não responsividade funcional frente aos antígenos do próprio organismo (autoantígenos), prevenindo doenças autoimunes.</p>
               </div>
             </div>
           </div>
@@ -228,11 +187,11 @@
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
-                <span class="flash-tag">VERDADEIRO OU FALSO?</span>
-                <h4>A tolerância periférica pode ocorrer por anergia, apoptose e ação de linfócitos T reguladores.</h4>
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Onde ocorre a tolerância central para linfócitos T e para linfócitos B?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Verdadeiro.</p>
+                <p>Para os linfócitos T ocorre no timo; para os linfócitos B ocorre na medula óssea.</p>
               </div>
             </div>
           </div>
@@ -242,11 +201,11 @@
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
-                <span class="flash-tag">VERDADEIRO OU FALSO?</span>
-                <h4>A tolerância imunológica impede que o sistema imunológico responda a qualquer antígeno, incluindo os de vírus e bactérias.</h4>
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Em que consiste o mecanismo de edição de receptor nos linfócitos B?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Falso. A tolerância deve ocorrer primariamente para autoantígenos (do próprio corpo).</p>
+                <p>É um mecanismo de tolerância central na medula óssea no qual um linfócito B imaturo autorreativo rearranja novamente os genes da cadeia leve para expressar um novo BCR que não reconheça autoantígenos.</p>
               </div>
             </div>
           </div>
@@ -256,11 +215,11 @@
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
-                <span class="flash-tag">VERDADEIRO OU FALSO?</span>
-                <h4>A edição do receptor pode permitir que um linfócito B autorreativo produza um novo receptor com menor autorreatividade.</h4>
+                <span class="flash-tag">PERGUNTA</span>
+                <h4>Quais são os três principais mecanismos da tolerância periférica?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Verdadeiro.</p>
+                <p>Anergia funcional (inativação por falta de coestimulação), supressão mediada por linfócitos T reguladores (Treg) e deleção por apoptose (via Fas/FasL).</p>
               </div>
             </div>
           </div>
@@ -268,138 +227,79 @@
 
       </div>
 
-      <!-- Perguntas Rápidas -->
       <div class="reveal" style="margin-top:40px;">
-        <h3>Perguntas Rápidas</h3>
-        
+        <h3>Perguntas rápidas</h3>
+
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Onde ocorre a tolerância central dos linfócitos T?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Baço</button>
-          <button class="quiz-opt" data-correct="true">B) Timo</button>
-          <button class="quiz-opt" data-correct="false">C) Linfonodos</button>
-          <button class="quiz-opt" data-correct="false">D) Placas de Peyer</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Na seleção negativa no timo, o que ocorre com os timócitos imaturos que reconhecem peptídeos próprios associados ao MHC com alta afinidade?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Sofrem expansão clonal rápida e migram para os linfonodos.</button>
+          <button class="quiz-opt" data-correct="true">B) Sofrem deleção por apoptose antes de completarem sua maturação.</button>
+          <button class="quiz-opt" data-correct="false">C) Diferenciam-se diretamente em plasmócitos secretores de IgM.</button>
+          <button class="quiz-opt" data-correct="false">D) Realizam edição de receptor substituindo a cadeia β do TCR.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Na seleção negativa no timo, o que acontece com os timócitos que reconhecem antígenos próprios com alta afinidade?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Proliferam intensamente</button>
-          <button class="quiz-opt" data-correct="true">B) Sofrem apoptose</button>
-          <button class="quiz-opt" data-correct="false">C) Tornam-se células B</button>
-          <button class="quiz-opt" data-correct="false">D) Migram para a periferia normalmente</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. A Síndrome Linfoproliferativa Autoimune (ALPS) resulta de mutações que comprometem a apoptose de linfócitos autorreativos na periferia devido a defeitos na via:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) TLR4 / MyD88.</button>
+          <button class="quiz-opt" data-correct="false">B) Tirosina quinase de Bruton (BTK).</button>
+          <button class="quiz-opt" data-correct="true">C) Receptor de morte Fas (CD95) / FasL.</button>
+          <button class="quiz-opt" data-correct="false">D) Componente C1q do sistema complemento.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. A síndrome linfoproliferativa autoimune (ALPS) é causada por defeito em qual via?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) BTK</button>
-          <button class="quiz-opt" data-correct="false">B) TLR/MyD88</button>
-          <button class="quiz-opt" data-correct="false">C) Complemento C1q</button>
-          <button class="quiz-opt" data-correct="true">D) Fas/FasL (apoptose)</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Qual alternativa define corretamente o estado de anergia imunológica?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Morte celular imediata induzida pela liberação de perforinas e granzimas.</button>
+          <button class="quiz-opt" data-correct="true">B) Estado de não responsividade funcional de um linfócito vivo após encontrar o antígeno sem coestimulação adequada.</button>
+          <button class="quiz-opt" data-correct="false">C) Transformação fenotípica de um linfócito B maduro em macrófago tecidual.</button>
+          <button class="quiz-opt" data-correct="false">D) Produção exacerbada de anticorpos IgE contra antígenos ambientais inócuos.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Onde ocorre principalmente a tolerância central dos linfócitos B?</strong></p>
-          <button class="quiz-opt" data-correct="true">A) Medula óssea</button>
-          <button class="quiz-opt" data-correct="false">B) Timo</button>
-          <button class="quiz-opt" data-correct="false">C) Baço</button>
-          <button class="quiz-opt" data-correct="false">D) Linfonodos</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Sobre as cadeias leves (kappa e lambda) das imunoglobulinas, é correto afirmar que:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Um único anticorpo expressa simultaneamente uma cadeia kappa e uma cadeia lambda.</button>
+          <button class="quiz-opt" data-correct="false">B) As cadeias leves determinam a classe (isotipo) e a função efetora do anticorpo.</button>
+          <button class="quiz-opt" data-correct="true">C) Cada molécula de anticorpo possui duas cadeias leves idênticas (ambas kappa ou ambas lambda).</button>
+          <button class="quiz-opt" data-correct="false">D) Apenas as cadeias leves possuem domínios variáveis (VL).</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. Qual das alternativas apresenta um mecanismo de tolerância central dos linfócitos B?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Produção de citocinas inflamatórias</button>
-          <button class="quiz-opt" data-correct="true">B) Edição do receptor antigênico</button>
-          <button class="quiz-opt" data-correct="false">C) Ativação de neutrófilos</button>
-          <button class="quiz-opt" data-correct="false">D) Produção de proteínas do complemento</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>5. A autoimunidade desenvolve-se quando:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) O sistema imunológico perde totalmente a capacidade de reconhecer PAMPs bacterianos.</button>
+          <button class="quiz-opt" data-correct="true">B) Ocorre falha nos mecanismos de autotolerância, gerando respostas imunes contra componentes próprios.</button>
+          <button class="quiz-opt" data-correct="false">C) Os linfócitos T CD8+ deixam de reconhecer moléculas de MHC de classe I.</button>
+          <button class="quiz-opt" data-correct="false">D) O organismo produz anticorpos IgE contra alérgenos presentes no pólen.</button>
         </div>
 
-        <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>6. Qual alternativa descreve corretamente a anergia?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Morte imediata de todos os linfócitos maduros</button>
-          <button class="quiz-opt" data-correct="true">B) Estado de inatividade funcional de um linfócito, apesar de ele permanecer vivo</button>
-          <button class="quiz-opt" data-correct="false">C) Transformação de um linfócito B em neutrófilo</button>
-          <button class="quiz-opt" data-correct="false">D) Produção excessiva de anticorpos contra vírus</button>
-        </div>
-
-        <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>7. A autoimunidade ocorre quando:</strong></p>
-          <button class="quiz-opt" data-correct="false">A) O sistema imunológico deixa de reconhecer todos os antígenos estranhos</button>
-          <button class="quiz-opt" data-correct="true">B) O organismo desenvolve uma resposta imunológica contra componentes próprios</button>
-          <button class="quiz-opt" data-correct="false">C) Os linfócitos B deixam de produzir qualquer anticorpo</button>
-          <button class="quiz-opt" data-correct="false">D) A imunidade inata é completamente inativada</button>
-        </div>
       </div>
 
-      <!-- Casos Clínicos-->
       <div class="reveal" style="margin-top:40px;">
-        <h3>Estudo de Caso</h3>
+        <h3>Estudo de caso</h3>
         <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
-        
-        <!-- Caso 1 -->
+
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 1</h4>
-          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Durante o desenvolvimento dos linfócitos T no timo, um pesquisador identificou células que reconhecem fortemente autoantígenos apresentados por moléculas do MHC. Essas células sofrem apoptose antes de completar a maturação. Qual mecanismo está ocorrendo e qual é sua importância?
-          </p>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">Durante a maturação na medula óssea, um linfócito B imaturo expressa um BCR de membrana que reconhece fortemente uma proteína estrutural própria. Antes de sofrer apoptose, a célula reativa a expressão das enzimas RAG1/RAG2, rearranja novamente os loci da cadeia leve e passa a expressar um novo BCR sem autorreatividade. Como se denomina esse mecanismo de tolerância e qual sua vantagem biológica para o organismo?</p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> Está ocorrendo a seleção negativa, um mecanismo de tolerância central dos linfócitos T. Sua função é eliminar muitos linfócitos que reconhecem fortemente componentes próprios, reduzindo o risco de respostas autoimunes. Esse processo ocorre no timo.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> Trata-se da edição de receptor (receptor editing), um mecanismo de tolerância central dos linfócitos B. Sua vantagem biológica é resgatar linfócitos B autorreativos modificando sua especificidade antigênica, evitando a perda desnecessária de células e ampliando o repertório útil do sistema imune.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Caso 2 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 2</h4>
-          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um linfócito B imaturo, na medula óssea, apresenta um receptor BCR que reconhece fortemente uma proteína própria. A célula modifica os genes que codificam a cadeia leve do receptor e passa a expressar um novo BCR que não reconhece significativamente essa proteína. Qual mecanismo está ocorrendo e onde ele acontece?
-          </p>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">Um lactente do sexo masculino apresenta diarreia intratável, dermatite grave, diabetes neonatal e múltiplos autoanticorpos circulantes. O sequenciamento genético revela uma mutação com perda de função no gene FOXP3 (diagnóstico de Síndrome IPEX). Qual população celular está deficiente nesse paciente e por que essa falha desencadeia autoimunidade multissistêmica?</p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> Está ocorrendo a edição do receptor, um mecanismo de tolerância central dos linfócitos B. Ele acontece principalmente na medula óssea e permite modificar a especificidade do BCR, reduzindo a autorreatividade sem necessariamente eliminar a célula.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Caso 3 -->
-        <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 3</h4>
-          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Uma criança apresenta inflamação em vários órgãos e manifestações autoimunes precoces. Exames genéticos identificam uma alteração no gene FOXP3, importante para o desenvolvimento e a função dos linfócitos T reguladores. Como essa alteração pode provocar autoimunidade?
-          </p>
-          <div class="accordion" style="margin:0;">
-            <div class="accordion-item" style="margin:0;">
-              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
-              <div class="accordion-body">
-                <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> A alteração pode comprometer a função dos linfócitos T reguladores (Treg), responsáveis por limitar respostas imunológicas inadequadas. Com a redução desse controle, linfócitos autorreativos podem se tornar mais ativos e provocar inflamação e lesões nos tecidos. O mecanismo prejudicado é principalmente a tolerância periférica. Alterações graves de FOXP3 estão associadas à síndrome IPEX.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Caso 4 -->
-        <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 4</h4>
-          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um paciente apresenta anticorpos que reconhecem proteínas próprias. A investigação sugere que linfócitos B autorreativos sobreviveram aos mecanismos de controle e foram ativados nos órgãos linfoides periféricos, diferenciando-se em plasmócitos. Como esses linfócitos contribuem para a autoimunidade?
-          </p>
-          <div class="accordion" style="margin:0;">
-            <div class="accordion-item" style="margin:0;">
-              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
-              <div class="accordion-body">
-                <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> Os linfócitos B autorreativos podem reconhecer autoantígenos e, após ativação, diferenciar-se em plasmócitos produtores de autoanticorpos. Esses anticorpos podem interferir na função de moléculas próprias, promover inflamação ou formar complexos imunes que lesionam os tecidos. Isso pode ocorrer quando há falhas na tolerância central, na tolerância periférica ou em ambas.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> A mutação no FOXP3 compromete o desenvolvimento e a função supressora dos linfócitos T reguladores (Treg). Sem a atuação das células Treg na tolerância periférica, os linfócitos T e B autorreativos que escaparam dos órgãos geradores não são suprimidos, proliferam livremente e promovem inflamação e destruição autoimune em múltiplos órgãos.</p>
                 </div>
               </div>
             </div>

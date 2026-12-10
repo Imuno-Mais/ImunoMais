@@ -5,6 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Células do Sistema Imune · Imuno+</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    
+    img[src="ADICIONE_AQUI_O_CAMINHO_DA_IMAGEM"] {
+      min-height: 150px;
+      border: 2px dashed var(--blue);
+      background: color-mix(in srgb, var(--blue) 6%, transparent);
+      color: var(--ink-soft);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Tabela dos macrófagos residentes */
+    .m3-table-wrap { overflow-x: auto; margin-top: 8px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent); }
+    .m3-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+    .m3-table th, .m3-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--blue) 15%, transparent); }
+    .m3-table thead th { background: color-mix(in srgb, var(--blue) 10%, transparent); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+    .m3-table tbody tr:last-child th, .m3-table tbody tr:last-child td { border-bottom: none; }
+    .m3-table tbody tr { transition: background .25s ease; }
+    .m3-table tbody tr:hover { background: color-mix(in srgb, var(--teal) 8%, transparent); }
+
+    /* Diagrama animado da hematopoiese */
+    .hema { --g: 28px; margin: 32px auto 8px; max-width: 860px; }
+    .hema-node {
+      text-align: center; font-weight: 700; font-size: 14px; letter-spacing: .05em; text-transform: uppercase;
+      padding: 16px 20px; border-radius: 14px; border: 2px solid var(--blue);
+      background: color-mix(in srgb, var(--blue) 8%, transparent);
+    }
+    .hema-root { max-width: 440px; margin: 0 auto; font-size: 15px; }
+    .hema-stem { width: 2px; height: 26px; margin: 0 auto; background: var(--blue); transform-origin: top; }
+    .hema-connector { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); height: 34px; }
+    .hema-cell { position: relative; }
+    .hema-bar { position: absolute; top: 0; height: 2px; background: var(--blue); }
+    .hema-cell-l .hema-bar { left: 50%; right: calc(var(--g) / -2); transform-origin: right; }
+    .hema-cell-r .hema-bar { right: 50%; left: calc(var(--g) / -2); transform-origin: left; }
+    .hema-drop { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--blue); transform-origin: top; }
+    .hema-drop::after { content: ""; position: absolute; left: 50%; bottom: -2px; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--blue); border-bottom: 0; }
+    .hema-branches { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--g); align-items: start; }
+    .hema-branch { transition: transform .3s ease; }
+    .hema-branch:hover { transform: translateY(-3px); }
+    .hema-lymphoid .hema-node { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, transparent); }
+    .hema-list { margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .hema-item {
+      display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 10px 14px; border-radius: 10px;
+      font-size: 15px; line-height: 1.45; text-align: left;
+      border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .hema-lymphoid .hema-item { border-color: color-mix(in srgb, var(--teal) 28%, transparent); }
+    .hema-dot { flex: 0 0 9px; width: 9px; height: 9px; margin-top: .45em; border-radius: 50%; background: var(--blue); }
+    .hema-lymphoid .hema-dot { background: var(--teal); }
+    .hema-text { flex: 1 1 auto; min-width: 0; }
+    .hema-item:hover { transform: translateX(4px); background: color-mix(in srgb, var(--blue) 8%, transparent); border-color: var(--blue); }
+    .hema-lymphoid .hema-item:hover { background: color-mix(in srgb, var(--teal) 9%, transparent); border-color: var(--teal); }
+
+   
+    .hema [data-step], .hema-item { opacity: 0; transform: translateY(14px); }
+    .hema-stem, .hema-drop { transform: scaleY(0); }
+    .hema-bar { transform: scaleX(0); }
+    .hema-drop::after { opacity: 0; }
+
+    .is-visible .hema [data-step] { animation: hemaIn .65s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * .3s); }
+    .is-visible .hema-stem { animation: hemaGrowY .4s ease-out .45s forwards; }
+    .is-visible .hema-bar { animation: hemaGrowX .45s ease-out .85s forwards; }
+    .is-visible .hema-drop { animation: hemaGrowY .35s ease-out 1.25s forwards; }
+    .is-visible .hema-drop::after { animation: hemaFade .3s ease 1.55s forwards; }
+    .is-visible .hema-item { animation: hemaIn .55s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(2.1s + var(--j, 0) * .15s); }
+    .is-visible .hema-root { animation: hemaIn .65s cubic-bezier(.2,.7,.2,1) forwards, hemaGlow 3.6s ease-in-out 2.6s infinite; }
+
+    @keyframes hemaIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes hemaGrowY { to { transform: scaleY(1); } }
+    @keyframes hemaGrowX { to { transform: scaleX(1); } }
+    @keyframes hemaFade { to { opacity: 1; } }
+    @keyframes hemaGlow { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent); } 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--blue) 14%, transparent); } }
+
+    @media (max-width: 640px) {
+      .hema-connector { display: none; }
+      .hema-stem { height: 30px; margin-bottom: 10px; }
+      .hema-stem::after { content: ""; position: absolute; left: 50%; margin-left: -6px; bottom: -2px; border: 6px solid transparent; border-top: 9px solid var(--blue); border-bottom: 0; }
+      .hema-stem { position: relative; }
+      .hema-branches { grid-template-columns: 1fr; row-gap: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hema [data-step], .hema-item, .hema-stem, .hema-drop, .hema-bar, .hema-drop::after { opacity: 1 !important; transform: none !important; animation: none !important; }
+    }
+
+    /* Flashcards */
+    .m3-flash { align-items: stretch; }
+    .m3-flash .flash-wrap { height: 100%; }
+    .m3-flash .flashcard { height: 300px !important; min-height: 300px; }
+    .m3-flash .flash-face { overflow-y: auto; }
+    @media (max-width: 700px) {
+      .m3-flash { grid-template-columns: 1fr !important; }
+      .m3-flash .flashcard { height: 280px !important; min-height: 280px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -39,10 +134,10 @@
   
   <aside class="study-sidebar">
     <h5>Módulo 03</h5>
-    <a class="side-link active" href="#introducao">Introdução</a>
+    <a class="side-link active" href="#introducao">Hematopoiese</a>
     <a class="side-link" href="#fagocitos">Fagócitos</a>
     <a class="side-link" href="#granulocitos">Granulócitos</a>
-    <a class="side-link" href="#linfocitos">Linfócitos</a>
+    <a class="side-link" href="#linfocitos">Células Linfoides</a>
     <a class="side-link" href="#revisao">Revisão ativa</a>
 
     <h5>Outros módulos</h5>
@@ -59,13 +154,48 @@
     <div class="study-header reveal is-visible">
       <span class="pill">Módulo 03</span>
       <h1>Células do Sistema Imune</h1>
-      <p class="sub">As células do sistema imunológico estão distribuídas pelos tecidos, pelos líquidos circulantes (sangue e linfa) e pelos órgãos linfoides, onde realizam a vigilância do organismo.</p>
+      <p class="sub">Ontogenia, morfologia e funções efetoras.</p>
     </div>
 
-    <section id="introducao" class="reveal" data-chapter="01 — Introdução">
-      <h2>O exército em defesa do organismo</h2>
-      <p>O sistema imunológico é composto por diversas classes de células com funções complementares. Elas se dividem estrategicamente em categorias como fagócitos (especialistas em "comer" invasores), granulócitos (especialistas em bombardeio químico) e linfócitos (especialistas em precisão e memória).</p>
-      <p>Abaixo, exploraremos cada categoria e seus respectivos soldados.</p>
+    <section id="introducao" class="reveal" data-chapter="01 — Hematopoiese">
+      <h2>1. Visão Geral e Hematopoiese</h2>
+      <p>As células do sistema imunológico derivam de Células-Tronco Hematopoiéticas (CTHs) pluripotentes situadas na medula óssea. Elas estão distribuídas pelo sangue, linfa, órgãos linfoides e tecidos periféricos, onde realizam a vigilância contínua do organismo. A hematopoiese divide-se em duas linhagens precursoras fundamentais:</p>
+      <ul style="margin-top:10px; margin-left: 20px;">
+        <li style="margin-top:8px;"><strong>Linhagem Mieloide:</strong> Origina granulócitos (neutrófilos, eosinófilos, basófilos), mastócitos, monócitos/macrófagos e a maioria das células dendríticas.</li>
+        <li style="margin-top:8px;"><strong>Linhagem Linfoide:</strong> Origina os linfócitos B, linfócitos T, células Natural Killer (NK) e Células Linfoides Inatas (ILCs).</li>
+      </ul>
+
+      <div class="hema" role="img" aria-label="Diagrama da hematopoiese: a célula-tronco hematopoiética origina o progenitor mieloide e o progenitor linfoide">
+        <div class="hema-node hema-root" style="--i:0" data-step>Célula-Tronco Hematopoiética (CTH)</div>
+
+        <div class="hema-stem" aria-hidden="true"></div>
+        <div class="hema-connector" aria-hidden="true">
+          <div class="hema-cell hema-cell-l"><span class="hema-bar"></span><span class="hema-drop"></span></div>
+          <div class="hema-cell hema-cell-r"><span class="hema-bar"></span><span class="hema-drop"></span></div>
+        </div>
+
+        <div class="hema-branches">
+          <div class="hema-branch hema-myeloid">
+            <div class="hema-node" style="--i:5" data-step>Progenitor Mieloide</div>
+            <div class="hema-list">
+              <div class="hema-item" style="--j:0"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Granulócitos (Neutrófilos, Eosinófilos, Basófilos)</span></div>
+              <div class="hema-item" style="--j:1"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Mastócitos</span></div>
+              <div class="hema-item" style="--j:2"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Monócitos / Macrófagos</span></div>
+              <div class="hema-item" style="--j:3"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Células Dendríticas (mieloides/convencionais)</span></div>
+            </div>
+          </div>
+          <div class="hema-branch hema-lymphoid">
+            <div class="hema-node" style="--i:5" data-step>Progenitor Linfoide</div>
+            <div class="hema-list">
+              <div class="hema-item" style="--j:0"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Linfócitos B (Foliculares, Zona Marginal, B-1)</span></div>
+              <div class="hema-item" style="--j:1"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Linfócitos T (CD4+ Helper, CD8+ CTL, T&gamma;&delta;, Treg)</span></div>
+              <div class="hema-item" style="--j:2"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Células Natural Killer (NK)</span></div>
+              <div class="hema-item" style="--j:3"><span class="hema-dot" aria-hidden="true"></span><span class="hema-text">Células Linfoides Inatas (ILCs 1, 2 e 3)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
           <span class="lesson-audio-icon" aria-hidden="true">🎧</span>
@@ -83,8 +213,9 @@
 
     <!-- FAGÓCITOS -->
     <section id="fagocitos" class="reveal" data-chapter="02 — Fagócitos">
-      <h2>Fagócitos</h2>
-      <p>Essa categoria é composta por neutrófilos, macrófagos e células dendríticas, que desempenham diversas funções, como reconhecer patógenos, secretar citocinas para recrutar mais células de defesa, fagocitar e destruir microrganismos e remover tecidos danificados.</p>
+      <br>
+      <h2>2. Os Fagócitos</h2>
+      <p>Os fagócitos são células especializadas no reconhecimento, internalização (fagocitose) e destruição intracelular de patógenos, restos celulares e tecidos danificados.</p>
 
       <div class="tabs" style="margin-top:20px;">
         <div class="tabs-head">
@@ -92,39 +223,67 @@
           <button class="tab-btn" data-tab="macrofago">Macrófago</button>
           <button class="tab-btn" data-tab="dendritica">Cél. Dendrítica</button>
         </div>
-        
-        <!-- Neutrófilo -->
+
         <div class="tab-panel active" data-panel="neutrofilo">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
             
-            <img src="../imagens/Neurofilos-Modulo-03.jpeg" alt="Imagem do Neutrófilo" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+            <img src="../Imagens/Neurofilos-Modulo-03.png" alt="Imagem do Neutrófilo" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> Originam-se de células-tronco hematopoiéticas (CTHs) na medula óssea e têm baixa expectativa de vida nos tecidos (1 a 2 dias). São os leucócitos mais abundantes no sangue e as primeiras células a migrar para o local da infecção, em resposta a quimiocinas e mediadores inflamatórios.</p>
-          <p style="margin-top:10px;">Fagocitam microrganismos e liberam enzimas dos grânulos para destruí-los e recrutar células de defesa. Durante a desgranulação, são liberadas quimiocinas como IL-8, que recruta mais neutrófilos, e CCL3 (MIP-1&alpha;) e CCL4 (MIP-1&beta;), que atraem macrófagos, células dendríticas e linfócitos T.</p>
-          <p style="margin-top:10px;">Além disso, são liberadas citocinas como TNF-&alpha; (fator de necrose tumoral alfa), que pode estimular a apoptose de células infectadas, e IL-12, que estimula a resposta do tipo Th1, importante contra patógenos intracelulares. Os neutrófilos respondem mais rapidamente que os macrófagos, em parte devido ao seu curto período de vida.</p>
-          <p style="margin-top:10px; font-size: 0.9em; color: var(--ink-soft);"><em>Observação: produzem outras citocinas e quimiocinas importantes.</em></p>
+          <h4 style="margin:18px 0 6px;">A. Neutrófilo (Leucócitos Polimorfonucleares — PMN)</h4>
+          <p><strong>Morfologia e Origem:</strong> Leucócitos mais abundantes no sangue periférico (50% a 70%). Possuem núcleo multilobulado (3 a 5 lóbulo) e citoplasma rico em grânulos lisossomais. Derivam da medula óssea e possuem vida média curta nos tecidos (1 a 2 dias).</p>
+          <p style="margin-top:10px;"><strong>Mecanismos Efetores:</strong> São os primeiros leucócitos a migrar para o sítio de infecção/lesão em resposta a quimiocinas (ex.: CXCL8/IL-8). Realizam fagocitose, liberam espécies reativas de oxigênio (ERO/ROS), atuam por desgranulação (liberação de grânulos do citoplasma) e formam Armadilhas Extracelulares de Neutrófilos (NETs — Neutrophil Extracellular Traps).</p>
+          <p style="margin-top:10px;"><strong>Secretoma:</strong> Liberam citocinas pró-inflamatórias (TNF-&alpha;) e quimiocinas (CCL3/MIP-1&alpha;, CCL4/MIP-1&beta;) que atraem macrófagos, células dendríticas e linfócitos para o local da lesão.</p>
         </div>
-        
-        <!-- Macrófago -->
+
         <div class="tab-panel" data-panel="macrofago">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-            <img src="../Imagens/Macrofago-Modulo-03.jpeg" alt="Imagem do Macrófago" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+            
+            <img src="../Imagens/Macrofago-Modulo-03.jpeg" alt="  Imagem do Macrófago" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> Os macrófagos podem se originar de CTHs na medula óssea, enquanto os macrófagos de vida longa podem derivar do saco vitelínico ou de precursores do fígado fetal. Quando circulam no sangue, essas células são conhecidas como <strong>monócitos</strong>; ao migrarem para os tecidos, podem amadurecer e se diferenciar em macrófagos.</p>
-          <p style="margin-top:10px;">Essas células fagocitam microrganismos e células mortas, produzem citocinas (TNF, IL-1, IL-6 e IL-12) que iniciam e amplificam a inflamação e apresentam antígenos aos linfócitos T. Portanto, apesar de fazerem parte da imunidade inata, participam ativamente da ativação da imunidade adaptativa.</p>
-          <div class="callout atencao" style="margin-top:16px;">
-            <div class="callout-title">⚠️ Atenção!</div>
-            <p>Os macrófagos são ativados por moléculas específicas, que podem ser reconhecidas por receptores presentes nessas células, como os receptores do tipo Toll.</p>
+          <h4 style="margin:18px 0 6px;">B. Sistema Fagocítico Mononuclear: Monócitos e Macrófagos</h4>
+          <p>Os monócitos circulam no sangue e respondem a sinais inflamatórios migrando para os tecidos, onde se diferenciam em macrófagos.</p>
+          <h4 style="margin:18px 0 6px;">Heterogeneidade dos Monócitos Circulantes</h4>
+          <ul style="margin-top:10px; margin-left: 20px;">
+            <li style="margin-top:8px;"><strong>Clássicos (CD14++CD16-):</strong> Altamente fagocíticos e recrutados rapidamente em processos inflamatórios agudos.</li>
+            <li style="margin-top:8px;"><strong>Não Clássicos (CD14+CD16++):</strong> Atuam no patrulhamento do endotélio vascular e no reparo tecidual.</li>
+          </ul>
+          <h4 style="margin:18px 0 6px;">Macrófagos e suas Funções Efetoras</h4>
+          <ul style="margin-top:10px; margin-left: 20px;">
+            <li style="margin-top:8px;"><strong>Fagocitose e Killing Intracelular:</strong> Englobam (fagocitam) patógenos em fagossomos (vesículas) que se fundem aos lisossomos (fagolissossomos).</li>
+            <li style="margin-top:8px;"><strong>Secreção de Citocinas Pró-inflamatórias:</strong> Produzem TNF, IL-1, IL-6 e IL-12.</li>
+            <li style="margin-top:8px;"><strong>Apresentação de Antígenos (APC):</strong> Processam e apresentam peptídeos via MHC II aos linfócitos T CD4+.</li>
+            <li style="margin-top:8px;"><strong>Reparo Tecidual e Homeostase:</strong> Promovem a formação de novos vasos sanguíneos (angiogênese), depuração de restos celulares (eferocitose) e reconstrução da matriz extracelular.</li>
+          </ul>
+          <h4 style="margin:18px 0 6px;">Macrófagos Residentes nos Tecidos</h4>
+          <div class="m3-table-wrap">
+            <table class="m3-table">
+              <thead>
+                <tr><th>Tecido / Órgão</th><th>Denominação Específica</th><th>Função Principal</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Fígado</th><td>Células de Kupffer</td><td>Eliminação de toxinas e patógenos da circulação portal.</td></tr>
+                <tr><th scope="row">Sistema Nervoso Central</th><td>Micróglia</td><td>Vigilância imunológica e poda sináptica no tecido (parênquima) cerebral.</td></tr>
+                <tr><th scope="row">Pulmão (Alvéolos)</th><td>Macrófagos Alveolares</td><td>Eliminação de partículas inaladas e manutenção do surfactante.</td></tr>
+                <tr><th scope="row">Tecido Ósseo</th><td>Osteoclastos</td><td>Remodelação da matriz (tecido) óssea mineralizada.</td></tr>
+                <tr><th scope="row">Pele / Derme</th><td>Macrófagos Histiócitos</td><td>Vigilância contra patógenos cutâneos.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <!-- Célula Dendrítica -->
         <div class="tab-panel" data-panel="dendritica">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+           
             <img src="../Imagens/DCs-Modulo-03.jpeg" alt="Imagem da Célula Dendrítica" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> Originam-se na medula óssea, a partir de células-tronco hematopoiéticas. Estão amplamente distribuídas no sangue e nos tecidos e reconhecem antígenos por meio de diversos receptores, como os receptores do tipo Toll (TLRs).</p>
-          <p style="margin-top:10px;">Quando esses receptores são ativados, as células dendríticas liberam citocinas que recrutam e ativam outras células, além de fagocitarem microrganismos. Após degradarem o antígeno, apresentam fragmentos dele aos linfócitos T CD4⁺, participando diretamente da ativação da imunidade adaptativa.</p>
+          <h4 style="margin:18px 0 6px;">Células Dendríticas (DCs)</h4>
+          <p><strong>Morfologia e Distribuição:</strong> Apresentam projeções citoplasmáticas em formato de dendritos. Estão amplamente distribuídas em barreiras epiteliais, tecidos e órgãos linfoides.</p>
+          <p style="margin-top:10px;"><strong>A APC Profissional Mais Eficiente:</strong> São as únicas células capazes de capturar antígenos na periferia, migrar aos linfonodos mais próximos (drenantes) e ativar linfócitos T naïve (virgens), iniciando a resposta imune adaptativa primária.</p>
+          <p style="margin-top:10px;"><strong>Subtipos:</strong></p>
+          <ul style="margin-top:10px; margin-left: 20px;">
+            <li style="margin-top:8px;"><strong>DCs Convencionais/Mieloides (cDC):</strong> Especializadas no processamento e apresentação de antígenos via MHC I e MHC II.</li>
+            <li style="margin-top:8px;"><strong>DCs Plasmocitoides (pDC):</strong> Principais produtoras de Interferons do tipo I (IFN-&alpha;/&beta;) em infecções virais.</li>
+          </ul>
         </div>
       </div>
       <div class="lesson-audio">
@@ -142,12 +301,11 @@
       </div>
     </section>
 
-
     <!-- GRANULÓCITOS -->
     <section id="granulocitos" class="reveal" data-chapter="03 — Granulócitos">
       <br>
-      <h2>Granulócitos</h2>
-      <p>São células cuja principal função é liberar grânulos que danificam os microrganismos invasores e aumentam o recrutamento de outras células. Esse grupo é composto por mastócitos, basófilos e eosinófilos.</p>
+      <h2>3. Os Granulócitos</h2>
+      <p>Células caracterizadas pela presença de grânulos citoplasmáticos ricos em enzimas e mediadores vasoativos, essenciais no combate a parasitas helmintos e nas reações de hipersensibilidade.</p>
 
       <div class="tabs" style="margin-top:20px;">
         <div class="tabs-head">
@@ -155,32 +313,35 @@
           <button class="tab-btn" data-tab="basofilo">Basófilo</button>
           <button class="tab-btn" data-tab="eosinofilo">Eosinófilo</button>
         </div>
-        
-        <!-- Mastócito -->
+
         <div class="tab-panel active" data-panel="mastocito">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-            <img src="../Imagens/Mastocito-Modulo-03.jpeg" alt="Imagem do Mastócito" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+          
+            <img src="../Imagens/Mastocito-Modulo-03.png" alt="Imagem do Mastócito" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> Os mastócitos se originam na medula óssea e migram para os tecidos, principalmente para regiões próximas aos vasos sanguíneos e às mucosas. Quando ativados, liberam mediadores inflamatórios e outras substâncias, como a <strong>histamina</strong>, que promove a dilatação dos vasos sanguíneos e facilita o recrutamento de células de defesa.</p>
-          <p style="margin-top:10px;">Além disso, os mastócitos possuem receptores de alta afinidade por anticorpos <strong>IgE</strong>, que podem ficar ligados à sua superfície. Quando esses anticorpos reconhecem o alérgeno, podem desencadear a desgranulação dos mastócitos e intensificar a inflamação. Esse mecanismo está relacionado às alergias.</p>
-        </div>
-        
-        <!-- Basófilo -->
-        <div class="tab-panel" data-panel="basofilo">
-          <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-            <img src="../Imagens/Basofilo-Modulo-03.jpeg" alt="Imagem do Basófilo" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
-          </div>
-          <p><strong>Descrição:</strong> Os basófilos se originam e amadurecem na medula óssea e, em seguida, circulam pelo sangue. Seu recrutamento para locais de inflamação, como tecidos e linfonodos drenantes, ocorre em resposta a mediadores inflamatórios e quimiocinas.</p>
-          <p style="margin-top:10px;">Quando ativados, desgranulam e liberam histamina, leucotrienos e prostaglandinas, que contribuem para a contração da musculatura e para a produção de muco, ajudando a expelir vermes ou outros parasitas. Também produzem citocinas, como IL-4 e IL-5, que contribuem para o recrutamento e a ativação de outras células, incluindo eosinófilos.</p>
+          <h4 style="margin:18px 0 6px;">A. Mastócitos</h4>
+          <p><strong>Localização:</strong> Células residentes nos tecidos, concentradas próximo a vasos sanguíneos, nervos e superfícies epiteliais/mucosas.</p>
+          <p style="margin-top:10px;"><strong>Mecanismo Efetor:</strong> Expressam receptores de alta afinidade (Fc&epsilon;RI) para o fragmento Fc da IgE. A ligação do alérgeno desencadeia a desgranulação imediata de histamina, heparina, leucotrienos e prostaglandinas, induzindo vasodilatação e broncoconstrição.</p>
         </div>
 
-        <!-- Eosinófilo -->
+        <div class="tab-panel" data-panel="basofilo">
+          <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+            
+            <img src="../Imagens/Basofilo-Modulo-03.png" alt="Imagem do Basófilo" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+          </div>
+          <h4 style="margin:18px 0 6px;">B. Basófilos</h4>
+          <p><strong>Origem e Circulação:</strong> Granulócitos raros (&lt;1% dos leucócitos) que amadurecem na medula óssea e circulam no sangue.</p>
+          <p style="margin-top:10px;"><strong>Função:</strong> Recrutados para sítios inflamatórios por quimiocinas. Liberam histamina, leucotrienos e citocinas como IL-4 e IL-5, auxiliando no combate a helmintos e amplificando a resposta inflamatória do tipo Th2.</p>
+        </div>
+
         <div class="tab-panel" data-panel="eosinofilo">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+          
             <img src="../Imagens/Eosinofilo-Modulo-03.jpeg" alt="Imagem do Eosinófilo" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> São células que se originam na medula óssea e passam a circular na corrente sanguínea. Podem ser recrutadas para os tecidos por citocinas liberadas por outras células de defesa, como macrófagos e mastócitos. Células epiteliais e fibroblastos também podem produzir <strong>eotaxinas</strong> em resposta a estímulos inflamatórios; a eotaxina atua como um forte sinal químico para o recrutamento de eosinófilos.</p>
-          <p style="margin-top:10px;">Essas células atuam principalmente na defesa contra vermes e outros parasitas, causando danos ao invasor por meio de enzimas nocivas liberadas durante a desgranulação. Esse processo também pode danificar os tecidos do hospedeiro.</p>
+          <h4 style="margin:18px 0 6px;">C. Eosinófilos</h4>
+          <p><strong>Morfologia:</strong> Núcleo bilobado e grânulos citoplasmáticos acidófilos contendo Proteína Básica Principal (MBP), Proteína Catiônica Eosinofílica (ECP) e Peroxidase Eosinofílica (EPO).</p>
+          <p style="margin-top:10px;"><strong>Mecanismos Efetores:</strong> Recrutados por eotaxinas e IL-5. Atuam principalmente contra parasitas helmintos de grande porte (impossíveis de serem fagocitados), liberando o conteúdo de seus grânulos sobre a superfície do patógeno.</p>
         </div>
       </div>
       <div class="lesson-audio">
@@ -198,82 +359,88 @@
       </div>
     </section>
 
-
-    <!-- LINFÓCITOS -->
-    <section id="linfocitos" class="reveal" data-chapter="04 — Linfócitos">
+    <!-- CÉLULAS LINFOIDES -->
+    <section id="linfocitos" class="reveal" data-chapter="04 — Células Linfoides">
       <br>
-      <h2>Linfócitos</h2>
-      <p>Os linfócitos incluem células Natural Killer (NK), células linfoides inatas (ILCs), linfócitos B e linfócitos T. Essas células estão distribuídas pelo organismo. Os linfócitos B e T apresentam grande diversidade de receptores específicos; já as células NK e as ILCs possuem receptores e mecanismos de reconhecimento diferentes dos receptores específicos dos linfócitos B e T.</p>
+      <h2>4. Células Linfoides</h2>
+      <p>Compreendem células especializadas tanto da imunidade inata quanto da adaptativa.</p>
 
       <div class="callout atencao" style="margin-bottom: 20px;">
         <div class="callout-title">⚠️ Atenção!</div>
         <p>Os linfócitos que ainda não foram ativados são chamados de linfócitos naïve (virgens).</p>
       </div>
 
+      <h3 style="margin-top:28px;">A. Células Natural Killer (NK) e Células Linfoides Inatas (ILCs)</h3>
       <div class="tabs" style="margin-top:20px;">
         <div class="tabs-head">
           <button class="tab-btn active" data-tab="nk">Natural Killer (NK)</button>
           <button class="tab-btn" data-tab="ilc">ILCs</button>
-          <button class="tab-btn" data-tab="linfb">Linfócito B</button>
-          <button class="tab-btn" data-tab="linft">Linfócito T</button>
         </div>
-        
-        <!-- NK -->
+
         <div class="tab-panel active" data-panel="nk">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+           
             <img src="../Imagens/NK-Modulo-03.jpeg" alt="Imagem da Célula NK" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> As células NK se originam na medula óssea e possuem características morfológicas e funções semelhantes às dos linfócitos T CD8⁺. No entanto, não são classificadas como linfócitos T, pois não apresentam receptores altamente específicos como o TCR nem geram memória adaptativa específica da mesma forma. Por isso, <strong>fazem parte da imunidade inata</strong>.</p>
-          <p style="margin-top:10px;">Seu mecanismo de ativação é rápido: seus receptores reconhecem sinais de infecção ou alterações nas células-alvo. Em seguida, liberam substâncias citotóxicas, como perforinas e granzimas, que induzem a apoptose das células infectadas ou tumorais.</p>
+          <h4 style="margin:18px 0 6px;">Células NK</h4>
+          <p><strong>Células NK:</strong> Células linfoides da imunidade inata. Não possuem receptores somáticos específicos (TCR/BCR). Reconhecem a ausência ou redução de moléculas de MHC I na superfície celular ("hipótese do MHC ausente") e sinais de estresse induzidos por infecções virais ou transformação tumoral. Induzem a apoptose da célula-alvo liberando perforinas e granzimas.</p>
         </div>
-        
-        <!-- ILC -->
+
         <div class="tab-panel" data-panel="ilc">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
+          
             <img src="../Imagens/ILC-Modulo-03.jpeg" alt="Imagem das Células ILCs" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Células Linfóides Inatas Secretoras de Citocinas (ILCs, innate lymphoid cells)</strong></p>
-          <p style="margin-top:10px;"><strong>Descrição:</strong> As ILCs se originam na medula óssea e possuem características funcionais semelhantes às dos linfócitos T auxiliares CD4⁺. São pouco abundantes na corrente sanguínea e estão mais concentradas nos tecidos.</p>
-          <p style="margin-top:10px;">Sua principal função é liberar mensageiros químicos, como citocinas, em resposta a sinais de infecção ou dano. Embora não destruam diretamente os microrganismos, são essenciais para recrutar e ativar outras células de defesa, como macrófagos, eosinófilos e neutrófilos.</p>
+          <h4 style="margin:18px 0 6px;">Células Linfóides Inatas Secretoras de Citocinas (ILCs, <u>innate lymphoid cells</u>)</h4>
+          <p><strong>ILCs Secretoras (ILC1, ILC2, ILC3):</strong> Células residentes nos tecidos que não possuem receptores antigênicos clonais. Respondem a citocinas liberadas pelo epitélio danificado produzindo grandes quantidades de citocinas efetoras análogas às dos linfócitos T CD4+ (Th1, Th2 e Th17).</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:36px;">B. Linfócitos da Imunidade Adaptativa</h3>
+      <div class="tabs" style="margin-top:20px;">
+        <div class="tabs-head">
+          <button class="tab-btn active" data-tab="linfb">Linfócito B</button>
+          <button class="tab-btn" data-tab="linft">Linfócito T</button>
         </div>
 
-        <!-- Linfócito B -->
-        <div class="tab-panel" data-panel="linfb">
+        <div class="tab-panel active" data-panel="linfb">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-            <img src="../Imagens/LinfocitoB-Modulo-03.jpeg" alt="Imagem do Linfócito B" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+            
+            <img src="../Imagens/LinfocitoB-Modulo-03.png" alt="Imagem do Linfócito B" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
           </div>
-          <p><strong>Descrição:</strong> Os linfócitos B se originam de células-tronco hematopoiéticas na medula óssea, fazem parte do sistema imune adaptativo e são responsáveis pela imunidade humoral, mediada por anticorpos.</p>
-          <p style="margin-top:10px;">Cada linfócito B expressa na superfície um receptor de célula B (BCR), uma imunoglobulina de membrana com especificidade para determinado antígeno. Quando o BCR se liga ao antígeno, o linfócito B pode internalizá-lo e degradá-lo. Em seguida, apresenta fragmentos do antígeno na superfície, associados a moléculas do MHC de classe II, para os linfócitos T auxiliares. Após a ativação, os linfócitos B proliferam e se diferenciam em:</p>
+          <h4 style="margin:18px 0 6px;">Linfócitos B</h4>
+          <p><strong>Linfócitos B:</strong> Respondem pela imunidade humoral. Ao serem ativados, diferenciam-se em:</p>
           <ul style="margin-top:10px; margin-left: 20px;">
-            <li><strong>Plasmócitos:</strong> produzem e liberam grandes quantidades de anticorpos, que ajudam a neutralizar o antígeno.</li>
-            <li><strong>Células B de memória:</strong> mantêm informações sobre aquele antígeno específico. Em caso de nova infecção pelo mesmo agente, contribuem para uma resposta mais rápida.</li>
+            <li style="margin-top:8px;"><strong>Plasmócitos:</strong> Fábricas celulares especializadas na secreção em massa de anticorpos.</li>
+            <li style="margin-top:8px;"><strong>Células B de Memória:</strong> Garantem proteção rápida e duradoura em reinfecções.</li>
+            <li style="margin-top:8px;"><strong>Subpopulações:</strong> B Foliculares (respostas dependentes de T), B de Zona Marginal (baço) e Células B-1 (mucosas e cavidades serosas, produtoras de anticorpos naturais IgM).</li>
           </ul>
         </div>
 
-        <!-- Linfócito T -->
         <div class="tab-panel" data-panel="linft">
           <div class="figure" style="margin-bottom: 20px; background: transparent; padding: 0; border: none;">
-            <img src="../Imagens/LinfocitoT-Modulo-03.jpeg" alt="Imagem do Linfócito T" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
-          </div>
-          <p><strong>Descrição:</strong> Os linfócitos T se originam na medula óssea, mas <strong>amadurecem no timo</strong>, de onde vem seu nome. Cada linfócito T expressa um receptor único, chamado TCR (receptor de células T), que reconhece fragmentos peptídicos de antígenos apresentados por moléculas do MHC. Esse reconhecimento é chamado de restrição pelo MHC. Entre suas principais subpopulações estão:</p>
-          <ul style="margin-top:10px; margin-left: 20px;">
-            <li><strong>Linfócitos T auxiliares CD4⁺:</strong> reconhecem peptídeos associados ao MHC de classe II, apresentados por células apresentadoras de antígenos. Coordenam a resposta imune por meio da liberação de citocinas.</li>
-            <li style="margin-top:10px;"><strong>Linfócitos T citotóxicos (CTL, CD8⁺):</strong> reconhecem peptídeos associados ao MHC de classe I, presente em praticamente todas as células nucleadas. Matam células infectadas por vírus e tumorais via perforina/granzimas (induzem apoptose) e via Fas/FasL. Também secretam IFN-&gamma; e TNF.</li>
-            <li style="margin-top:10px;"><strong>Células T de memória:</strong> geradas após a resposta primária, persistem por longos períodos. Dividem-se em memória central (circulam por órgãos linfoides) e memória efetora (residem em tecidos periféricos).</li>
-          </ul>
-          <p style="margin-top:10px; font-size: 0.9em; color: var(--ink-soft);"><em>Observação: algumas subpopulações de linfócitos T não dependem da via clássica de apresentação pelo MHC.</em></p>
           
+            <img src="../Imagens/LinfocitoT-Modulo-03.jpeg"Imagem do Linfócito T" style="width: 100%; max-width: 300px; height: auto; display: block; border-radius: 8px; margin: 0 auto;">
+          </div>
+          <h4 style="margin:18px 0 6px;">Linfócitos T</h4>
+          <p><strong>Linfócitos T:</strong> Respondem pela imunidade celular. Diferenciam-se em:</p>
+          <ul style="margin-top:10px; margin-left: 20px;">
+            <li style="margin-top:8px;"><strong>LT Helper (CD4+):</strong> Subdivididos em Th1 (antígenos intracelulares/IFN-&gamma;), Th2 (parasitas/alergias/IL-4, IL-5, IL-13) e Th17 (bactérias extracelulares e fungos/IL-17).</li>
+            <li style="margin-top:8px;"><strong>LT citotóxico (CD8+/CTL):</strong> Reconhecem peptídeos no MHC I e matam células infectadas via perforinas/granzimas e via Fas/FasL.</li>
+            <li style="margin-top:8px;"><strong>LT regulatórias (Treg):</strong> Expressam CD25 e FOXP3; suprimem respostas imunológicas exacerbadas e mantêm a autotolerância periférica.</li>
+            <li style="margin-top:8px;"><strong>Linfócitos T&gamma;&delta; (LT<sub>&gamma;&delta;</sub>):</strong> Expressam receptores TCR invariantes e atuam nas barreiras epiteliais na interface entre a imunidade inata e adaptativa.</li>
+            <li style="margin-top:8px;"><strong>Células T de memória:</strong> são geradas após a resposta primária e persistem por longos períodos, permitindo respostas secundárias mais rápidas e intensas. Dividem-se em células de memória central, que circulam pelos órgãos linfoides, e células de memória efetora, que residem em tecidos periféricos.</li>
+          </ul>
+          <p style="margin-top:10px; font-size: 0.9em; color: var(--ink-soft);"><em>Observação: algumas subpopulações de linfócitos T não dependem da via clássica de apresentação de antígenos pelo MHC e podem reconhecer antígenos por outros mecanismos.</em></p>
           <div class="callout atencao" style="margin-top:16px;">
             <div class="callout-title">⚠️ Atenção!</div>
-            <p>Durante o desenvolvimento dos linfócitos T, seus receptores são testados no timo. Células que reconhecem fortemente componentes do próprio organismo podem ser eliminadas. Esse processo ajuda a prevenir doenças autoimunes.</p>
+            <p>Durante o desenvolvimento dos linfócitos T, seus receptores são testados no timo. Células que reconhecem fortemente componentes do próprio organismo podem ser eliminadas nesse órgão. Esse processo ajuda a prevenir doenças autoimunes, nas quais as células de defesa atacam o próprio corpo.</p>
           </div>
-
           <div class="callout curiosidade" style="margin-top:16px;">
             <div class="callout-title"><span class="callout-icon-circle">💡</span> Curiosidade</div>
-            <p>O câncer avança quando escapa do sistema imune. Em algumas terapias, células T do paciente são coletadas, modificadas para reconhecer células cancerígenas e reinfundidas. Para saber mais, pesquise por "terapia com células T CAR" (CAR-T).</p>
+            <p>O conhecimento sobre os linfócitos T permitiu o desenvolvimento da terapia com Células CAR-T (Chimeric Antigen Receptor T-Cell). Nessa abordagem, linfócitos T do próprio paciente são coletados e geneticamente modificados em laboratório para expressar um receptor quimérico sintético que reconhece proteínas específicas presentes na superfície das células cancerosas, reinfundindo-se as células treinadas para combater leucemias e linfomas de forma direcionada.</p>
           </div>
         </div>
-
       </div>
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
@@ -290,7 +457,6 @@
       </div>
     </section>
 
-
     <!-- REVISÃO ATIVA -->
     <section id="revisao" data-chapter="05 — Revisão ativa">
       <br>
@@ -300,31 +466,20 @@
       </div>
 
       <!-- Flashcards-->
-      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;">
-        
-        <div class="flash-wrap">
-          <div class="flashcard">
-            <div class="flashcard-inner">
-              <div class="flash-face flash-front">
-                <span class="flash-tag">PERGUNTA</span>
-                <h4>Qual célula é a primeira a chegar ao local da infecção?</h4>
-              </div>
-              <div class="flash-face flash-back">
-                <p>Neutrófilo.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="reveal" style="margin-top:24px;">
+        <h3>Cartões/flashcards</h3>
+      </div>
+      <div class="reveal m3-flash" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px;">
 
         <div class="flash-wrap">
           <div class="flashcard">
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Como se chamam os monócitos quando migram para os tecidos e se diferenciam?</h4>
+                <h4>Qual a principal diferença morfológica e funcional entre o neutrófilo e o macrófago no foco inflamatório?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Macrófagos, atuam de forma mais eficiente na defesa.</p>
+                <p>O neutrófilo possui núcleo multilobulado, é o primeiro a chegar ao local, tem vida curta (1-2 dias) e forma o pus. O macrófago tem núcleo reniforme, vida longa, atua como APC e promove a depuração e o reparo tecidual.</p>
               </div>
             </div>
           </div>
@@ -335,10 +490,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Qual célula fagocita o antígeno e o apresenta aos linfócitos T CD4⁺?</h4>
+                <h4>Quais são os macrófagos residentes localizados no fígado, cérebro e pulmões?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Célula dendrítica (liga a imunidade inata à adaptativa).</p>
+                <p>Fígado: Células de Kupffer; Cérebro: Micróglia; Pulmões: Macrófagos Alveolares</p>
               </div>
             </div>
           </div>
@@ -349,38 +504,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Qual anticorpo se liga aos receptores dos mastócitos e está envolvido nas alergias?</h4>
+                <h4>Por que a Célula Dendrítica é considerada a principal ponte entre a imunidade inata e a adaptativa?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>IgE.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flash-wrap">
-          <div class="flashcard" style="height: 180px;">
-            <div class="flashcard-inner">
-              <div class="flash-face flash-front">
-                <span class="flash-tag">PERGUNTA</span>
-                <h4>Como os linfócitos T citotóxicos (CD8⁺) eliminam células infectadas?</h4>
-              </div>
-              <div class="flash-face flash-back">
-                <p>Reconhecem peptídeos no MHC de classe I; eliminam via perforina/granzimas e via Fas/FasL.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flash-wrap">
-          <div class="flashcard" style="height: 180px;">
-            <div class="flashcard-inner">
-              <div class="flash-face flash-front">
-                <span class="flash-tag">PERGUNTA</span>
-                <h4>Quais substâncias as células NK liberam para induzir a apoptose celular?</h4>
-              </div>
-              <div class="flash-face flash-back">
-                <p>Perforinas (formam poros na célula alvo) e granzimas (entram pelos poros e ativam enzimas de apoptose).</p>
+                <p>Porque é a única APC profissional capaz de capturar antígenos nos tecidos periféricos, migrar aos órgãos linfoides secundários e ativar linfócitos T naïve.</p>
               </div>
             </div>
           </div>
@@ -391,10 +518,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Qual célula, derivada do linfócito B ativado, produz anticorpos em grande quantidade?</h4>
+                <h4>Qual o mecanismo citotóxico utilizado tanto pelas Células NK quanto pelos Linfócitos T CD8+ (CTLs) para induzir apoptose?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Plasmócito.</p>
+                <p>A liberação de perforinas (que formam poros na membrana da célula-alvo) e granzimas (proteases que penetram pelos poros e ativam as caspases indutoras de apoptose).</p>
               </div>
             </div>
           </div>
@@ -405,10 +532,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Os linfócitos T CD8⁺ reconhecem peptídeos apresentados por qual molécula?</h4>
+                <h4>Os linfócitos T citotóxicos (CD8⁺) reconhecem peptídeos associados a qual molécula e eliminam células infectadas por vírus principalmente por meio de qual mecanismo?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>MHC de classe I.</p>
+                <p>MHC de classe I; liberação de perforina e granzimas e via Fas/FasL</p>
               </div>
             </div>
           </div>
@@ -419,10 +546,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>Em qual órgão os linfócitos T amadurecem?</h4>
+                <h4>Quais substâncias as células NK liberam para induzir a apoptose de células infectadas ou tumorais?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Timo (seus receptores são testados dentro desse órgão).</p>
+                <p>Perforinas (forma poros/canais transmembranares na célula alvo) e granzimas (são enviadas para dentro da célula alvo pelos canais feitos pelas perforinas, uma vez lá dentro, ativam uma cascata de enzimas que levam a apoptose celular).</p>
               </div>
             </div>
           </div>
@@ -433,10 +560,10 @@
             <div class="flashcard-inner">
               <div class="flash-face flash-front">
                 <span class="flash-tag">PERGUNTA</span>
-                <h4>A eliminação de linfócitos T que reconhecem o próprio organismo previne o quê?</h4>
+                <h4>A eliminação de linfócitos T que reconhecem fortemente o próprio organismo ajuda a prevenir qual tipo de doença?</h4>
               </div>
               <div class="flash-face flash-back">
-                <p>Doenças autoimunes.</p>
+                <p>As doenças autoimunes.</p>
               </div>
             </div>
           </div>
@@ -446,10 +573,10 @@
 
       <!-- Perguntas Rápidas -->
       <div class="reveal" style="margin-top:40px;">
-        <h3>Perguntas Rápidas</h3>
-        
+        <h3>Perguntas rápidas</h3>
+
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual é o leucócito mais abundante no sangue e a primeira célula a migrar para o local de uma infecção?</strong></p>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>1. Qual leucócito é o mais abundante na circulação sanguínea humana e atua como primeira linha de defesa fagocítica na inflamação aguda?</strong></p>
           <button class="quiz-opt" data-correct="false">A) Macrófago</button>
           <button class="quiz-opt" data-correct="true">B) Neutrófilo</button>
           <button class="quiz-opt" data-correct="false">C) Eosinófilo</button>
@@ -457,27 +584,27 @@
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. Durante a desgranulação dos neutrófilos, a quimiocina IL-8 tem como principal função:</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Estimular a produção de anticorpos</button>
-          <button class="quiz-opt" data-correct="true">B) Recrutar mais neutrófilos</button>
-          <button class="quiz-opt" data-correct="false">C) Induzir a apoptose de células tumorais</button>
-          <button class="quiz-opt" data-correct="false">D) Ativar mastócitos</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>2. A desgranulação de mastócitos teciduais é ativada principalmente quando:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Moléculas de MHC de Classe II se ligam aos seus receptores Toll-like.</button>
+          <button class="quiz-opt" data-correct="true">B) Antígenos/alérgenos se ligam e promovem a ligação cruzada de anticorpos IgE ancorados na sua superfície.</button>
+          <button class="quiz-opt" data-correct="false">C) Células NK liberam perforinas sobre a sua membrana plasmática.</button>
+          <button class="quiz-opt" data-correct="false">D) Ocorre a clivagem do receptor TCR por enzimas bacterianas.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Os monócitos, ao migrarem do sangue para os tecidos, diferenciam-se em:</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Neutrófilos</button>
-          <button class="quiz-opt" data-correct="false">B) Plasmócitos</button>
-          <button class="quiz-opt" data-correct="true">C) Macrófagos</button>
-          <button class="quiz-opt" data-correct="false">D) Basófilos</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>3. Qual subpopulação de linfócitos T expressa o fator de transcrição FOXP3 e tem como função primária a supressão de respostas imunes exacerbadas?</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Linfócitos T Auxiliares Th17.</button>
+          <button class="quiz-opt" data-correct="false">B) Linfócitos T Citotóxicos CD8+.</button>
+          <button class="quiz-opt" data-correct="true">C) Linfócitos T Reguladores (Treg).</button>
+          <button class="quiz-opt" data-correct="false">D) Linfócitos T&gamma;&delta;.</button>
         </div>
 
         <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. Os receptores do tipo Toll (TLRs), presentes em macrófagos e células dendríticas, têm como função:</strong></p>
-          <button class="quiz-opt" data-correct="true">A) Reconhecer moléculas características de patógenos e ativar a célula</button>
-          <button class="quiz-opt" data-correct="false">B) Ligar-se exclusivamente a anticorpos IgE</button>
-          <button class="quiz-opt" data-correct="false">C) Apresentar antígenos via MHC de classe I</button>
-          <button class="quiz-opt" data-correct="false">D) Induzir a maturação dos linfócitos T no timo</button>
+          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>4. As células Natural Killer (NK) identificam e eliminam células infectadas por vírus através do reconhecimento de:</strong></p>
+          <button class="quiz-opt" data-correct="false">A) Expressão aumentada de anticorpos IgA na membrana plasmática.</button>
+          <button class="quiz-opt" data-correct="true">B) Redução ou ausência da expressão de moléculas de MHC de Classe I na célula-alvo.</button>
+          <button class="quiz-opt" data-correct="false">C) Apresentação direta de peptídeos fúngicos via MHC II.</button>
+          <button class="quiz-opt" data-correct="false">D) Secreção de histamina e eotaxinas pelo endotélio vascular.</button>
         </div>
 
         <div class="quiz-card">
@@ -503,139 +630,87 @@
           <button class="quiz-opt" data-correct="false">C) Apoptose das células infectadas</button>
           <button class="quiz-opt" data-correct="false">D) Produção de anticorpos pelos plasmócitos</button>
         </div>
-
-        <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>8. Qual é a principal função dos eosinófilos?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Produzir anticorpos neutralizantes</button>
-          <button class="quiz-opt" data-correct="false">B) Fagocitar bactérias extracelulares como primeira linha de defesa</button>
-          <button class="quiz-opt" data-correct="true">C) Defender o organismo contra vermes e outros parasitas</button>
-          <button class="quiz-opt" data-correct="false">D) Apresentar antígenos aos linfócitos T CD8⁺</button>
-        </div>
-
-        <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>9. A eotaxina atua como um forte sinal químico para o recrutamento de qual célula?</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Neutrófilos</button>
-          <button class="quiz-opt" data-correct="true">B) Eosinófilos</button>
-          <button class="quiz-opt" data-correct="false">C) Linfócitos T citotóxicos</button>
-          <button class="quiz-opt" data-correct="false">D) Células NK</button>
-        </div>
-
-        <div class="quiz-card">
-          <p style="font-size:15px; color:var(--ink-soft); margin-bottom:4px;"><strong>10. As células Natural Killer (NK) são classificadas como parte da imunidade inata porque:</strong></p>
-          <button class="quiz-opt" data-correct="false">A) Não produzem nenhuma substância citotóxica</button>
-          <button class="quiz-opt" data-correct="false">B) Amadurecem no timo</button>
-          <button class="quiz-opt" data-correct="false">C) Dependem do MHC de classe II para reconhecer antígenos</button>
-          <button class="quiz-opt" data-correct="true">D) Não possuem TCR altamente específico nem geram memória adaptativa específica</button>
-        </div>
       </div>
 
       <!-- Casos Clínicos-->
       <div class="reveal" style="margin-top:40px;">
-        <h3>Estudo de Caso</h3>
+        <h3>Estudo de casos</h3>
         <p style="margin-bottom: 20px;">Leia a situação clínica e tente resolver antes de conferir a resposta.</p>
-        
-        <!-- Caso 1 -->
+
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 1</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um jovem se machuca ao cair de bicicleta e o ferimento fica contaminado por bactérias. Poucas horas depois, a região está vermelha, inchada e com pus. Qual célula foi a primeira a chegar ao local, e por que o pus é formado em grande parte por ela?
+            <strong>Situação:</strong> Um paciente apresenta abscesso cutâneo bacteriano com presença de exsudato purulento (pus). O hemograma revela leucocitose com desvio à esquerda (presença de bastões/neutrófilos jovens).
+          </p>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Questão:</strong> Qual célula é a principal constituinte do pus e qual o motivo biológico para seu acúmulo no tecido infectado?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> O neutrófilo. É o leucócito mais abundante no sangue e o primeiro a migrar para o foco infeccioso, em resposta a quimiocinas e mediadores inflamatórios. Ele fagocita as bactérias e libera enzimas dos grânulos, e tem vida curta (1 a 2 dias), por isso as células mortas acumuladas formam o pus.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> O neutrófilo. Trata-se do leucócito mais abundante no sangue e o primeiro a responder ao recrutamento quimiotático. Após fagocitar bactérias e desgranular no tecido, o neutrófilo entra em apoptose em 1 a 2 dias. O acúmulo dessas células mortas misturadas a detritos celulares e líquidos extravasados forma o pus.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Caso 2 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 2</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Uma menina com alergia a pólen apresenta coceira, coriza e vermelhidão nos olhos minutos após entrar em contato com flores. Qual célula está envolvida, qual anticorpo participa e qual substância causa a vasodilatação?
+            <strong>Situação:</strong> Um paciente com suspeita de parasitose por Ascaris lumbricoides realiza exame de fezes e hemograma. O resultado do sangue indica eosinofilia (aumento acentuado de eosinófilos).
+          </p>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Questão:</strong> Qual o papel específico do eosinófilo no combate a esse patógeno e como ele contorna o problema do tamanho do helminto?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> O mastócito, com participação do anticorpo IgE ligado à sua superfície. Ao reconhecer o alérgeno, o mastócito desgranula e libera histamina, que provoca vasodilatação e facilita o recrutamento de células de defesa.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> Helmintos são organismos multicelulares grandes demais para serem fagocitados. Os eosinófilos ligam-se à superfície do parasita (frequentemente opsonizada por IgE ou complemento) e realizam a exocitose do conteúdo de seus grânulos (Proteína Básica Principal - MBP, proteases), danificando a cutícula do helminto por citotoxicidade extracelular.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Caso 3 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 3</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um agricultor apresenta infecção por vermes intestinais e o exame de sangue mostra aumento de um tipo de leucócito. Qual célula está elevada e como ela ataca o parasita? Que risco esse mecanismo traz ao próprio paciente?
+            <strong>Situação:</strong> Uma criança nasce com uma mutação inativadora no gene FOXP3 (Síndrome IPEX), apresentando doenças autoimunes graves e enteropatia grave nos primeiros meses de vida.
+          </p>
+          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
+            <strong>Questão:</strong> Qual tipo celular está funcionalmente ausente nessa criança e qual a consequência fisiológica dessa falha?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> O eosinófilo. Ele libera enzimas nocivas na desgranulação, danificando o parasita. Esse processo também pode lesionar os tecidos do hospedeiro.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> Estão ausentes ou desregulados os Linfócitos T Reguladores (Treg). Sem a ação supressora das células Treg na periferia, os linfócitos autorreativos que escaparam da seleção central no timo proliferam sem controle, atacando tecidos e órgãos do próprio indivíduo.</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Caso 4 -->
         <div class="quiz-card" style="margin-bottom: 20px;">
           <h4 style="margin-bottom:12px;">Caso 4</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um paciente com infecção viral apresenta células infectadas sendo eliminadas por linfócitos que reconhecem peptídeos virais associados ao MHC de classe I. Que linfócito é esse e quais mecanismos ele usa para matar a célula infectada?
+            <strong>Situação:</strong> Um bebê nasce sem timo e apresenta infecções graves e recorrentes, com ausência de linfócitos T maduros.
           </p>
-          <div class="accordion" style="margin:0;">
-            <div class="accordion-item" style="margin:0;">
-              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
-              <div class="accordion-body">
-                <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> O linfócito T citotóxico (CTL, CD8⁺). Ele mata a célula infectada liberando perforina e granzimas, que induzem apoptose, e pela via Fas/FasL. Também secreta IFN-&gamma; e TNF.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Caso 5 -->
-        <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 5</h4>
           <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Uma criança é vacinada contra sarampo. Anos depois, ao ser exposta ao vírus, não adoece e responde de forma muito mais rápida. Quais células explicam essa proteção e qual a diferença entre elas e os plasmócitos?
+            <strong>Questão:</strong> Por que o timo é essencial e que outro processo importante ocorre nele para proteger o organismo?
           </p>
           <div class="accordion" style="margin:0;">
             <div class="accordion-item" style="margin:0;">
               <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
               <div class="accordion-body">
                 <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> As células B de memória (e também as células T de memória). Elas guardam informação sobre o antígeno e permitem uma resposta secundária mais rápida e intensa. Já os plasmócitos são as células que produzem e liberam grandes quantidades de anticorpos.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Caso 6 -->
-        <div class="quiz-card" style="margin-bottom: 20px;">
-          <h4 style="margin-bottom:12px;">Caso 6</h4>
-          <p style="font-size:15.5px; color:var(--ink-soft); margin-bottom:16px;">
-            <strong>Situação:</strong> Um bebê nasce sem timo e apresenta infecções graves e recorrentes, com ausência de linfócitos T maduros. Por que o timo é essencial e que outro processo importante ocorre nele para proteger o organismo?
-          </p>
-          <div class="accordion" style="margin:0;">
-            <div class="accordion-item" style="margin:0;">
-              <button class="accordion-head" style="padding:14px 18px;">Ver Resposta <span class="accordion-icon">+</span></button>
-              <div class="accordion-body">
-                <div class="accordion-body-inner" style="padding-top:10px;">
-                  <p style="color:var(--blue);"><strong>Resposta:</strong> Os linfócitos T se originam na medula óssea, mas amadurecem no timo; sem ele, não há T maduros. No timo também ocorre a seleção dos receptores: células que reconhecem fortemente componentes do próprio organismo são eliminadas, o que previne doenças autoimunes.</p>
+                  <p style="color:var(--blue);"><strong>Resposta Comentada:</strong> Os linfócitos T se originam na medula óssea, mas <strong>amadurecem no timo</strong>; sem ele, não há T maduros. No timo também ocorre a seleção dos receptores: células que reconhecem fortemente componentes do próprio organismo são eliminadas, o que previne <strong>doenças autoimunes</strong>.</p>
                 </div>
               </div>
             </div>
