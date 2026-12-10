@@ -6,66 +6,22 @@
   <title>Imunidade Inata · Imuno+</title>
   <link rel="stylesheet" href="../style.css">
   <style>
-    
-    .timeline .t-item ul{margin:8px 0 0;padding-left:20px}
-    .timeline .t-item ul li{margin:6px 0}
-    .flash-back p.flash-long{font-size:14px;line-height:1.5}
-
-    /* Quadro comparativo */
-    .cmp-wrap{margin-top:24px;border-radius:20px;overflow:hidden;background:#fff;
-      border:1px solid rgba(15,23,42,.08);box-shadow:0 18px 40px -26px rgba(15,23,42,.35)}
-    .cmp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;line-height:1.55}
-    .cmp-table th,.cmp-table td{padding:18px 22px;text-align:left;vertical-align:top;
-      border-bottom:1px solid rgba(15,23,42,.07)}
-    .cmp-table tbody tr:last-child td{border-bottom:0}
-    .cmp-table thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
-      border-bottom:0;border-top:4px solid transparent}
-    .cmp-table thead th.cmp-param{background:#F1F5F9;color:var(--ink,#0F172A);border-top-color:#CBD5E1}
-    .cmp-table thead th.cmp-a{background:rgba(37,99,235,.09);color:#2563EB;border-top-color:#2563EB}
-    .cmp-table thead th.cmp-b{background:rgba(20,184,166,.10);color:#0F766E;border-top-color:#14B8A6}
-    .cmp-table tbody th{font-weight:700;color:var(--ink,#0F172A);background:#F8FAFC;width:24%}
-    .cmp-table tbody td{color:var(--ink-soft,#475569);width:38%}
-    .cmp-table tbody tr{transition:background .25s ease,box-shadow .25s ease}
-    .cmp-table tbody tr:hover th{background:#EEF2F7}
-    .cmp-table tbody tr:hover td.cmp-a{background:rgba(37,99,235,.06);color:var(--ink,#0F172A)}
-    .cmp-table tbody tr:hover td.cmp-b{background:rgba(20,184,166,.07);color:var(--ink,#0F172A)}
-    .cmp-table tbody tr:hover th{box-shadow:inset 3px 0 0 #14B8A6}
-    .cmp-table td,.cmp-table th{transition:background .25s ease,color .25s ease,box-shadow .25s ease}
-    .cmp-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-    
     @keyframes cmpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
     section:not(.is-visible) .cmp-table tbody tr{opacity:0}
     section.is-visible .cmp-table tbody tr{animation:cmpIn .6s cubic-bezier(.2,.7,.2,1) backwards;
       animation-delay:calc(var(--i) * 110ms + 150ms)}
-
-    @media (max-width:720px){
-      .cmp-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
-      .cmp-table,.cmp-table tbody,.cmp-table tr,.cmp-table th,.cmp-table td{display:block;width:auto}
-      .cmp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-      .cmp-table tbody tr{margin-bottom:16px;background:#fff;border:1px solid rgba(15,23,42,.08);
-        border-radius:16px;overflow:hidden;box-shadow:0 12px 28px -22px rgba(15,23,42,.35)}
-      .cmp-table tbody th{width:auto;padding:14px 18px;background:#F1F5F9;border-bottom:1px solid rgba(15,23,42,.07)}
-      .cmp-table tbody td{width:auto;padding:14px 18px}
-      .cmp-table tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:11.5px;
-        font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-      .cmp-table tbody td.cmp-a::before{color:#2563EB}
-      .cmp-table tbody td.cmp-b::before{color:#0F766E}
-      .cmp-table tbody tr:last-child td:last-child{border-bottom:0}
-      .cmp-table tbody tr:hover th{box-shadow:none}
-    }
     @media (prefers-reduced-motion:reduce){
       section.is-visible .cmp-table tbody tr{animation:none}
-      .cmp-table tbody tr,.cmp-table td,.cmp-table th{transition:none}
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="../Imagens/logo.svg">
 </head>
 <body>
 
 <header class="nav scrolled" id="nav">
   <div class="container">
     <a href="../index.html" class="brand">
-      Imuno<span style="color:var(--teal)">+</span>
+      <img src="../Imagens/imuno-logo.svg" alt="Imuno+" class="brand-logo">
     </a>
     <nav class="nav-links">
       <a href="../index.html">Início</a>
@@ -108,8 +64,8 @@
     <a class="side-link" href="modulo-03.html">03 · Células do Sistema Imune</a>
     <a class="side-link" href="modulo-04.html">04 · Anticorpos e Antígenos</a>
     <a class="side-link" href="modulo-05.html">05 · Tolerância Imunológica e Autoimunidade</a>
-    <a class="side-link" href="modulo-06.html">06 · Alergia</a>
-    <a class="side-link" href="modulo-07.html">07 · Imunologia do Transplante</a>
+    <!-- <a class="side-link" href="modulo-06.html">06 · Alergia</a> -->
+    <!-- <a class="side-link" href="modulo-07.html">07 · Imunologia do Transplante</a> -->
   </aside>
 
   <main class="study-content">
@@ -143,7 +99,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: O que é imunidade inata">
-          <source src="../Audios/modulo1/introducao.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/introducao.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -153,33 +109,113 @@
       <h2>Barreiras Físicas, Químicas e Microbiológicas</h2>
       <p>Antes do recrutamento de células de defesa ativadas (efetoras), o organismo dispõe de barreiras anatômicas e fisiológicas integradas que impedem a penetração e o estabelecimento de microrganismos nos tecidos.</p>
 
-      <div class="tabs" style="margin-top:20px;">
-        <div class="tabs-head">
-          <button class="tab-btn active" data-tab="fisicas">Físicas</button>
-          <button class="tab-btn" data-tab="quimicas">Químicas</button>
-          <button class="tab-btn" data-tab="microbiologicas">Microbiológicas</button>
+      <div class="barrier-shelf">
+        <!-- Barreira 01: Físicas -->
+        <div class="barrier-acc-item" data-barrier="fisicas">
+          <button type="button" class="barrier-acc-head" aria-expanded="false">
+            <span class="barrier-acc-left">
+              <span class="barrier-acc-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </span>
+              <span class="barrier-acc-meta">
+                <span class="barrier-acc-step">01 · Barreira</span>
+                <span class="barrier-acc-title">Barreiras Físicas</span>
+              </span>
+            </span>
+            <span class="barrier-acc-right">
+              <span class="barrier-acc-hint">Clique para explorar</span>
+              <span class="barrier-acc-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+          <div class="barrier-acc-body">
+            <div class="barrier-acc-inner">
+              <div class="barrier-acc-content">
+                <ul>
+                  <li><strong>Pele (Epiderme):</strong> Revestimento epitelial queratinizado que atua como barreira mecânica física impermeável à maioria dos microrganismos;</li>
+                  <li><strong>Muco das Vias Respiratórias e Digestivas:</strong> Secreção viscosa que aprisiona partículas e patógenos inalados ou ingeridos;</li>
+                  <li><strong>Aparelho Ciliar (Escala Mucociliar):</strong> Batimento ciliar coordenado das células do epitélio respiratório que projeta o muco com partículas aprisionadas em direção à faringe para remoção mecânica.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="tab-panel active" data-panel="fisicas">
-          <h4 class="barrier-card-title">Barreiras Físicas</h4>
-          <ul>
-            <li><strong>Pele (Epiderme):</strong> Revestimento epitelial queratinizado que atua como barreira mecânica física impermeável à maioria dos microrganismos;</li>
-            <li><strong>Muco das Vias Respiratórias e Digestivas:</strong> Secreção viscosa que aprisiona partículas e patógenos inalados ou ingeridos;</li>
-            <li><strong>Aparelho Ciliar (Escala Mucociliar):</strong> Batimento ciliar coordenado das células do epitélio respiratório que projeta o muco com partículas aprisionadas em direção à faringe para remoção mecânica.</li>
-          </ul>
+
+        <!-- Barreira 02: Químicas -->
+        <div class="barrier-acc-item" data-barrier="quimicas">
+          <button type="button" class="barrier-acc-head" aria-expanded="false">
+            <span class="barrier-acc-left">
+              <span class="barrier-acc-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+                  <path d="M7.5 15h9"/>
+                </svg>
+              </span>
+              <span class="barrier-acc-meta">
+                <span class="barrier-acc-step">02 · Barreira</span>
+                <span class="barrier-acc-title">Barreiras Químicas</span>
+              </span>
+            </span>
+            <span class="barrier-acc-right">
+              <span class="barrier-acc-hint">Clique para explorar</span>
+              <span class="barrier-acc-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+          <div class="barrier-acc-body">
+            <div class="barrier-acc-inner">
+              <div class="barrier-acc-content">
+                <ul>
+                  <li><strong>pH Ácido Gástrico:</strong> O ambiente altamente ácido do estômago desnatura proteínas e inativa a grande maioria dos microrganismos ingeridos;</li>
+                  <li><strong>Lisozima:</strong> Enzima presente em secreções como lágrima e saliva, capaz de clivar as ligações β(1→4) glicosídicas do peptidoglicano da parede celular bacteriana;</li>
+                  <li><strong>Peptídeos Antimicrobianos (ex.: Defensinas e Catelicidinas):</strong> Moléculas secretadas por células epiteliais e leucócitos que causam a ruptura (disrupção) direta da membrana plasmática de bactérias e fungos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="tab-panel" data-panel="quimicas">
-          <h4 class="barrier-card-title">Barreiras Químicas</h4>
-          <ul>
-            <li><strong>pH Ácido Gástrico:</strong> O ambiente altamente ácido do estômago desnatura proteínas e inativa a grande maioria dos microrganismos ingeridos;</li>
-            <li><strong>Lisozima:</strong> Enzima presente em secreções como lágrima e saliva, capaz de clivar as ligações β(1→4) glicosídicas do peptidoglicano da parede celular bacteriana;</li>
-            <li><strong>Peptídeos Antimicrobianos (ex.: Defensinas e Catelicidinas):</strong> Moléculas secretadas por células epiteliais e leucócitos que causam a ruptura (disrupção) direta da membrana plasmática de bactérias e fungos.</li>
-          </ul>
-        </div>
-        <div class="tab-panel" data-panel="microbiologicas">
-          <h4 class="barrier-card-title">Barreiras Microbiológicas</h4>
-          <ul>
-            <li><strong>Microbiota Comensal:</strong> População de microrganismos residentes que compete com patógenos por nichos ecológicos e nutrientes essenciais, além de secretar bacteriocinas e ácidos graxos de cadeia curta que inibem o crescimento de microrganismos patogênicos.</li>
-          </ul>
+
+        <!-- Barreira 03: Microbiológicas -->
+        <div class="barrier-acc-item" data-barrier="microbiologicas">
+          <button type="button" class="barrier-acc-head" aria-expanded="false">
+            <span class="barrier-acc-left">
+              <span class="barrier-acc-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+                </svg>
+              </span>
+              <span class="barrier-acc-meta">
+                <span class="barrier-acc-step">03 · Barreira</span>
+                <span class="barrier-acc-title">Barreiras Microbiológicas</span>
+              </span>
+            </span>
+            <span class="barrier-acc-right">
+              <span class="barrier-acc-hint">Clique para explorar</span>
+              <span class="barrier-acc-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+          <div class="barrier-acc-body">
+            <div class="barrier-acc-inner">
+              <div class="barrier-acc-content">
+                <ul>
+                  <li><strong>Microbiota Comensal:</strong> População de microrganismos residentes que compete com patógenos por nichos ecológicos e nutrientes essenciais, além de secretar bacteriocinas e ácidos graxos de cadeia curta que inibem o crescimento de microrganismos patogênicos.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="lesson-audio">
@@ -191,7 +227,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Barreiras físicas e químicas">
-          <source src="../Audios/modulo1/barreiras-fisicas-e-quimicas.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/barreiras-fisicas-e-quimicas.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -200,10 +236,56 @@
     <section id="celulas" class="reveal" data-chapter="03 — Células da imunidade inata">
       <h2>Células da imunidade inata</h2>
       <p>Quando as barreiras não são suficientes, entram em ação diferentes células de defesa. Entre elas estão:</p>
-      <ul>
-        <li><strong>Fagócitos:</strong> células dendríticas, eosinófilos, macrófagos, mastócitos, monócitos e neutrófilos;</li>
-        <li>Basófilos.</li>
-        <li>Células NK (Natural Killer).</li>
+      <ul class="cell-cards">
+        <li class="cell-card" data-cell="fagocitos">
+          <div class="cell-card-top">
+            <span class="cell-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="9.5" cy="10.5" r="2"/>
+                <circle cx="15" cy="13.5" r="1.5"/>
+                <circle cx="13.5" cy="8.5" r="1"/>
+              </svg>
+            </span>
+            <span class="cell-card-badge">01 · Defesa</span>
+          </div>
+          <div class="cell-card-text">
+            <strong>Fagócitos:</strong> células dendríticas, eosinófilos, macrófagos, mastócitos, monócitos e neutrófilos;
+          </div>
+        </li>
+        <li class="cell-card" data-cell="basofilos">
+          <div class="cell-card-top">
+            <span class="cell-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="9" cy="10" r="1.2" fill="currentColor"/>
+                <circle cx="14.5" cy="9.5" r="1.2" fill="currentColor"/>
+                <circle cx="12" cy="14.5" r="1.2" fill="currentColor"/>
+                <circle cx="15.5" cy="13.5" r="1" fill="currentColor"/>
+                <circle cx="8.5" cy="14" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="cell-card-badge">02 · Defesa</span>
+          </div>
+          <div class="cell-card-text">
+            <strong>Basófilos.</strong>
+          </div>
+        </li>
+        <li class="cell-card" data-cell="nk">
+          <div class="cell-card-top">
+            <span class="cell-card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"/>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </span>
+            <span class="cell-card-badge">03 · Defesa</span>
+          </div>
+          <div class="cell-card-text">
+            <strong>Células NK (Natural Killer).</strong>
+          </div>
+        </li>
       </ul>
       <div class="lesson-audio">
         <div class="lesson-audio-heading">
@@ -214,7 +296,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Células da imunidade inata">
-          <source src="../Audios/modulo1/celulas-da-imunidade-inata.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/celulas-da-imunidade-inata.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -265,7 +347,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Receptores de padrão">
-          <source src="../Audios/modulo1/receptores-de-padrao.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/receptores-de-padrao.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -288,7 +370,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Resposta inflamatória">
-          <source src="../Audios/modulo1/resposta-inflamatoria.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/resposta-inflamatoria.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -344,7 +426,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Imunidade inata versus adaptativa">
-          <source src="../Audios/modulo1/inata-vs-adaptativa.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/inata-vs-adaptativa.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>
@@ -392,7 +474,7 @@
           </div>
         </div>
         <audio controls preload="metadata" aria-label="Áudio: Linha do tempo da resposta">
-          <source src="../Audios/modulo1/linha-do-tempo-da-resposta.mp3" type="audio/mpeg">
+          <!-- <source src="../Audios/modulo1/linha-do-tempo-da-resposta.mp3" type="audio/mpeg"> -->
           Seu navegador não oferece suporte à reprodução de áudio.
         </audio>
       </div>

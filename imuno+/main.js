@@ -58,18 +58,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
- // Animação de fade in via IntersectionObserver
+ // Efeito cascata (stagger) automático para listas, timelines e grids interativos
+  const staggerContainers = document.querySelectorAll(
+    '#como-funciona .timeline, .study-content .timeline, .barrier-shelf, .cell-cards, .prop-grid, .study-content > section > ul, .study-content > section > ol'
+  );
+  staggerContainers.forEach(container => {
+    container.classList.add('reveal', 'stagger-children');
+    Array.from(container.children).forEach((child, idx) => {
+      if (!child.style.getPropertyValue('--i')) {
+        child.style.setProperty('--i', idx);
+      }
+    });
+  });
+
+  // Limpa transition-delay dos filhos de .stagger após revelar para não atrasar hovers futuros
+  document.querySelectorAll('.stagger').forEach(group => {
+    Array.from(group.children).forEach((child, idx) => {
+      if (!child.style.getPropertyValue('--i')) {
+        child.style.setProperty('--i', idx);
+      }
+    });
+  });
+
+  // Animação de fade in via IntersectionObserver
   const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
   if (revealEls.length > 0) {
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
+          const el = entry.target;
+          el.classList.add('is-visible');
+          if (el.classList.contains('stagger-children')) {
+            const delayTotal = Math.min(el.children.length * 85 + 650, 1400);
+            setTimeout(() => el.classList.add('stagger-done'), delayTotal);
+          }
+          if (el.parentElement && el.parentElement.classList.contains('stagger')) {
+            setTimeout(() => { el.style.transitionDelay = '0ms'; }, 850);
+          }
+          revealObserver.unobserve(el);
         }
       });
     }, { 
-      rootMargin: '50px 0px 0px 0px', 
+      rootMargin: '50px 0px -20px 0px', 
       threshold: 0.04
     });
     
@@ -216,6 +246,48 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isOpen) {
           item.classList.add('open');
           body.style.maxHeight = body.scrollHeight + 'px';
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.accordion-item.open .accordion-body').forEach(body => {
+        body.style.maxHeight = body.scrollHeight + 'px';
+      });
+    }, { passive: true });
+  }
+
+  // Estante vertical de Barreiras (dropdowns/acordeões interativos — Módulo 01)
+  const barrierItems = document.querySelectorAll('.barrier-acc-item');
+  if (barrierItems.length > 0) {
+    barrierItems.forEach(item => {
+      const head = item.querySelector('.barrier-acc-head');
+      const hint = item.querySelector('.barrier-acc-hint');
+      if (!head) return;
+
+      head.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('is-open');
+        head.setAttribute('aria-expanded', String(isOpen));
+        if (hint) {
+          hint.textContent = isOpen ? 'Recolher' : 'Clique para explorar';
+        }
+      });
+    });
+  }
+
+  // Cards interativos 2x2 das quatro propriedades fundamentais (Módulo 02)
+  const propCards = document.querySelectorAll('.prop-card');
+  if (propCards.length > 0) {
+    propCards.forEach(card => {
+      const trigger = card.querySelector('.prop-card-trigger');
+      const hint = card.querySelector('.prop-card-hint');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        if (hint) {
+          hint.textContent = isOpen ? 'Ocultar' : 'Clique para ver';
         }
       });
     });
