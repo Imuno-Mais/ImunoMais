@@ -366,6 +366,23 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 19px;
+  transition: opacity 0.25s var(--ease);
+}
+
+.nav .brand {
+  line-height: 1;
+}
+
+.nav .brand:hover {
+  opacity: 0.8;
+}
+
+.brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transform: translateY(2px);
 }
 
 .brand-mark {
