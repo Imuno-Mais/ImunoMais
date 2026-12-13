@@ -2338,6 +2338,10 @@ h1, h2, h3, h4 {
   min-width: 20px;
 }
 
+.study-sidebar .side-link[href="#bonus"]::before {
+  content: counter(side-sec);
+}
+
 .side-link:hover {
   background: var(--white);
   color: var(--ink);
